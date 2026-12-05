@@ -1,0 +1,81 @@
+:root {
+  --info-text-size: 22px;
+  --info-text-exp-size: 20px;
+  --info-p-span-size: 16px;
+  --info-smalltext-size: 18px;
+  --info-mainpage-text-size: 18px;
+  --info-text-color: #f2f2f2;
+}
+
+@media screen and (max-width: 1441px) {
+  :root {
+    --info-text-size: 20px;
+    --info-text-exp-size: 18px;
+    --info-smalltext-size: 16px;
+    --info-mainpage-text-size: 16px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  :root {
+    --info-text-size: 16px;
+    --info-text-exp-size: 16px;
+    --info-smalltext-size: 14px;
+    --info-mainpage-text-size: 16px;
+    --info-p-span-size: 12px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --info-text-size: 16px;
+    --info-smalltext-size: 12px;
+    --info-mainpage-text-size: 14px;
+  }
+}
+
+.info {
+    height: 70vh;
+    margin: 40px auto 0;
+    display: flex;
+    background-color: #1f1f1f66;
+    padding: 0 20px 20px 0;
+
+}
+
+
+@media screen and (max-width: 768px) {
+  .info {
+    flex-direction: column;
+    height: 90vh;
+    height: auto;
+    padding: 0;
+  }
+}
+
+/*блок картинка + текст*/
+.info__paragraph-img {
+    margin: 0;
+}
+.info__image {
+    margin: 20px 20px 10px 0px;
+    width: 30%;
+}
+
+.info__raschet {
+  width: 100%;
+  display: flex;
+  margin: 20px 0;
+}
+
+.info__raschet-img {
+  flex-basis: 50%;
+  width: 100%;
+  min-width: 0;
+  margin-right: 10px;
+}
+
+.info__raschet-img:nth-last-child(1) {
+  margin-right: 0;
+}
+/*Стили swiper Перенесено */

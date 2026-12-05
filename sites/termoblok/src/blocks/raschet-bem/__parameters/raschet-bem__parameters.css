@@ -1,0 +1,22 @@
+.raschet-bem__parameters {
+  display: flex;
+  justify-content: space-between;
+  margin: 90px auto 30px;
+  max-width: 100%;
+}
+
+@media screen and (max-width:768px) {
+  .raschet-bem__parameters {
+   
+    flex-wrap: wrap;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}
+
+@media screen and (max-height: 500px) {
+  .raschet-bem__parameters {
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+}

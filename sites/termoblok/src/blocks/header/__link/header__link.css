@@ -1,0 +1,23 @@
+.header__link {
+    text-decoration: none;
+    color: #a8a8a8;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-size: 22px;
+  }
+
+.header__link:nth-child(1) {
+  color: #FF5E3A;
+}
+
+@media screen and (max-width: 1440px) {
+  .header__link {
+    font-size: 17px;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .header__link {
+    font-weight: 600;
+    font-size: 16px;
+  }
+}

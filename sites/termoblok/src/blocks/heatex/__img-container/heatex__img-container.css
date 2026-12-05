@@ -1,0 +1,4 @@
+.heatex__img-container {
+  flex: 0 1 50%;
+  min-width: 0;
+}

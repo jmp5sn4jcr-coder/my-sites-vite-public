@@ -1,0 +1,11 @@
+.info__aside-img {
+  max-width: 80%;
+  max-height: 55vh;
+  min-height: 0;
+}
+
+.info__aside-img_custom {
+  width: 90%;
+  max-width: 90%;
+  object-position: right;
+}

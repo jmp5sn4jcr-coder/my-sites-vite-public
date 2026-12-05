@@ -1,0 +1,22 @@
+.heading__title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 4.25rem;
+  text-transform: uppercase;
+  color: #1b1b1b;
+}
+
+@media (max-width: 1025px) {
+  .heading__title {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .heading__title {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+}

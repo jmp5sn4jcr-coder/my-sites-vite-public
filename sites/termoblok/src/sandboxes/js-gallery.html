@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+  </head>
+  <body class="page">
+
+    <header class="header header-up content">
+      <a href="/" class="header__logo">
+        <img src="/src/images/header-logo-1.svg" class="header__logo-img" alt="Лого Термоблок"/>
+
+      </a>
+      <div class="header__right">
+        <%= include('../insets/asides/inner-header.html') %>
+      </div>
+    </header>
+    <main class="content min-h-[900px]">
+      <h1 class="title-page">Тестовая галерея</h1>
+
+      <div class="grid grid-cols-6">
+        <% gallery.map((i)=> { %>
+          <figure class="fan-static-item" data-gallery-id="<%= i.id %>">
+            <img src="https://www.termoblok.ru/api-images/gallery/<%= i.fileName_mini %>">
+          </figure>
+        <% }) %>
+      </div>
+
+      <button class="ui-button fancy-test-button">Открыть тестовый попап</button>
+
+      <!--Форма модального окна с картинкой-->
+      <div class="popup popup_darked popup-viewport-fancy flex-row-reverse">
+        <div class="popup__container popup__container_type_image">
+            <button class="popup-button-close link-beauty" type="button"></button>
+            <div class="popup__image-view">
+                <img class="popup__image popup-fancy-img" alt="картинка под загрузку" src="<%= ROUTES.imgEmptySrc %>">
+                <p class="popup__image-description  popup-fancy-desc"></p>
+            </div>
+        </div>
+
+        <div class="popup-fancy-section max-h-screen overflow-y-auto flex flex-col gap-5"> <!-- сюда надо инициализировать класс section -->
+
+        </div>
+      </div>
+
+
+      <!-- Карточка картинки -->
+      <template id="card-fancy-template">
+        <div class="card-fancy max-w-72 p-2">
+          <img class="card-fancy-img w-full mb-1" src="<%= ROUTES.imgEmptySrc %>" alt="">
+          <p class="card-fancy-description text-xs"></p>
+        </div>
+      </template>
+  </body>
+</html>

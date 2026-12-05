@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link href="<%= canonicalURL %>/about/"  rel="canonical" />
+  </head>
+
+  <body class="page">
+    <%= include('./inner-metrika.html') %>
+
+      <header class="header header-up content">
+        <a href="/" class="header__logo"><img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термоблок"/></a>
+        <div class="header__right">
+          <%= include('./insets/asides/inner-header.html') %>
+        </div>
+      </header>
+      <div class="flexburton__breadcrumbs content mb-10">
+        <a class="flexburton__breadcrumbs-link" href="/">Главная</a>
+        <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_type_here" href="/<%= page.filename %>">О компании</a>
+      </div>
+    <main>
+
+      <div class="content container-2">
+        <video  poster="images/bg_onload.svg" class="myvideo company-description__video max-w-[calc(100%-40px)] rounded-xl overflow-hidden" autoplay
+                playsinline="playsinline" muted="muted" loop="loop">
+                <source src="/videos/tm_test_video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+        </video>
+
+        <div>
+        <h1 class="title-page mt-0">О компании</h1>
+
+        <p class="text-m">Наше предприятие производит самый широкий типоразмерный ряд теплообменных пластин и уплотнений в России, <span class="span span_color_orange span-no-wrap">от
+            ДУ25 до ДУ250</span> включительно. На базе пластин собственной разработки, ООО «Термоблок» производит разборные
+            пластинчатые теплообменники марки <img class="inline-block" src="/src/images/svg-teplohit.svg" style="height: 22px;position: relative;" alt="Теплохит"> для систем отопления, горячего водоснабжения и вентиляции, а
+            также в качестве охладителя или нагревателя практически любых жидкостей в широком диапазоне температур и
+            давлений. Предприятие основано в 1997 году, имеет площадь около <span class="span-no-wrap">4000 м2</span>, численность сотрудников до 100
+            человек.</p>
+        <p class="text-m mt-6">Предприятие разрабатывает и само изготавливает формовочную оснастку, прессформы и штампы для производства
+            теплообменных пластин и уплотнений. Производство пластинчатого теплообменника начинается с формовки пластины, которая осуществляется на гидравлических прессах,
+            спроектированных и изготовленных усилиями завода. Опыт производства теплообменников - <span class="span span_color_orange">25 лет</span>,
+            что позволяет предприятию предлагать эффективные и качественные теплообменные решения по оптимальной для
+            заказчика цене.</p>
+        <p class="text-m mt-6">Вы можете прочитать подробнее про запуск в <a class="bem__link bem__link_color_theme link-beauty  span-bold" href="/blog-proizvodstva/plastinchatii-teploobmennik-du-250.html">производство пластинчатого теплообменника</a> ДУ250.</p>
+       </div>
+      </div>
+      <section class="container-2 content mt-28">
+        <span class="up-title up-title_svg">Производство</span>
+        <h2 class="subtitle">Полный цикл производства</h2>
+        <p class="text-m col-start-2 mb-6 mobile:col-start-1">Локализованный на территории предприятия</p>
+        <ul class="col-span-2">
+          <% cycleData.map((i,index)=> { %>
+            <li class="relative group transition-all duration-300 bg-[#151515] py-6 container-2 border-t border-primary-strokke1 -mb-32 <%=index===cycleData.length-1 ? 'mb-0 overflow-hidden' : ''%> hover:mb-0" style="z-index: <%=index+1%>;">
+              <figure class="relative w-[58%] pb-[40%] mobile:w-[45%] mobile:pb-[33%]">
+                <img class="absolute w-full h-full" src="/src/images/<%= i.image %>">
+              </figure>
+
+              <div>
+                <h3 class="text-2xl font-semibold text-[#d4d4d4] mobile:text-xl"><%= i.title %></h3>
+                <p class="text-[#d4d4d4] mt-8 max-w-[400px]"><%= i.desc %></p>
+              </div>
+              <% if (index===cycleData.length-1) { %>
+              <figure class="bg-[#151515]  transition-all duration-300 absolute bottom-0 left-0 w-full group-hover:translate-y-full h-28 z-10"></figure>
+              <% } %>
+            </li>
+          <% }) %>
+
+        </ul>
+
+      </section>
+
+      <section class="container-2 content mt-12">
+        <span class="up-title up-title_svg">Документы</span>
+        <div>
+        <h2 class="subtitle">Документация</h2>
+        <h3 class="up-text-title">Сертификаты</h3>
+        <div class="flex">
+          <img class="annotation__image" alt="Сертификат на пластинчатый теплообменник пищевой" src="/src/images/cert/certificate-p.png">
+          <img class="annotation__image" alt="Сертификат на пластинчатый теплообменник гвс и отопления" src="/src/images/cert/certificate-ti.png">
+          <img class="annotation__image" alt="Сертификат на пластинчатый теплообменник сейсмология" src="/src/images/cert/certificate-seismo.png">
+        </div>
+        <h3 class="up-text-title mt-20">Спецоценка условий труда</h3>
+        <a class="bem__link bem__link_download" href="/docu/Termoblok_Sout.pdf" download>Скачать спецоценку</a>
+
+        </div>
+     </section>
+    <section class="container-2 content mt-12">
+      <div>
+        <span class="up-title up-title_svg mb-16">О заводе</span>
+        <img class="w-3/4" alt="География поставок Барнаульского станкостроительного завода" src="/src/images/map_from_bsz.png">
+      </div>
+      <div class="">
+        <h2 class="subtitle">Барнаульский станкостроительный завод</h2>
+        <p class="frombsz__paragraph">
+          ООО "Термоблок" - обособленное структурное подразделение <span class="span-no-wrap span-bold">АО ХК "Барнаульский станкостроительный завод"</span>. Совокупно предприятия
+          Холдинга поставляют свою продукцию в 30 стран мира и более 50 регионов России. Холдинг непрерывно работает над освоением
+          новых изделий и расширением рынков сбыта.
+        </p>
+        <h3 class="subtitle-smm">БСЗ сегодня</h3>
+        <ul class="grid grid-cols-3 gap-5 *:text-[64px] mobile:*:text-4xl *:font-semibold *:text-white">
+          <li>
+           12 <p class="text-sm uppercase font-normal">предприятий</p>
+          </li>
+          <li>
+           2000 <p class="text-sm uppercase font-normal">сотрудников</p>
+          </li>
+          <li>
+            85 <p class="text-sm uppercase font-normal">лет работы</p>
+          </li>
+        </ul>
+        <h3 class="up-text-title mt-14">Производство теплообменников на заводе</h3>
+        <p class="frombsz__paragraph"><span class="span span-bold">Производство пластинчатых теплообменников</span> берет свое начало с 1985 года, когда завод начал производство первых пластинчатых охладителей для молочной промышленности.</p>
+        <div style="display: flex; align-items: center; max-width: 100%;">
+          <img style="min-width: 0; max-width: 100%; flex-basis: 300px; margin-right: 10px; border-radius: 10px;" src="/src/images/stankor-gkh.png" alt="Пластинчатые разборные теплообменники барнаульские первые серии">
+          <img style="min-width: 0; max-width: 100%; flex-basis: 300px; border-radius: 10px;" src="/src/images/stankor-food.png" alt="Пластинчатые пищевые теплообменники барнаульские первые серии">
+        </div>
+        <p class="frombsz__paragraph">На данный момент серийно изготавливется линейка тепоообменных пластин "ТИ". Постоянно разрабатываются новые пластины и уплотнения: в 2020 году запущена в производство пластина ДУ250. </p>
+      </div>
+
+    </section>
+
+
+  </main>
+
+  <%= include('./insets/asides/map-section.html') %>
+  <%= include('./insets/asides/inner-footer.html') %>
+
+  <!--Форма модального окна с картинкой-->
+  <div class="popup popup_darked popup-viewport">
+    <div class="popup__container">
+        <button class="popup__button-close link-beauty popup__button-close_food" type="button"></button>
+        <div class="popup__image-view popup__image-view_food">
+            <img class="popup__image popup__image_food" alt="картинка под загрузку" src="/src/images/svg-elems/preloader.gif">
+            <p class="popup__image-description popup__image-description_food"></p>
+        </div>
+    </div>
+  </div>
+
+
+
+  </body>
+</html>

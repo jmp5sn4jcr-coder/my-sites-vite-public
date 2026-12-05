@@ -1,0 +1,15 @@
+.bpla {
+    background-image: url(../../../images/vmo-bpla-spec.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: auto 120%;
+    padding: 30px;
+    padding-bottom: 50px;
+    border: 1px solid #AEC0CF;
+    border-radius: 16px;
+}
+
+.bpla__main-draw {
+    border: 1px solid #010C5C;
+    @apply  w-full h-full cursor-pointer object-cover object-center;
+}

@@ -1,0 +1,18 @@
+@import url(./__heading/choice-form__heading.css);
+@import url(./__input/choice-form__input.css);
+@import url(./__label/choice-form__label.css);
+@import url(./__splitter/choice-form__splitter.css);
+
+.choice-form {
+  display: flex;
+  align-items: center;
+  padding: 20px 0 20px;
+  flex-wrap: wrap;
+}
+
+.choice-form_page_service {
+  padding: 0 0 10px;
+}
+
+
+

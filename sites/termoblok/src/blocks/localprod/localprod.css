@@ -1,0 +1,104 @@
+.localprod {
+  position: relative;
+ 
+
+  /*background-color: #2f2f2fab;*/
+  background-size: 50vw 20vh;
+  background-position: bottom;
+ /* background-size: 682px 455px;
+  background: url(../../images/feynman8.png) no-repeat bottom left;
+*/
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 3;
+  align-self: stretch;
+}
+
+.localprod__content {
+  display: flex;
+  flex-direction: row;
+ 
+  align-items: stretch;
+  justify-content: space-evenly;
+}
+
+.localprod__image {
+  position: relative;
+  z-index: 3; 
+  
+  flex: 0 1 30%;
+  
+  object-fit: contain;
+  
+}
+
+.localprod__adv {
+  flex: 0 1 50%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+@media screen and (max-width: 768px) {
+.localprod__image {
+  max-height: 20vh;
+}
+}
+
+.localprod_bg_orange {
+  background: url(../../images/orgnge_bg_db_section.svg) no-repeat bottom left;
+}
+
+.localprod_size_50 {
+  padding-top: 0;
+/*background-size: 582px 355px;*/
+}
+
+@media screen and (max-width: 768px) {
+  .localprod_size_50 {
+    max-width: 100%;
+  }
+}
+/*
+@media screen and (max-width:1024px) {
+  .localprod {
+  background-size: 450px;
+  }
+}
+
+
+
+@media screen and (max-width:600px) {
+  .localprod {
+  background-size: 373px;
+  }
+}
+*/
+.localprod__after {
+transition: all 1s linear;
+
+position: absolute;
+bottom: 0;
+right: 0;
+height: 2px;
+width: calc(100% - 682px);
+background: linear-gradient(90.05deg, rgba(196, 196, 196, 0) 0.03%, #74686573 71.01%, rgba(196, 196, 196, 0) 99.51%);
+/*animation: fadeInOutMy 3s linear;*/
+}
+
+.localprod::after{
+  position: absolute;
+  content: '';
+  height: 20vh;
+  width: 100%;
+
+  background: linear-gradient(180deg, rgba(125, 125, 125, 0.024) 0%, rgba(125, 125, 125, 0.3) 54.23%, rgba(125, 125, 125, 0) 100%);;
+  bottom: 90px;
+  left: 0;
+}
+
+
+
+

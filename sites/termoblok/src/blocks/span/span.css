@@ -1,0 +1,66 @@
+.span{
+    color: #c4c4c4dc;
+}
+
+.span_comment {
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+}
+
+.span_color_orange {
+    font-weight: 600;
+    color: #E7441C;
+}
+
+.span-color-theme {
+  color: var(--main-color);
+}
+
+.span-alt-color-theme {
+  color: var(--main-equivalent-color);
+}
+
+.span-info-some {
+  color: var(--main-equivalent-color);
+  font-weight: 500;
+  letter-spacing: .005em;
+}
+
+.span-bolder {
+  font-weight: 700;
+}
+
+.span-bold {
+  font-weight: 800;
+}
+
+.span-bold_spacing {
+  letter-spacing: 0.05em;
+}
+.span-decoration-none {
+  text-decoration: none;
+}
+.span_uppercase {
+    text-transform: uppercase;
+}
+
+.span-no-wrap {
+  white-space: nowrap;
+}
+
+.span-mobile-show {
+  display: none;
+}
+@media screen and (max-width: 768px) {
+  .span-bsz {
+    font-size: 10px;
+  }
+  .span-mobile-hidden {
+    display: none;
+  }
+  .span-mobile-show {
+    display: block;
+    font-weight: 600;
+  }
+}

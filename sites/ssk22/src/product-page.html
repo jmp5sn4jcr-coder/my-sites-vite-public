@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= `${page.title} ${type} ${sposobUstanovki} гранёная ГОСТ` %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename%>"  rel="canonical" />
+</head>
+<body class="page">
+  <%= include('./inner-metrika.html') %>
+  <header class="border-b border-primary-lighterdouble">
+    <%=include('./insets/inner-header.html',{ROUTES: ROUTES, contacts: contactsData, 'theme': 'transparent', page: 'default'}) %>
+  </header>
+  <div class="relative flex ">
+    <ul class="breadcrumbs">
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="<%= ROUTES.oporyMain %>">Опоры освещения</a></li>
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="<%= ROUTES[categoryID] %>"><%= catForCrumbs %></a></li>
+    </ul>
+  </div>
+  <main>
+      <div class="content">
+        <div class="flex w-full pt-10 mobile:flex-col mobile:*:basis-auto">
+          <div class="basis-1/4 mobile:h-3/6 overflow-hidden">
+            <img class="w-full sticky top-0" src="/src/images/prod-<%= oporaData['type'] %>.png" alt="опора освещения"> 
+          </div>
+          <div class="basis-3/4 mobile:mt-10">
+            <h1 class="text-primary-darker font-bold text-5xl uppercase max-w-[906px] mobile:text-3xl"><%= page.title %></h1>
+            <p class="my-8 text-xl max-w-2xl"><%= desc %><%= gostName ? ` Обозначение по ГОСТ 32947-2014: ${gostName}` : '' %></p>
+            <ul class="max-w-[445px] mt-20 text-xl mobile:text-lg w-full *:mb-5 *:border-b *:border-dotted *:border-primary-darker *:w-full *:flex *:justify-between">
+              <li><h3 class="bg-white relative top-2">Высота</h3> <p class="bg-white relative top-2"><%= Number(oporaData['H'])/1000 %> метров</p></li>
+              <% if (type === 'силовая') {%>
+                <li><h3 class="bg-white relative top-2">Максимальная нагрузка</h3>   <p class="bg-white relative top-2"><%= Number(oporaData['P'])/100 %> kH (<%= oporaData['P'] %> кг)</p></li>
+              <% } %>
+              <li><h3 class="bg-white relative top-2">Тип опоры</h3>  <p class="bg-white relative top-2"><%= type %></p></li>
+              <li><h3 class="bg-white relative top-2">Диаметр верхний</h3> <p class="bg-white relative top-2"><%= oporaData['Db'] %></p></li>
+              <li><h3 class="bg-white relative top-2">Диаметр нижний</h3> <p class="bg-white relative top-2"><%= oporaData['Dh']%></p></li>
+              <li><h3 class="bg-white relative top-2">Возможность подвески СИП</h3> <p class="bg-white relative top-2"><%= type === 'силовая' ? 'да' : 'нет' %></p></li>
+              <li><h3 class="bg-white relative top-2">Вес опоры</h3> <p class="bg-white relative top-2"><%= oporaData['Massa']%> кг</p></li>
+            </ul>
+            <button class="<%= ctaButtonClass %> ui-button mt-4" href="/about/" data-additional="опору <%= page.title %>">Оставить заявку на опору</button>
+            <div class="mt-20">
+              <h2 class="text-2xl font-bold text-primary-darker">Дополнительные характеристики</h2>
+              <ul class="max-w-[445px] mt-7 text-xl mobile:text-base w-full *:mb-5 *:pb-5 *:border-b *:border-primary-white *:w-full *:flex *:justify-between">
+              <% if (sposobUstanovki === 'фланцевая') {%>
+                <li>Размер фланца: <span><%= oporaData['A']%> мм</span></li>
+                <li>Межцентровое расстояние: <span><%= oporaData['B']%> мм</span></li>
+                <li>Количество отверстий: <span><%= oporaData['n']%> шт</span></li>
+                <li>Диаметр отверстий: <span><%= oporaData['d']%></span></li>
+              <% } %>
+                <li>Возможность покраски: <span>да</span></li>
+                <li>Покрытие: <span>горячее цинкование</span></li>
+                <li>Срок службы: <span>25-30 лет</span></li>
+              </ul>
+            </div>
+        </div>
+      </div>
+    </div>
+    <section class="relative">
+      <div class="content ssk-grid items-stretch py-32">
+        <!--<div class="w-3/4 ml-auto mobile:w-full">-->
+        <h2 class="up-title up-title_svg uppercase mb-auto text-primary-accent">Документация и чертеж</h2>
+        <% if (oporaData.drawing) { %>
+          <img src=<%= `https://xn--80aaygbafnegdzdefffgu5dvg6c.xn--p1ai/api-images/drawings/${oporaData['type']}/${oporaData.drawing}` %> alt="Чертеж опоры <%= page.title.split(' ')[1] %>">
+        <% } %>
+
+        <div class="flex flex-col justify-between">
+          <p class="text-xl mb-10">Станкостальконструкция является производителем опоры <%= page.title.split(' ')[1] %>. <%= catForCrumbs %> изготавливаются строго согласно ГОСТ, также возможно индивидуальное изменение конструкции под Ваши потребности. На базе данной опоры <%= `${type[0].toUpperCase()}${sposobUstanovki[0].toUpperCase()}Г` %> изготавливаются множество специализированных опор высотой <%= Number(oporaData['H'])/1000 %> метров<%= type === 'силовая' ? ` и боковой нагрузкой ${oporaData['P']} кг.` : '.' %></p>
+         <!--<div class="flex mobile:flex-col-reverse mobile:*:basis-auto">
+         <img class="basis-[444px] min-w-0 w-full" src="/src/images/test-drawing.png" alt="Чертёж опоры сфг">
+          <div class="flex flex-col justify-between ml-5 max-w-[600px] mobile:ml-0">
+            <div class="text-themewhite text-xl">
+              <p>
+                Металлическая силовая опора фланцевая граненая. Максимальная допустимая боковая статическая нагрузка 4 kH (409 кг).
+              </p>
+              <h4 class="font-bold mt-20 mb-3">Опоры изготавливаются в различных модификациях:</h4>
+              <ul>
+                <li>8, 9 или 10 метров (высота над поверхностью земли)</li>
+                <li>подводом к верхней части опоры или внутренним подводом с обслуживанием через боковой лючок в нижней части опоры</li>
+              </ul>
+            </div>-->
+            <div class="flex flex-col mobile:mt-10 mobile:mb-4">
+              <a class="<%= ctaButtonClass %> ui-button" href="#" data-additional="опору <%= page.title %> и приложить чертёж">Запросить чертёж</a>
+              <a class="<%= ctaButtonClass %> ui-button mt-4" href="#" data-additional="опору <%= page.title %> и необходима консультация со специалистом">Нужна консультация</a>
+            </div>
+          </div>
+          <!--</div>
+        </div>
+        </div>-->
+      </div>
+    </section>
+    
+  </main>
+  <%= include('./insets/form-section-test.html',{title: false}) %>
+  <!--FOOTER-->
+  <%= include('./insets/inner-footer.html',{ROUTES: ROUTES, contacts: contactsData}) %>
+</body>
+</html>

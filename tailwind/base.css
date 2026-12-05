@@ -1,0 +1,67 @@
+/*
+  Общая база Tailwind 4 для всех сайтов монорепо. Подключается из tailwind/<site>.css.
+  Выводит тему и preflight; утилиты выводит CSS сайта директивой
+  `@tailwind utilities source(none);` в конце своих базовых стилей (пути — @source сайта).
+  preflight и утилиты — вне каскадных слоёв, как в v3: иначе любой CSS сайта вне слоя
+  (normalize.css, блоки) перебивает утилиты независимо от специфичности.
+*/
+@layer theme;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css";
+@import "./v3-colors.css";
+
+@plugin "@tailwindcss/typography";
+
+/* Брейкпоинты: только max-width, как в v3 (theme.screens: { mobile: { max: '639px' }, ... }).
+   Порядок объявления = порядок в CSS: от широких к узким, чтобы узкий перебивал широкий. */
+@theme {
+  --breakpoint-*: initial;
+  /* системный шрифт по умолчанию — как в v3 (в 4.3 стек изменён) */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+@custom-variant bpc (@media (max-width: 1921px));
+@custom-variant pc (@media (max-width: 1537px));
+@custom-variant mvpc (@media (max-width: 1441px));
+@custom-variant olpc (@media (max-width: 1241px));
+@custom-variant laptop (@media (max-width: 1025px));
+@custom-variant laptopcl (@media (max-width: 768px));
+@custom-variant mobile (@media (max-width: 639px));
+@custom-variant mobilesm (@media (max-width: 345px));
+
+/* hover: как в v3 — без обёртки @media (hover: hover) */
+@custom-variant hover (&:hover);
+
+/* Размеры шрифта с абсолютным line-height, как в v3 (в v4 он безразмерный) */
+@theme {
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/* safelist из tailwind.config.js */
+@source inline("opacity-10 translate-x-5 translate-x-20 duration-300 transition-all duration-200");
+
+/* Совместимость с preflight v3 */
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: var(--color-gray-200, currentcolor);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-gray-400);
+}
+button,
+[role="button"] {
+  cursor: pointer;
+}
+:disabled {
+  cursor: default;
+}

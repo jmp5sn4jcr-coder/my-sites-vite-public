@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Теплообменник <%-naznach %> <%-sreda1%>-<%-sreda2%> <%-moshnostNumber%> <%-moshnostMeasure%> пластинчатый</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://www.termoblok.ru/<%= page.filename %>"  rel="canonical" />
+</head>
+<body class="page">
+  <%= include('./inner-metrika.html') %>
+
+  <header class="header header-up content">
+    <a href="/" class="header__logo"><img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термблок"></a>
+    <div class="header__right">
+      <%= include('./insets/asides/inner-header.html') %>
+    </div>
+  </header>
+  <main class="content">
+    <div class="flexburton__breadcrumbs ">
+      <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec" href="/">Главная</a>
+      <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec" href="/plastinchatye-teploobmenniki/">Пластинчатые теплообменники</a>
+      <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec" href="/plastinchatye-teploobmenniki/<%= categoryPath%>/"><%= categoryName %></a>
+      <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec flexburton__breadcrumbs-link_type_here" href="/<%= page.filename %>">Теплообменник <%= moshnostNumber %><%= moshnostMeasure %><%= naznach ? ` на ${naznach}` : '' %> </a>
+    </div>
+
+    <div class="container-12 mt-14">
+      <span class="up-title up-title_svg row-span-3 col-span-5">Пример расчёта теплообменника мощностью <%= moshnostNumber %> <%= moshnostMeasure %></span>
+      <h1 class="title-page mt-0 col-span-7">Теплообменник <%= moshnostNumber %> <%= moshnostMeasure %></h1>
+      <p class="text-m col-span-7 max-w-3xl">
+        Теплообменник расчитан для двух сред, по греющей стороне: <span class="text-orange font-medium"><%=sreda1%></span>, по нагреваемой <span class="text-orange font-medium"><%=sreda2%></span>
+        <%= naznach==='гвс' ? `для системы горячего водоснабжения` : '' %><%= naznach==='отопление' ? `для системы отопления` : '' %>. Пластинчатый теплообменник <%= `${name.split(':')[1].toUpperCase().split('-')[0]}` %> на <%= plastinKolich %> пластин (<%= `${name.split(':')[1].toUpperCase().trim()}` %>)
+        способен обеспечить мощность <%= moshnostNumber %> <%= moshnostMeasure %> и имеет оптимальный запас поверхности теплообмена   <%= naznach ? `для ${naznach}` : '' %> <%= zapasPoverhnosti %>%. Общая площадь теплообмена составляет <%= sOfHeatexchange%> м<sup>2</sup>.
+        Условный диаметр присоединений теплообменника по греющей и нагреваемой среде ДУ<%= nagrSredaConnection.du%>.
+      </p>
+      <% if (typeof priceItem!=='undefined' && priceItem.price_rub) { %>
+        <div class="col-span-7">
+          <p class="text-xl mt-8 text-white"><span class="text-gray-400 font-medium">Цена по прайсу</span>: <%= priceItem.price_rub*1.2 %> руб. включая НДС</p>
+          <p class="text-xl mt-2 text-white"><span class="text-gray-400 font-medium">Наличие товара</span>: В наличии</p>
+          <p class="text-xl mt-2 text-white"><span class="text-gray-400 font-medium">Поставка</span>: В течение 2-3 дней</p>
+          <p class="text-xl mt-2 text-white"><span class="text-gray-400 font-medium">Отгрузка</span>: Со склада ООО Термоблок</p>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="container-12 pt-4 border-t border-primary-strokke1 mt-14">
+      <span class="up-title up-title_svg row-span-2 col-span-5">Основное</span>
+      <div class="col-span-7">
+
+        <h2 class="subtitle">Основные параметра теплообменника:</h2>
+        <ul class="text-m">
+          <li><%= `${name.split(':')[0]} ${name.split(':')[1].toUpperCase()}` %></li>
+          <%= naznach ? `<li>Назначение теплообменника: ${naznach} ${naznach ==='гвс' ? `(горячее водоснабжение\)` : ''}</li>` : '' %>
+          <li>Мощность теплообменника <span class="span-500 span-alt-color-brand"><%= moshnostNumber %> <%= moshnostMeasure %></span></li>
+          <li>Количество пластин в теплообменнике: <%= plastinKolich %></li>
+        </ul>
+        <table class="text-gray-50 my-4 table-auto border-collapse border border-primary-strokke1">
+          <thead class="text-base border-primary-strokke1 border-b relative z-[1] mobile:text-sm">
+            <tr class="*:px-5 *:py-4 *:font-medium *:text-left divide-x divide-solid divide-primary-strokke1 mobile:*:p-1 ">
+                <th class="">Рабочие параметры</th>
+                <th>Греющая среда (<%=sreda1%>)</th>
+                <th class="">Нагреваемая среда (<%=sreda2%>)</th>
+            </tr>
+          </thead>
+          <tbody class="text-base relative z-0 divide-y divide-solid divide-primary-strokke1  mobile:text-sm">
+            <tr class="*:px-5 *:pb-3 *:pt-5  divide-x divide-solid divide-primary-strokke1 mobile:*:px-1">
+              <td>Температура на входе</td>
+              <td><%= grSredaParameters.in %> °C</td>
+              <td><%= nagrSredaParameters.in %> °C</td>
+            </tr>
+            <tr class="*:px-5 *:py-3  divide-x divide-solid divide-primary-strokke1 mobile:*:px-1">
+              <td>Температура на выходе</td>
+              <td><%= grSredaParameters.out %> °C</td>
+              <td><%= nagrSredaParameters.out %> °C</td>
+            </tr>
+            <tr class="*:px-5 *:py-3 divide-x divide-solid divide-primary-strokke1 mobile:*:px-1">
+              <td>Массовый расход</td>
+              <td><%= grSredaParameters.consumption %></td>
+              <td><%= nagrSredaParameters.consumption %></td>
+            </tr>
+            <tr class="*:px-5 *:py-3 divide-x divide-solid divide-primary-strokke1 mobile:*:px-1">
+              <td class="rounded-bl-lg">Потери напора</td>
+              <td><%= grSredaParameters.pressureLoss %></td>
+              <td class="rounded-br-lg"><%= nagrSredaParameters.pressureLoss %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    <div class="container-12 pt-4 border-t border-primary-strokke1 mt-14">
+        <span class="up-title up-title_svg row-span-2 col-span-5">Дополнительно</span>
+        <div class="col-span-7">
+
+        <ul class="text-base text-gray-200 mobile:text-sm">
+          <li>Расчёт № <%= (tiNumberFromTm !== '') ? tiNumberFromTm : '<span class="span-200 span-color-gray span-comment">(номер расчёта не закреплен)</span>' %></li>
+          <li>Площадь теплообмена: <span class="span-500 span-alt-color-brand"><%= sOfHeatexchange%> м<sup>2</sup></span></li>
+          <li>Запас поверхности: <%= zapasPoverhnosti %>%</li>
+          <li>Каналов по греющей среде <%= grSredaConnection.kanalsNumber %> (<%= grSredaConnection.kanalsRaskladka %>)</li>
+          <li>Каналов по нагреваемой среде <%= nagrSredaConnection.kanalsNumber %> (<%= nagrSredaConnection.kanalsRaskladka %>)</li>
+        </ul>
+        <h3 class="subtitle-sm mt-12 mb-8">Присоединения к теплообменнику</h3>
+        <p class="text-m">
+          Теплообменник по греющей среде имеет тип присоединения <span class="text-orange font-medium"><%= grSredaConnection.type%></span>  (ДУ <%= grSredaConnection.du%>), по нагреваемой среде
+          <span class="text-orange font-medium"><%= nagrSredaConnection.type%></span> (ДУ <%= nagrSredaConnection.du%>).
+        </p>
+        <div style="max-width: 99%;">
+          <svg class="my-10 w-full max-w-xs skew-y-[15deg]" style="padding: 1%;"  viewBox="0 0 450 573" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect class="fill-[--main-color]" x="110.5" y="16.5" width="339" height="489" fill="#ececec"  stroke="black"/>
+              <rect  class="stroke-[#4a0e0e] stroke-2" x="110.5" y="16.5" width="339" height="489" stroke="black"/>
+              <rect class="fill-[--main-color]" x="0.5" y="83.5" width="339" height="489"  stroke="black"/>
+              <circle cx="80" cy="163" r="40" fill="#1F1F1F"/>
+              <path class="fill-red-700 stroke-red-800 stroke-2" d="M38.9393 201.939C38.3536 202.525 38.3536 203.475 38.9393 204.061C39.5251 204.646 40.4749 204.646 41.0607 204.061L38.9393 201.939ZM80 163L63.2697 167.483L75.5171 179.73L80 163ZM41.0607 204.061L71.5147 173.607L69.3934 171.485L38.9393 201.939L41.0607 204.061Z" fill="#E9E9E9"/>
+              <circle cx="260" cy="163" r="40" fill="#1F1F1F"/>
+              <path class="fill-blue-500 stroke-blue-500 stroke-2" d="M220 203L236.73 198.517L224.483 186.27L220 203ZM261.061 164.061C261.646 163.475 261.646 162.525 261.061 161.939C260.475 161.354 259.525 161.354 258.939 161.939L261.061 164.061ZM230.607 194.515L261.061 164.061L258.939 161.939L228.485 192.393L230.607 194.515Z" fill="#E9E9E9"/>
+              <circle cx="260" cy="493" r="40" fill="#1F1F1F"/>
+              <path class="fill-blue-500 stroke-blue-500 stroke-2"  d="M222.561 532.561C221.975 533.146 221.025 533.146 220.439 532.561C219.854 531.975 219.854 531.025 220.439 530.439L222.561 532.561ZM260 493L255.517 509.73L243.27 497.483L260 493ZM220.439 530.439L249.393 501.485L251.515 503.607L222.561 532.561L220.439 530.439Z" fill="#E9E9E9"/>
+              <circle cx="80" cy="493" r="40" fill="#1F1F1F"/>
+              <path class="fill-red-700 stroke-red-800 stroke-2" d="M41.5 531.5L46.144 514.814L58.2728 527.179L41.5 531.5ZM79.6996 491.929C80.291 491.349 81.2407 491.358 81.8208 491.95C82.401 492.541 82.3918 493.491 81.8004 494.071L79.6996 491.929ZM50.0872 520.976L79.6996 491.929L81.8004 494.071L52.188 523.117L50.0872 520.976Z" fill="#E9E9E9"/>
+              <rect class="stroke-2 stroke-[#2c0808]" y="83" width="340" height="490" stroke="black"/>
+            </svg>
+          </div>
+          <h3 class="subtitle-sm mt-12 mb-8">Дополнительные параметры теплообменника</h3>
+          <ul class="bem__list" style="margin-bottom: 40px;">
+            <li>Вес теплообменника (нетто): <%= massa %> кг</li>
+          </ul>
+        </div>
+        <% if (naznach === 'отопление') { %>
+          <div class="col-span-7 py-4 border-t border-primary-strokke1 my-20">
+            <a class="text-orange text-2xl max-w-[338px] font-semibold link-beauty block" href="/plastinchatye-teploobmenniki/otoplenie/">Пластинчатые теплообменники для отопления --></a>
+          </div>
+        <% } %>
+        <% if (naznach === 'гвс') { %>
+          <div class="col-span-7 py-4 border-t border-primary-strokke1 my-20">
+            <a class="text-orange text-2xl max-w-[338px] font-semibold link-beauty  block" href="/plastinchatye-teploobmenniki/goryachee-vodosnabzhenie-gvs/">Пластинчатые теплообменники для гвс --></a>
+          </div>
+        <% } %>
+    </div>
+  </main>
+<script type="application/json" id="jsraschet">
+  <%= JSON.stringify(page.templateParameters) %>
+</script>
+<!--FOOTER-->
+<%= include('./insets/asides/inner-footer.html') %>
+<!--Форма расчёта теплообменника  -->
+
+
+</body>
+</html>

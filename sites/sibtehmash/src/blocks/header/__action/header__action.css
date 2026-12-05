@@ -1,0 +1,9 @@
+.header__action {
+  align-self: auto;
+}
+
+@media (max-width: 1025px) {
+  .header__action {
+    display: none;
+  }
+}

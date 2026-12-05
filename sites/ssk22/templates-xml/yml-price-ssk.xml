@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="<%= dateNowUtc %>">
+    <shop>
+        <name>StankoSteelConstruction</name>
+        <company>ООО "Станкостальконструкция"</company>
+        <url>https://станкостальконструкция.рф</url>
+        <currencies>
+            <currency id="RUR" rate="1"/>
+        </currencies>
+        <categories>
+            <category id="11">Опоры освещения</category>
+            <category id="7" parentId="1">Опоры граненые конические ОГК</category>
+            <category id="1" parentId="1">Опоры силовые фланцевые граненые СФГ</category>
+        </categories>
+        <offers>
+            <% priceItems.map((op)=> { %>
+                <offer id="<%= op.id %>">
+                    <name><%= op.name %></name>
+                    <url>https://станкостальконструкция.рф/<%= op.linkPath %></url>
+                    <price><%= op.price_rub %></price>
+                    <currencyId>RUR</currencyId>
+                    <categoryId><%= op.category_id %></categoryId>
+                    <picture>https://станкостальконструкция.рф/<%= op.image_fileName %></picture>
+                    <description>
+                        <![CDATA[
+                            Опора <%= op.name %><%= op.gostName ? `(наиманование согласно ГОСТ ${op.gostName})`: ''%> - <%= op.cat_type_ru %>. 
+                            Высота опоры - <%= op.H/1000 %> м. 
+                        ]]>
+                    </description>
+                    <param name="Вес опоры" unit="кг"><%= op.massa %></param>
+                    <param name="Высота опоры"><%= op.H %></param>
+
+                    <% if (op.H1) {%>
+                        <param name="Высота приложения максимального горизонтального усилия (H1)"><%= op.H1 %></param>
+                    <% } %>
+
+                    <% if (op.h1) {%>
+                        <param name="Высота фундамента (подземной части)"><%= op.h1 %></param>
+                    <% } %>
+
+                    <% if (op.Dh) {%>
+                        <param name="Диаметр в нижней части опоры"><%= op.Dh %></param>
+                    <% } %>
+
+                    <% if (op.Db) {%>
+                        <param name="Диаметр в вехней части опоры"><%= op.Db %></param>
+                    <% } %>
+
+                    <% if (op.d) {%>
+                        <param name="Номинальный диаметр резьбы крепёжных изделий"><%= op.d %></param>
+                    <% } %>
+
+                    <% if (op.n) {%>
+                        <param name="Количество отверстий во фланце под крепежные изделия"><%= op.n %></param>
+                    <% } %>
+
+                    <% if (op.A) {%>
+                        <param name="Размер фланца"><%= op.A %></param>
+                    <% } %>
+
+                    <% if (op.B) {%>
+                        <param name="Межосевое расстояние крепёжных деталей во фланце"><%= op.B %></param>
+                    <% } %>
+
+                    <% if (op.V) {%>
+                        <param name="Высота лючка"><%= op.V %></param>
+                    <% } %>
+
+                    <% if (op.G) {%>
+                        <param name="Ширина лючка"><%= op.G %></param>
+                    <% } %>
+                </offer>
+            <% }) %>
+        </offers>
+    </shop>
+</yml_catalog>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>"  rel="canonical" />
+</head>
+<body class="page">
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <%= include('./inner-metrika.html') %>
+      <main>
+        <div class="burton bg-top pb-14 pt-4 relative h-screen flex flex-col">
+          <header class="content z-10 w-full relative border-b border-primary-white">
+            <%=include('./insets/inner-header.html',{ROUTES: ROUTES, contacts: contactsData, 'theme': 'transparent', page: 'main'}) %>
+          </header>
+          <div class="content w-full relative z-[3] basis-full flex flex-col justify-end items-start">
+            <h1 class="text-9xl pc:text-[90px] pc:max-w-6xl laptop:text-5xl mobile:text-4xl mobilesm:text-2xl uppercase font-bold text-white">Производство многогранных опор</h1>
+            <div>
+              <p class="text-white text-lg leading-tight mt-8 mb-6 max-w-[420px]">Предприятие крупного промышленного холдинга «Барнаульский станкостроительный завод»</p>
+              <ul class="flex gap-5 mobile:flex-col mobile:*:basis-auto">
+                <li class="basis-1/2  w-full">
+                  <a class="bem__link bem__link_download text-base text-primary-accent py-[14px] bg-white rounded mobile:py-3" href="<%= ROUTES.priceFile %>" download>Скачать прайс</a>
+                </li>
+                <li class="basis-1/2 w-full">
+                  <a class="bem__link bem__link_newwindow text-base text-primary-accent py-[14px] bg-white rounded mobile:py-3" href="<%= ROUTES.catalog %>">Смотреть каталог</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <section class="content my-[130px]">
+          <h2 class="up-title up-title_svg mb-[46px]">Продукция</h2>
+          <ul class="grid grid-cols-4 gap-5 mt-14 olpc:grid-cols-2 mobile:grid-cols-1">
+            <% categoriesPageMain.map(i => {%>
+                <li class="card">
+                    <a class="card__link basis-full" href="<%= ROUTES[i.pageId] %>">
+                        <h2 class="card__title card__title_page_main text-primary-darker"><%= i.title %></h2>
+                        <p class="text-lg leading-snug mt-5 mb-[35px] text-primary-accent">
+                          <%= i.desc %>
+                        </p>
+                        <img class="w-full mt-auto" src="/src/images/maincards/<%= i.pageId %>.jpg" alt="<%= i.title %>">
+                        <svg class="card__svg fill-primary-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" />
+                        </svg>                  
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+        </section>
+        <section class="overflow-hidden">
+          <div class="content">
+            <span class="mb-5 up-title up-title_svg">О компании</span>
+            <div class="grid grid-cols-4 olpc:grid-cols-2 gap-5 laptop:grid-cols-1 laptop:*:col-start-1">
+              <h2 class="col-span-2 olpc:col-span-1 max-w-[500px] text-4xl font-bold text-primary-darker pt-2">Завод по производству металлических опор</h2>
+              <div class="olpc:col-start-2 ">
+                <p class="text-lg leading-tight text-primary-darker">ООО «Станкостальконструкция» создано в январе 2020 года на базе Акционерного Общества «Холдинговая Компания «Барнаульский Станкостроительный Завод». Наше предприятие специализируется на производстве строительных металлоконструкций.</p> 
+                <p class="text-lg leading-tight mt-2 text-primary-darker">Основная продукция - многогранные металлические опоры освещения всех типов, опоры ЛЭП и контактных сетей.</p>
+              </div>
+              <p class=" olpc:col-start-2 text-lg leading-tight text-primary-darker">
+                Также мы <span class="font-semibold">изготавливаем нестандартные металлонструкции</span>: опалубки для заливки бетонных опор, комплектующие к дну тонара и прочие металлоизделия из габаритного листа где нужна гибка и резка. Наше конструкторское бюро поможет спроектировать решение.
+              </p>
+            </div>
+            <div class="grid grid-cols-4 gap-5 mt-6 laptop:grid-cols-2">
+              <a class="block col-start-3 laptop:col-start-1 p-5 text-white text-lg text-center rounded-lg bg-primary-accent" href="<%= ROUTES.uslugiAndEquip %>">смотреть парк оборудования и услуги</a>
+            </div>
+            <figure class="panel relative mt-14 mb-7 after:transition-all after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-primary-dark/35 after:z-[1] hover:after:bg-primary-dark/20">
+              <img class="w-full h-full object-cover object-center" src="/src/images/lpopory-cover-new.jpg" alt="цех по производству металлических граненых конических опор освещения в барнауле">
+              <div class="svg-plus-in absolute z-[2] top-1/2 left-1/3 group flex items-center">
+                <svg class="group-hover:-rotate-45 group-hover:fill-primary-dark group-hover:stroke-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.1" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>            
+                <p class="text-sm w-36 p-3 bg-themewhite rounded-xs border border-primary invisible group-hover:visible">Гидравлический тандемный пресс</p>              
+              </div>
+              <div class="svg-plus-in absolute z-[2] bottom-1/3 right-1/4 group flex items-center flex-row-reverse">
+                <svg class="group-hover:-rotate-45 group-hover:fill-primary-dark group-hover:stroke-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.1" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>            
+                <p class="text-sm w-36 p-3 bg-themewhite rounded-xs border border-primary invisible relative translate-x-[50%] group-hover:visible group-hover:translate-x-[0]">Автоматическая сварка шва</p>              
+              </div>
+              <div class="svg-plus-in absolute z-[2] bottom-14 right-1/3 group flex items-center">
+                <svg class="group-hover:-rotate-45 group-hover:fill-primary-dark group-hover:stroke-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.1" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>            
+                <p class="text-sm w-36 p-3 bg-themewhite rounded-xs border border-primary invisible group-hover:visible">Заготовки готовой продукции</p>              
+              </div>
+            </figure>
+          </div>
+        </section>
+        
+        <section class="content mt-[100px]">
+          <h2 class="up-title up-title_svg mb-[30px]">Новости</h2>
+          <ul class="">
+            <% newsData.slice(0,4).map((i, index) => { %>
+              <li class="newscard relative <%= index===0 ? `newscard_active` : '' %>">
+                <span class="newscard__numb mobile:hidden">(<%= index+1 %>)</span>
+                <figure class="newscard__image-cont">
+                  <img class="newscard__image object-cover object-center transition-all rounded duration-300 group-hover:scale-110" src="<%= i.poster %>" alt="участие в конкурсе лучший по профессии">
+                  <a class="newscard__link-mobile " href="/news/<%= i.isStaticPage %>">перейти</a>
+                </figure>
+                <div class="col-span-2 pr-16">
+                  <h3 class="newscard__title"><%= i.title %></h3>
+                  <p class="newscard__desc w-1/2 mvpc:w-full"><%= i.intro %></p>
+                  <a class="p-5 block newscard__link" href="/news/<%= i.isStaticPage %>"><span class="hidden absolute z-[2] top-0 left-0 w-full h-full"></span>перейти</a>
+                </div>
+                <svg class="newscard__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" >
+                  <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-.53 14.03a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06l-1.72 1.72V8.25a.75.75 0 0 0-1.5 0v5.69l-1.72-1.72a.75.75 0 0 0-1.06 1.06l3 3Z" clip-rule="evenodd" />
+                </svg>            
+              </li>
+            <% }) %>
+          </ul>
+          <div class="content grid grid-cols-4 gap-5 mt-20 mb-48 mobile:grid-cols-1 mobile:*:col-start-1">
+            <a class="col-start-3 text-center block text-lg text-white bg-primary-accent rounded-lg p-5" href="<%=ROUTES.news %>">смотреть больше</a>
+          </div>
+        </section>
+        <section class="content py-10 mb-20 relative bpla">
+          <p class="up-title up-title_svg mb-[30px]">Новое оборудование</p>
+         
+          <div class="grid grid-cols-3 olpc:grid-cols-2 gap-5 laptop:grid-cols-1 laptop:*:col-start-1">
+            <h2 class="col-span-2 max-w-[500px] text-4xl font-bold text-primary-darker pt-2">Мачты стойки механической защиты от БПЛА</h2>
+            
+            
+            <div class=" ">
+              <p class="text-lg leading-tight text-primary-darker mb-6">Стойки механической защиты представляют собой модификации высокомачтовых опор и силовых граненых опор, изготавливаемых для систем защиты от беспилотных летательных аппаратов</p> 
+              <button class="ui-button <%= ctaButtonClass %> col-start-2 mobile:col-span-3 transition-all duration-300 hover:bg-primary-white">Запросить КП на мачты защиты от бпла</button>
+            </div>
+  
+          </div>
+
+          <div class="grid grid-cols-4 mt-20">
+            <div>
+              <img class="<%= popupImageClass %> bpla__main-draw" src="https://станкостальконструкция.рф/api-images/gallery/docs/mini/sk-bpla-16-iv-c_stojka-koncevaya-dlya-zashhity-ot-bpla.jpg" data-src="https://станкостальконструкция.рф/watermarkedapi-images/gallery/docs/base_page/sk-bpla-16-iv-c_stojka-koncevaya-dlya-zashhity-ot-bpla.jpg" alt="Чертеж мачты механической защиты" >
+              <p class="my-2">Модификация мачты БПЛА на базе опоры ВМО</p>
+            </div>
+          </div>
+        </section>
+        
+        <section class="content">
+          <!--<figure class="absolute top-0 left-0  pc:-translate-y-[50%]">
+            <img src="/src/images/svg/dec-left-top-white.svg" alt="Декор">
+          </figure>-->
+          <h2 class="up-title up-title_svg mb-[30px]">Документы на продукцию</h2>
+          <ul class="grid grid-cols-4 gap-5 olpc:grid-cols-2  *:rounded-lg *:overflow-hidden">
+            
+            <li class="sert-grid__list-item <%= popupImageClass %>">
+              <img class="w-full h-full object-cover object-top" src="/src/images/sert-vmo.png" alt="Сертификат на производство высокомачтовых опор освещения">
+            </li>
+            <li class="sert-grid__list-item <%= popupImageClass %>">
+              <img class="w-full h-full object-cover object-top" src="/src/images/sert-vmo.png" alt="Сертификат на производство высокомачтовых опор освещения">
+            </li>
+            <li class="sert-grid__list-item <%= popupImageClass %>">
+              <img class="w-full h-full object-cover object-top" src="/src/images/sert-opory-1.png" alt="Сертификат на производство опор освещения">
+            </li>
+            <li class="sert-grid__list-item <%= popupImageClass %>">
+              <img class="w-full h-full object-cover object-top" src="/src/images/sert-opory-2.png" alt="Сертификат на производство опор освещения, страница 2">
+            </li>
+          </ul>
+          <div class="flex gap-5 mt-10  mb-24">
+            <ul class="w-[calc(50%-10px)]  ml-auto laptop:w-full">
+              <li>
+                <a href="<%= ROUTES.oprosniiFile %>" class="link-beauty flex w-full text-xl text-primary-accent justify-between border-b border-primary-lighter pt-7 pb-4" download>
+                    Опросный лист для подбора опоры освещения
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-10 bg-primary-accent stroke-white p-2 rounded-lg">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                </a>
+            </li>
+              <li>
+                  <a href="<%= ROUTES.stoFile %>" class="link-beauty flex w-full text-xl text-primary-accent justify-between border-b border-primary-lighter pt-7 pb-4" download>
+                      СТО для проектных организаций
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-10 bg-primary-accent stroke-white p-2 rounded-lg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                  </a>
+              </li>
+              <li>
+                <a href="<%= ROUTES.priceFile %>" class="link-beauty flex w-full text-xl text-primary-accent justify-between border-b border-primary-lighter pt-7 pb-4" download>
+                    Прайс-лист
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-10 bg-primary-accent stroke-white p-2 rounded-lg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                </a>
+            </li>
+          </ul>
+        </div>
+        <!--<div class="content grid grid-cols-4 gap-5 mt-20">
+          <a class="col-start-3 text-center block text-lg text-white bg-primary-accent rounded-lg p-5" href="<%=ROUTES.news %>">смотреть больше</a>
+        </div>-->
+        </section>
+
+        <section class="content grid items-start grid-cols-4 gap-5 my-14 olpc:grid-cols-2 mobile:grid-cols-1">
+          <h2 class="up-title up-title_svg mb-[46px]">Услуги завода</h2>
+          <ul class="*:cursor-pointer  col-span-3 grid grid-cols-3 gap-5 olpc:col-span-2 mobile:col-span-1 olpc:grid-cols-2 mobile:grid-cols-1">
+            <li class="hover:bg-primary-white transition-all card  p-[30px] <%= ctaButtonClass %>" data-additional="гибку листового металла большого размера">
+              <h3 class="card__title">Гибка металла на тандемном прессе</h3>
+              <img class="w-full mt-auto h-56 object-cover object-center rounded-lg" src="/src/images/uslugi/pressmini.png" alt="Листогиб большого размера">
+              <p class="workflow__card-desc">Длина 12400 мм <b>&</b> Толщина 8 мм</p>
+              <p class="workflow__card-desc"></p>
+              <p class="workflow__card-desc">Усилие 1000 тонн и раздвижная матрица</p>
+            </li>
+            <li class="hover:bg-primary-white transition-all card p-[30px] <%= ctaButtonClass %>" data-additional="плазменную резку крупных листов металла">
+              <h3 class="card__title">Плазменная резка металла</h3>
+              <img class="w-full mt-auto  h-56 object-cover object-center rounded-lg" src="/src/images/uslugi/pl2.png" alt="Плазменная резка фланцев">
+              <p class="workflow__card-desc">Лист 2000 мм <b>х</b> 12000 мм</p>
+              <p class="workflow__card-desc">Техника оборудована ЧПУ-суппортом, с автоматическим отслеживанием высоты</p>
+            </li>
+            <li class="hover:bg-primary-white transition-all card p-[30px] <%= ctaButtonClass %>" data-additional="газовую резку крупных листов металла">
+              <h3 class="card__title">Газовая резка металла с ЧПУ</h3>
+              <img class="w-full mt-auto  h-56 object-cover object-center rounded-lg" src="/src/images/uslugi/gaz1.png" alt="Газовая резка">
+              <p class="workflow__card-desc">Лист 2000 мм <b>х</b> 12000 мм</p>
+              <p class="workflow__card-desc">Толщина до 150 мм</p>
+            </li>    
+          </ul>
+        </section>
+        
+        <%= include('./insets/form-section-test.html',{title: false}) %>
+      </main>
+     
+      <!--FOOTER-->
+      <%= include('./insets/inner-footer.html',{ROUTES: ROUTES, contacts: contactsData}) %>
+      </div>
+    </div>
+     <!--POPUPS-->
+     <%= include('./insets/popups/popupImage.html') %>
+    <template id="news-template">
+      <li class="news-card news-section-mainpage__list-item group ">
+        <figure class="news-section-mainpage__image overflow-hidden group-hover:opacity-95">
+          <img class="news-card__image w-full h-full object-cover object-center transition-all duration-300 group-hover:scale-105" src="" alt="участие в конкурсе лучший по профессии">
+        </figure>
+        <div class="pr-24 relative mt-3  h-32 mobile:pr-0"> 
+          <p class="news-card__date text-base text-primary-dark absolute top-0 right-0 mobile:relative">formattedDate</p>
+          <h3 class="news-card__title pc:text-base mobile:text-sm text-primary-black max-w-[400px] group-hover:text-secondary-darker">title</h3>
+          <p class="news-card__intro text-base mobile:text-sm mt-1">intro</p>
+        </div>
+        <a class="news-card__link" href="#"><span class="absolute top-0 left-0 w-full h-full"></span></a>
+      </li>
+    </template>
+</body>
+</html>

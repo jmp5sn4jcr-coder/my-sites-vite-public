@@ -1,0 +1,25 @@
+/*
+  Брейкпоинты (как в tailwind.config.js, все max-width):
+  bpc 1921 · pc 1537 · mvpc 1441 · olpc 1241 · laptop 1025 · laptopcl 768 · mobile 639 · mobilesm 345
+
+  Масштабирование: всё в rem от 1440-версии.
+  1440–1920: корневой шрифт растёт плавно (100vw / 90), выше 1921 фиксирован.
+  Ниже 1441 — 16px.
+*/
+.page {
+  font-size: 21.3333px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 1921px) {
+  .page {
+    font-size: calc(100vw / 90);
+  }
+}
+
+@media (max-width: 1441px) {
+  .page {
+    font-size: 16px;
+  }
+}

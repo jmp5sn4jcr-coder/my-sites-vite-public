@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{seoTitle}}</title>
+    <meta name="keywords" content="{{seoKeywords}}" />
+    <meta name="description" content="{{seoDescription}}" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/{{filePath}}"  rel="canonical" />
+  </head>
+  <body class="page">
+    <%= include('./inner-metrika.html') %>
+    <header class="header header-up content">
+      <a href="/" class="header__logo"><img src="/src/images/header-logo-1.svg" class="header__logo-img" alt="Лого Термоблок"/></a>
+      <div class="header__right">
+        <%= include('./insets/asides/inner-header.html') %>
+      </div>
+    </header>
+    <main class="content prose prose-termoblok" style="margin-top: 60px; margin-bottom: 60px;">
+      <h1>{{question}}</h1>
+      <p style="white-space: pre-wrap;">{{{answer}}}</p>
+      <h2>Схожие вопросы</h2>
+      <ul>
+        {{#each add_questions}}
+          <li>
+            <h3>{{this.add_question}}</h3>
+            <p>{{{this.add_answer}}}</p>
+          </li>
+        {{/each}}
+      </ul>
+    </main>
+    <%= include('./insets/asides/map-section.html') %>
+
+
+    <!--FOOTER-->
+    <%= include('./insets/asides/inner-footer.html') %>
+    <%= include('./insets/popup-mini-form.html') %>
+    <%= include('./insets/popup-big-form.html') %>
+  </body>
+</html>

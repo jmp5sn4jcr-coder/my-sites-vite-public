@@ -1,0 +1,54 @@
+{
+  "name": "tm-project",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Монорепо статических сайтов (Vite)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev:ssk22": "node scripts/site.mjs dev ssk22",
+    "build:ssk22": "node scripts/site.mjs build ssk22",
+    "preview:ssk22": "node scripts/site.mjs preview ssk22",
+    "dev:sibtehmash": "node scripts/site.mjs dev sibtehmash",
+    "build:sibtehmash": "node scripts/site.mjs build sibtehmash",
+    "preview:sibtehmash": "node scripts/site.mjs preview sibtehmash",
+    "dev:termoblok": "node scripts/site.mjs dev termoblok",
+    "build:termoblok": "node scripts/site.mjs build termoblok",
+    "preview:termoblok": "node scripts/site.mjs preview termoblok",
+    "build:all": "node scripts/site.mjs build all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YaSlovar21/tm-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/YaSlovar21/tm-project/issues"
+  },
+  "homepage": "https://github.com/YaSlovar21/tm-project#readme",
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "expr-eval": "^2.0.2",
+    "gsap": "^3.13.0",
+    "simple-parallax-js": "^5.6.2",
+    "swiper": "^6.6.2",
+    "three": "^0.177.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "autoprefixer": "^10.4.21",
+    "html-minifier-terser": "^7.2.0",
+    "node-html-parser": "^9.0.11",
+    "transliteration": "^2.7.0",
+    "lodash": "^4.17.21",
+    "postcss": "^8.5.6",
+    "postcss-calc": "^8.2.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}

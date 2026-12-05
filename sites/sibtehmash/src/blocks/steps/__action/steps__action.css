@@ -1,0 +1,5 @@
+@media (max-width: 1025px) {
+  .steps__action {
+    order: 3;
+  }
+}

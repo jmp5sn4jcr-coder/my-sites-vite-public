@@ -1,0 +1,94 @@
+@import url(./__intro/bpou__intro.css);
+@import url(./__heading/bpou__heading.css);
+@import url(./__description/bpou__description.css);
+
+.bpou {
+  display: flex;
+  max-width: 1600px;
+
+  justify-content: space-between;
+
+  position: relative;
+  margin: 40px auto 20px;
+  /*margin-top: 140px;
+  padding-bottom: 20px; временно*/
+  padding: 0px calc((1600px - 80%) / 2);
+  box-sizing: border-box;
+  background-color: #f2f2f214;
+  border-radius: 20px;
+  border: 1px solid #1f1f1f;
+  box-shadow: 1px 2px 1px rgb(0 0 0 / 22%);
+}
+
+.bpou__wrapper {
+
+}
+
+.bpou::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 10px;
+    width: 55%;
+    height: 2px;
+    background-color: rgba(255, 108, 50, 0.774);
+}
+
+.bpou::after {
+    content: '';
+    position: absolute;
+    bottom: 0%;
+    left: 10px;
+    width: 60%;
+    height: 2px;
+    background-color: rgba(255, 108, 50, 0.42);
+}
+@media screen and (max-width: 1640px) {
+  .bpou {
+    max-width: calc(100% - 40px);
+    padding: 0 40px;
+  }/*
+  .bpou::after {
+    left: -20px;
+  }
+  .bpou::before {
+    right: -20px;
+  }*/
+}
+
+@media screen and (max-width: 768px) {
+  .bpou {
+    flex-direction: column-reverse;
+    max-height: auto;
+  }
+}
+
+.bpou__image-container {
+    flex: 0 1 545px;
+    display: flex;
+    min-height: 400px;
+}
+
+.bpou__info {
+    flex: 0 1 560px;
+    margin: 30px 0;
+}
+
+.bpou__image {
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    bottom: 10%;
+    object-fit: contain;
+    object-position: right;
+}
+
+@media screen and (max-width: 768px) {
+  .bpou__image-container {
+    min-height: auto;
+    flex-basis: auto;
+  }
+  .bpou__info {
+    flex-basis: auto;
+  }
+}

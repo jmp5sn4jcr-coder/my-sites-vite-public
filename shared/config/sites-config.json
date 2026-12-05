@@ -1,0 +1,42 @@
+{
+    
+    "ssk22": {
+      "textId": "ssk22",
+      "gateway": "api.ssk22.ru",
+      "incident_gateway": "станкостальконструкция.рф/api",
+      "incident_api_postfix": ".json",
+      "canonicalSiteUrl": "https://станкостальконструкция.рф",
+      "companyName": "ООО «Станкостальконструкция»",
+      "personalDataFields": "фамилия, имя, email, организация, город",
+      "companyInn": "2224201613",
+      "companyOgrn": "1202200001420",
+      "companySonsentEmail": "ssk@sskbsz.ru",
+      "metrikaCounter": "88973338"
+    },
+    "sibtehmash": {
+      "textId": "sibtehmash",
+      "gateway": "api.sibtehmash.ru",
+      "incident_gateway": "www.sibtehmash.ru/api",
+      "incident_api_postfix": ".json",
+      "canonicalSiteUrl": "https://www.sibtehmash.ru",
+      "companyName": "ООО Сибтехмаш",
+      "personalDataFields": "фамилия, имя, email, организация, город",
+      "companyInn": "222222",
+      "companyOgrn": "222222",
+      "companySonsentEmail": "info@sibtehmash.ru",
+      "metrikaCounter": "222222"
+    },
+    "termoblok": {
+      "textId": "termoblok",
+      "gateway": "api.termoblok.ru",
+      "incident_gateway": "www.termoblok.ru/api",
+      "incident_api_postfix": ".json",
+      "canonicalSiteUrl": "https://www.termoblok.ru",
+      "companyName": "ООО «Термоблок»",
+      "personalDataFields": "фамилия, имя, email, организация, город",
+      "companyInn": "2224044880",
+      "companyOgrn": "1022201529195",
+      "companySonsentEmail": "office@termoblok.ru",
+      "metrikaCounter": "56583337"
+    }
+  }

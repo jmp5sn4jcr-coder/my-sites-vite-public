@@ -1,0 +1,31 @@
+.contacts {
+
+}
+
+.contacts__subtitle {
+    @apply text-lg font-bold uppercase text-primary pb-1 border-b border-primary-lighter mobile:text-base;
+}
+
+.contacts__numb {
+    @apply mt-4 text-base text-primary-darker mobile:text-sm;
+}
+
+.contacts__numb_email {
+    @apply text-xl mobile:text-base;
+}
+
+.contacts__ya-map {
+    @apply border  rounded-lg overflow-hidden;
+
+    min-height: 400px;
+    max-width: 100%;
+    max-height: 700px;
+  
+    box-shadow: 0 1px 1px rgb(0 0 0 / 22%);
+}
+
+@media screen and (max-width: 630px) {
+    .contacts__ya-map {
+        max-height: 400px;
+    }
+}

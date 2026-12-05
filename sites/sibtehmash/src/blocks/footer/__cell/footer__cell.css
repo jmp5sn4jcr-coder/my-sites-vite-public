@@ -1,0 +1,5 @@
+.footer__cell {
+  display: flex;
+  flex-direction: column;
+  background-color: #e4e4e4;
+}

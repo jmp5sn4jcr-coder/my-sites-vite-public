@@ -1,0 +1,15 @@
+.glass-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.625rem 2.25rem;
+  border-radius: 0.25rem;
+  background-color: rgba(27, 27, 27, 0.3);
+  background-image: url('../../icons/mark-tl-white.svg'), url('../../icons/mark-tr-white.svg'), url('../../icons/mark-bl-white.svg'), url('../../icons/mark-br-white.svg');
+  background-position: left 0.75rem top 0.75rem, right 0.75rem top 0.75rem, left 0.75rem bottom 0.75rem, right 0.75rem bottom 0.75rem;
+  background-repeat: no-repeat;
+  background-size: 0.375rem 0.375rem;
+  -webkit-backdrop-filter: blur(34px);
+  backdrop-filter: blur(34px);
+  color: #fff;
+}

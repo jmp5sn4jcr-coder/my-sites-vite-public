@@ -1,0 +1,129 @@
+.burton {
+
+    position: relative;
+    height: 65vh;
+    min-height: 450px;
+    max-height: 756px;
+    /*background-color: #F2F2F2;*/
+    /* выше установили ограничения для секции */
+    display: flex;
+
+    /*
+    flex-direction: column;
+    align-items:flex-start;
+    justify-content: space-between;*/
+    justify-content: space-between;
+    overflow: hidden;
+
+    /*background-color: #f2f2f250;*/
+  }
+
+  .burton__left-side {
+    flex-basis: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items:flex-start;
+    justify-content: space-between;
+  }
+
+  .burton__main-image {
+    max-width: 60vw;
+    max-height: 50vh;
+  }
+  
+  .burton__right-side {
+    position: relative;
+    width: 40%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+  }
+
+  
+
+  @media screen and (max-width: 1025px) {
+    .burton {
+      height: 500px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .burton {
+      height: 250px;
+    }
+  }
+
+  .burton__breadcrumbs {
+    margin-left: 64px;
+    margin-top: 20px;
+    padding: 15px 0;
+    position: relative;
+    font-size: 18px;
+  }
+
+  .burton__breadcrumbs-link {
+    text-decoration: underline;
+    color: #f2f2f2;
+    line-height: 1.1;
+    margin-bottom: 7px;
+  }
+
+  .burton__breadcrumbs-link::after {
+    content: ' \2192';
+    color: #FF5E3A;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .burton__breadcrumbs-link_type_here {
+    text-decoration: none;
+  }
+  .burton__breadcrumbs-link_type_here::after {
+    content: '';
+  }
+  
+  @media screen and (max-width: 1024px) {
+    .burton__breadcrumbs{
+      margin-left: 10px;
+      font-size: 16px;
+    }
+  }
+  
+
+  @media screen and (max-width: 768px) {
+    .burton__breadcrumbs{
+      font-size: 14px;
+    }
+  }
+  
+
+  @media screen and (max-width: 550px) {
+    .burton__breadcrumbs {
+      font-size: 12px;
+    }
+  }
+
+/*
+.burton__breadcrumbs::after {
+    top:0;
+    left: -100%;
+    right: -5%;
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 210%;
+    border-radius: 7px;
+    background-color: rgba(242, 242, 242, 0.123);
+}
+
+*/
+.burton__btp {
+  position: absolute;
+  bottom: 150px;
+  right: -150px;
+  z-index: -1;
+  transform: scale(0.7);
+}

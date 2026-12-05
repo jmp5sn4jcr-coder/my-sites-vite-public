@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta property="og:site_name" content="СтанкоСтальКонструкция"/>
+  <meta property="og:title" content="<%= h1Title.split('»').join(' ').split('«').join(' ').split("\"").join(' ').split("\"").join(' ').trim() %>"/>
+  <meta property="og:image" content="<%= staticData.poster %>"/>
+
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+
+<body class="page ">
+  <%= include('./inner-metrika.html') %>
+  <%= include('./inner-metrika.html') %>
+  <header class="border-b border-primary-lighterdouble">
+    <%=include('./insets/inner-header.html',{ROUTES: ROUTES, contacts: contactsData, 'theme': 'transparent', page: 'default'}) %>
+  </header>
+    <!--<ul class="breadcrumbs">
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="<%= ROUTES.news %>">Новости производства</a></li>
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link"><%= h1Title %></a></li>
+    </ul>-->
+  <div class="content mb-10 mt-20 mobile:mb-10">
+    <a class="link-beauty ml-[25%] text-primary-darkerdouble text-2xl mobile:text-base mobile:ml-0" href="<%= ROUTES.news %>">&larr; Новости производства</a>
+  </div>
+  <main class="mobile:px-5">
+    <div class="content">
+      <article class="ml-[25%] mobile:ml-0 prose prose-lg prose-ssk olpc:prose-lg pc:prose-xl">
+        <h1 class="section-title text-primary-black normal-case not-prose"><%= h1Title %></h1>
+        <img src="<%= staticData.poster %>" alt="<%= h1Title.split('»').join(' ').split('«').join(' ').split("\"").join(' ').split("\"").join(' ').trim() %>">
+        <%= include(`./articles/${textArticleId}.html`, { popupImageClass }) %>
+      </article>
+    </div>
+    <h2 class="text-2xl mt-32 mb-16 inline-flex pl-10 pr-4 bg-themewhite text-primary-lighter relative after:-z-[1] after:w-[calc(100vw-40px)] after:h-[1px] after:bg-primary-lighterdouble after:absolute after:top-1/2 after:left-0 mobile:ml-2">Читайте также</h2>
+    <div class="grid grid-cols-3 gap-x-5 olpc:grid-cols-2 px-10 pb-20 mobile:px-2 laptop:grid-cols-1">
+      
+      <% newsData.filter(i => i.id !== staticData.id).map((i) => { %>
+        <li class="p-10  mb-5 relative rounded-xs flex flex-col justify-stretch bg-themewhite transition-all duration-300 border  border-primary-lighterdouble hover:bg-primary-white group mobile:p-5">
+          <span class="block text-sm text-primary mb-4"><%= i.formattedDate %></span>
+          <figure class="basis-80 h-full shrink-0 overflow-hidden group-hover:opacity-80">
+            <img class="w-full h-full object-cover transition-all duration-300 object-center group-hover:scale-110" src="<%= i.poster %>" alt="участие в конкурсе лучший по профессии">
+          </figure>
+          <div class="flex flex-col basis-full justify-between">
+           
+            <h3 class="text-xl mt-4 mb-2 max-w-[400px] group-hover:text-secondary-darker"><%= i.title %></h3>
+            <p class="text-base max-w-2xl my-2"><%= i.desc %></p>
+            <a class="mt-auto pt-10 bem__link bem__link_left bem__link_newwindow" href="<%= i.isStaticPage %>">Читать подробнее<span class="absolute top-0 left-0 w-full h-full"></span></a>
+          </div>
+        </li>
+      <% }) %>
+      </div>
+  </main>
+      
+  <%= include('./insets/form-section-test.html',{title: false}) %>
+  <!--FOOTER-->
+  <%= include('./insets/inner-footer.html',{ROUTES: ROUTES, contacts: contactsData}) %>
+  <!--POPUPS-->
+  <%= include('./insets/popups/popupImage.html') %>
+</body>
+</html>

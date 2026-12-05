@@ -1,0 +1,28 @@
+.hero__title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 6rem;
+  font-weight: 500;
+  line-height: 6.25rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1025px) {
+  .hero__title {
+    font-size: 4rem;
+    line-height: 4.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__title {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+}
+
+@media (max-width: 345px) {
+  .hero__title {
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+  }
+}

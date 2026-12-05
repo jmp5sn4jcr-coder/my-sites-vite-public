@@ -1,0 +1,16 @@
+<div class="shared-aside fixed w-40 right-0 top-[50%] -translate-y-1/2 z-[20] <%= __.info.aside_mod_class %>">
+    <ul class="shared-aside-list">
+        <% __.items.map((i) => { %>
+            <li class="shared-aside-list__item relative <%= i.popup_class %>">
+                <span>
+                    <%= i.title %>
+                </span>
+                <% if (i.link_url) {  %>
+                    <a href="<%= i.link_url %>" <%= i.is_download_link ? 'download' : '' %>>
+                        <span class="inset0"></span>
+                    </a>
+                <% } %>
+            </li>
+        <% }) %>
+    </ul>
+</div>

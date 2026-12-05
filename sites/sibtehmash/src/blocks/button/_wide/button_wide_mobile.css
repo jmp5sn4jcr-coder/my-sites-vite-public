@@ -1,0 +1,12 @@
+/* Кнопка на всю ширину на мобильных */
+@media (max-width: 639px) {
+  .button_wide_mobile {
+    display: flex;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .button_wide_mobile .button__label {
+    flex: 1 1 0%;
+  }
+}

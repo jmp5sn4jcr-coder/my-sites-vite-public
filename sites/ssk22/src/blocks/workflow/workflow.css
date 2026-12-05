@@ -1,0 +1,35 @@
+.workflow {
+    @apply h-screen max-h-[800px] laptop:h-auto laptop:max-h-max;
+    background-image: url(../../images/bg-filled.png);
+    background-position: top left;
+    background-size: cover;
+}
+
+.workflow__list {
+    @apply flex flex-col gap-5;
+}
+
+
+.workflow__card {
+    @apply p-5 bg-primary-lighterdouble/50 flex flex-col justify-start hover:bg-themewhite/90;
+}
+
+.workflow__card-span {
+    @apply block basis-1/3 text-xl mobile:text-sm;
+}
+
+.workflow__card-title {
+    @apply first-line:text-base text-secondary uppercase;
+}
+
+.workflow__card-subhead {
+    @apply uppercase text-xl text-primary-accent font-bold basis-[70px];
+}
+
+.workflow__card-desc {
+    /* leading-tight обычным свойством: @apply leading-* в v4 задаёт --tw-leading, и он перебивает text-* на том же элементе */
+    @apply text-lg text-primary-dark mt-2 mb-4;
+    line-height: 1.25;
+    @apply mobile:text-sm/5;
+}
+

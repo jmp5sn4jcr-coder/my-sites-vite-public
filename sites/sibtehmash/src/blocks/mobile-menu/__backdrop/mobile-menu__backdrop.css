@@ -1,0 +1,6 @@
+.mobile-menu__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(27, 27, 27, 0.6);
+  cursor: pointer;
+}

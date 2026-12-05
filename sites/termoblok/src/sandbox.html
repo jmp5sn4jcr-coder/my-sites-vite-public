@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+  </head>
+  <body class="page">
+    <style>
+      .nav-button {
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .nav-button[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+      }
+
+      .nav-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    </style>
+    <%= include('./inner-metrika.html') %>
+    <header class="header header-up content">
+      <a href="/" class="header__logo"><img src="/src/images/header-logo-1.svg" class="header__logo-img" alt="Лого Термоблок"/></a>
+      <div class="header__right">
+        <%= include('./insets/asides/inner-header.html') %>
+      </div>
+    </header>
+    <main class="content">
+      <h1 class="title-page">Тестовая среда </h1>
+      <%= formHtml %>
+
+
+      <h2 class="subtitle">А это JS Квиз</h2>
+      <div id="quiz-container">
+        <div class="quiz-preloader border-[6px] border-opacity-80 border-orange rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-lighter mx-auto"></div>
+      </div>
+      <div class="flex">
+        <button id="prev-btn" class="nav-button quiz__nav-button mr-2" hidden>Назад</button>
+        <button id="next-btn" class="nav-button quiz__nav-button" hidden>Далее</button>
+      </div>
+    </main>
+
+    <!-- Radio Item -->
+    <template id="radio-item-template">
+        <label class="relative cursor-pointer">
+          <input class="absolute top-0 left-0 peer" type="checkbox" value="">
+          <div class="flex  border border-transparent peer-checked:border-blue-500 peer-checked:bg-blacktheme peer-focus:ring-2 peer-focus:ring-blue-200 peer-checked:[&_svg]:opacity-100 peer-checked:[&_svg]:scale-100">
+            <!-- SVG галочка (скрыта по умолчанию) -->
+            <svg class="w-5 h-5 absolute -top-2 -right-2 stroke-blue-500 opacity-0 transition-opacity duration-200" viewBox="0 0 20 20" fill="currentColor">
+              <circle cx="10" cy="10" r="9" fill="white" stroke="currentColor" stroke-width="2"/>
+              <path fill-rule="evenodd" clip-rule="evenodd"  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+            </svg>
+            <img class="radio-image min-w-10 h-auto mr-2 basis-36" src="" alt="">
+            <div class="">
+              <h5 class="radio-item-title mb-2"></h5>
+              <p class="radio-item-desc"></p>
+            </div>
+          </div>
+        </label>
+    </template>
+
+    <!-- Radio Group -->
+    <template id="radio-template">
+      <div class="field-group"></div>
+    </template>
+
+    <!-- Text Field -->
+
+
+  <!-- Text Field -->
+  <template id="text-template">
+    <label class="text-field flex flex-col mb-4">
+      <span class="text-field-title mb-3 block"></span>
+      <input type="text" class="quiz__text-field text-field-input">
+    </label>
+  </template>
+    <!-- Info Field -->
+    <template id="info-template">
+      <div class="quiz__info-text info-text"></div>
+    </template>
+
+    <!-- Checkbox Group -->
+    <template id="checkbox-template">
+      <div class="checkbox-group"></div>
+    </template>
+    <%= include('./insets/asides/inner-footer.html') %>
+
+    <!--Шаблон формы-->
+    <template class="form-big-template">
+      <%= include('./insets/big-form-template.html') %>
+    </template>
+  </body>
+</html>

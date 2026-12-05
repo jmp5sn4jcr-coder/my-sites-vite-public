@@ -1,0 +1,11 @@
+.raschet-bem__temperatures {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+
+  margin: 0 auto;
+  width: 100%;
+  flex-basis: 252px;
+
+  min-height: 100px;
+}

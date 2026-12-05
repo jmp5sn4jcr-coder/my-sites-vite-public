@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link href="<%= canonicalURL %><%= linkPathFunc(currentPage) %>"  rel="canonical" />
+  </head>
+  <body class="page">
+    <%= include('./inner-metrika.html') %>
+      <header class="header header-up content">
+        <a href="/" class="header__logo"><img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термоблок"/></a>
+        <div class="header__right">
+          <%= include('./insets/asides/inner-header.html') %>
+        </div>
+      </header>
+      <div class="flexburton__breadcrumbs content mb-10">
+        <a class="flexburton__breadcrumbs-link" href="/">Главная</a>
+        <a class="flexburton__breadcrumbs-link" href="/about/">О компании</a>
+        <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_type_here" href="/about/gallery/">Галерея</a>
+      </div>
+    <main class="content pb-20">
+      <h1 class="title-page mt-0">Галерея производства</h1>
+      <ul class="grid grid-cols-3 gap-x-8 gap-y-12 items-start olpc:grid-cols-2 laptop:grid-cols-1 laptop:gap-y-16">
+      <% galleryData.map((photo)=> { %>
+        <li class="flex flex-col-reverse relative">
+          <h2 class="text-2xl mt-4 text-slate-300 font-medium mvpc:text-xl"><%= photo.title %></h2>
+          <img loading="lazy" class="rounded-lg w-full" src="<%= isDevServer ? 'https://www.termoblok.ru' : '' %>/api-images/gallery/<%= photo.fileName %>" alt="<%= photo.title %>">
+          <a class="" href="/about/gallery/<%= photo.textId%>.html">
+            <span class="inset0"></span>
+          </a>
+        </li>
+      <% }) %>
+      </ul>
+      <% if (totalPage!==1) { %>
+        <div class="py-2 flex mt-16 mb-6">
+        <% Array.from({length: totalPage}, (_, i) => i + 1).map(page => { %>
+          <a class="flex mr-2 px-4 py-3 rounded <%=page===currentPage ? 'bg-orange' : '' %> text-white text-2xl font-semibold" href="<%= linkPathFunc(page) %>"><%= page %> </a>
+        <% }) %>
+        </div>
+      <% } %>
+    </main>
+
+  <%= include('./insets/asides/inner-footer.html') %>
+
+  <!--Форма модального окна с картинкой-->
+  <div class="popup popup_darked popup-viewport">
+    <div class="popup__container">
+        <button class="popup__button-close link-beauty popup__button-close_food" type="button"></button>
+        <div class="popup__image-view popup__image-view_food">
+            <img class="popup__image popup__image_food" alt="картинка под загрузку" src="/src/images/svg-elems/preloader.gif">
+            <p class="popup__image-description popup__image-description_food"></p>
+        </div>
+    </div>
+  </div>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,253 @@
+/* Tailwind 4: тема, брейкпоинты и источники сайта — в tailwind/ssk22.css */
+@import "../../../../tailwind/ssk22.css";
+
+/* Как в v3: preflight → базовые стили → компоненты → утилиты → остальное, без каскадных слоёв
+   (иначе normalize.css и блоки из index.css, будучи вне слоя, перебивают утилиты) */
+/* базовые стили (бывш. @layer base) */
+article h2 {
+  @apply text-4xl my-2;
+}
+article h3 {
+  @apply text-2xl my-2;
+}
+article p {
+  @apply my-2;
+}
+
+.product-container table {
+  @apply text-gray-700 my-4 table-auto border-collapse;
+}
+
+.product-container table thead {
+  @apply bg-primary-white text-gray-800 text-base mobile:text-sm;
+}
+
+.product-container table thead tr {
+  @apply *:px-5 *:py-4 *:font-medium *:text-left divide-x divide-solid divide-[#1f1f1f];
+}
+
+.product-container table thead tr th:first-child {
+  @apply rounded-s-lg;
+}
+
+.product-container table thead tr th:last-child {
+  @apply rounded-e-lg;
+}
+
+.product-container table tbody {
+  @apply text-base  bg-primary-white  divide-y divide-solid divide-[#1f1f1f]  mobile:text-sm;
+}
+
+.product-container table tbody tr {
+  @apply *:px-5 *:pb-3 *:pt-5  divide-x divide-solid divide-[#1f1f1f];
+}
+
+article figure {
+  @apply min-h-32 rounded-xs relative cursor-pointer after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-primary-lighter/15 after:transition-all after:z-[1] hover:after:bg-primary-lighter/40;
+}
+article figure img {
+  @apply h-full w-full
+}
+
+/* компоненты (бывш. @layer components) */
+.scroll-factory::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+  background: #D1E2F1;
+  position: relative;
+  right: 10px;
+  
+}
+
+.scroll-factory::-webkit-scrollbar-thumb {
+  
+  background: #2D5F8B;
+  width: 8px;
+  height: 4px;
+  position: relative;
+  right: 40px;
+  cursor: pointer;
+}
+.up-title {
+  /* leading-none обычным свойством: @apply leading-* в v4 задаёт --tw-leading, и он перебивает text-* на том же элементе */
+  @apply text-lg font-semibold uppercase;
+  line-height: 1;
+  @apply mobile:text-base/6;
+}
+.up-title_svg {
+  @apply flex items-center;
+}
+.up-title_svg::before {
+  content: '';
+  width: 1em;
+  height: 1em;
+  margin-right: 5px;
+  background-image: url(../images/svg/ssk-up-title.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.up-title_svg-white::before {
+  background-image: url(../images/svg/ssk-up-title-white.svg);
+}
+.up-title_svg-primary::before {
+  background-image: url(../images/svg/ssk-up-title-primary.svg);
+}
+
+
+.section-title {
+  @apply text-4xl font-bold uppercase text-primary-white mb-16 pc:text-3xl mobile:text-2xl;
+}
+.section-title_cat {
+  @apply text-[2.5rem] mobile:text-2xl;
+}
+.ui-button {
+  @apply text-white p-5 lowercase text-lg bg-primary-accent hover:bg-primary-lightup rounded-lg hover:text-primary-accent transition-all duration-300;
+}
+.ui-button-white {
+  @apply transition-all duration-300 hover:bg-primary-white/20;
+}
+.svg-plus-in svg {
+  @apply fill-themewhite stroke-primary-darker w-14 h-14 mvpc:w-10 mvpc:h-10 transition-all ;
+}
+.main-product-link {
+  @apply block h-full p-5 relative pr-14 transition-all duration-300 hover:bg-primary-white;
+} 
+.main-product-link__title {
+  @apply h-24 font-medium text-primary-darker text-2xl pc:h-16 mobile:h-auto;
+}
+.main-product-link__title_category {
+  @apply font-bold; 
+}
+.inset0 {
+  @apply absolute top-0 left-0 w-full h-full;
+}
+.shading {
+  @apply relative after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-primary-dark/15 after:transition-all after:z-[1] hover:after:bg-primary-dark/40;
+}
+.shading_static {
+  @apply after:bg-primary-dark/30 hover:after:bg-primary-dark/30;
+}
+
+.corner-cropped {
+  @apply relative overflow-hidden before:w-1/4 before:h-1/4 before:bg-themewhite before:z-[3] before:absolute before:-left-24 before:-bottom-24 before:rotate-45;
+}
+
+.main-product-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr 1fr 1fr;
+  grid-template-rows: 239px;
+  grid-auto-rows: 239px;
+}
+
+
+/*--------------------------------*/
+.ssk-grid {
+  @apply grid grid-cols-4 gap-5 mt-14 olpc:grid-cols-2 mobile:grid-cols-1 ;
+}
+
+
+
+
+@media screen and (max-width: 1441px) {
+  .main-product-grid {
+    grid-template-columns: 341px 1fr 1fr
+  }
+}
+@media screen and (max-width: 638px) {
+    .main-product-grid {
+      grid-auto-rows: auto;
+      grid-template-rows: auto ;
+    }
+}
+ 
+.content {
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.content_right-orient {
+    max-width: calc(760px + 50%);
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.content-50 {
+  max-width: calc(var(--content-width)/2);
+}
+
+.content-33 {
+  max-width: calc(var(--content-width)/3);
+}
+.content-75 {
+  max-width: calc(var(--content-width)*0.75);
+}
+
+@media screen and (max-width: 1537px) {
+  .content {
+    /*max-width: 1366px;*/
+  }
+  .content_right-orient {
+    max-width: calc(var(--content-width)/2 + 50%);  
+  }
+}
+
+@media screen and (max-width: 1441px) {
+  .content {
+    max-width: calc(100% - 40px);
+  }
+  .content_right-orient {
+    max-width: calc(640px + 50%);  
+  }
+}
+
+@media screen and (max-width: 1025px) {
+  .content {
+    /*max-width: 768px;*/
+  }
+  .content_right-orient {
+    max-width: calc(384px + 50%);  
+  }
+}
+@media screen and (max-width: 769px) {
+  .content {
+    max-width: calc(100% - 16px);
+  }
+  .content_right-orient {
+    max-width: calc(100% - 16px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+.footer-link {
+  @apply text-base text-themewhite hover:text-secondary-lighter transition-all duration-300 mobile:text-base mobilesm:text-sm;
+}
+
+.footer__down::after {
+  @apply bg-primary-light;
+  content: '';
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  top: 54%;
+  left: 0;
+}
+
+/* утилиты Tailwind; источники — @source в tailwind/ssk22.css */
+@tailwind utilities source(none);
+
+
+:root {
+  --content-width: 1520px;
+  --content-width: calc(100% - 80px);
+}
+
+@media screen and (max-width: 1537px) {
+  :root {
+    --content-width: calc(100% - 40px);
+  }
+  
+}

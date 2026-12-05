@@ -1,0 +1,95 @@
+@reference "@site-tailwind";
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/root/root.css";
+
+@import "../styles/fonts.css";
+/*Спаны*/
+@import "../blocks/span/span.css";
+
+@import "../blocks/nav/nav.css";
+
+@import "../blocks/bem/__list/bem__list.css";
+@import "../blocks/bem/__list-item/bem__list-item.css";
+@import "../blocks/bem/__list-item/_flexed/bem__list-item_flexed.css";
+@import "../blocks/bem/__link/bem__link.css";
+@import "../blocks/bem/__link/_color_theme/bem__link_color_theme.css";
+@import "../blocks/bem/__link/_arrowright/bem__link_arrowright.css";
+@import "../blocks/bem/__link/_arrowup/bem__link_arrowup.css";
+
+@import "../blocks/wrap/wrap.css";
+
+@import "../blocks/flexburton/flexburton.css";
+
+@import "../blocks/flexburton/__breadcrumbs/flexburton__breadcrumbs.css";
+@import "../blocks/flexburton/__breadcrumbs-link/flexburton__breadcrumbs-link.css";
+
+@import "../blocks/flexburton/__title/flexburton__title.css";
+@import "../blocks/flexburton/__title/_size_m/flexburton__title_size_m.css";
+
+@import "../blocks/flexburton/__subtitle/flexburton__subtitle.css";
+@import "../blocks/flexburton/__subtitle/_size_m/flexburton__subtitle_size_m.css";
+@import "../blocks/flexburton/__link/flexburton__link.css";
+
+@import "../blocks/header/header.css";
+@import "../blocks/header/__title/header__title.css";
+@import "../blocks/header/__link/header__link.css";
+@import "../blocks/header/__lang-link/header__lang-link.css";
+@import "../blocks/header/__lang-link/_underlined/header__lang-link_underlined.css";
+@import "../blocks/header/__lang-column/header__lang-column.css";
+@import "../blocks/header/__contacts/header__contacts.css";
+
+
+@import "../blocks/sections/catalog-grid/catalog-grid.css";
+
+@import "../blocks/mainmodels/mainmodels.css";
+@import "../blocks/timodels/timodels.css";
+
+@import "../blocks/sections/specsec/specsec.css";
+@import "../blocks/figure/figure.css";
+
+/*ИНФОРМАЦИОННЫЙ РАЗДЕЛ*/
+@import "../blocks/image-and-text/image-and-text.css";
+@import "../blocks/info/info.css";
+
+@import "../blocks/info/__heading/info__heading.css";
+@import "../blocks/info/__hashtag/info__hashtag.css";
+@import "../blocks/info/__aside/info__aside.css";
+@import "../blocks/info/__aside-image/info__aside-image.css";
+@import "../blocks/info/__aside-button/info__aside-button.css";
+
+@import "../blocks/info/__relevance-title/info__relevance-title.css";
+
+@import "../blocks/info/__article-container/info__article-container.css";
+@import "../blocks/info/__parallax-bg/info__parallax-bg.css";
+
+@import "../blocks/info/__list/info__list.css";
+@import "../blocks/info/__list-item/info__list-item.css";
+
+@import "../blocks/info/__paragraph-title/info__paragraph-title.css";
+@import "../blocks/info/__paragraph-title/_sub/info__paragraph-title_sub.css";
+@import "../blocks/info/__paragraph-title/_alt-color/info__paragraph-title_alt-color.css";
+
+@import "../blocks/info/__link-in-text/info__link-in-text.css";
+@import "../blocks/info/__link-in-text/_button/info__link-in-text_button.css";
+@import "../blocks/info/__paragraph/info__paragraph.css";
+@import "../blocks/info/__paragraph/_type_list/info__paragraph_type_list.css";
+@import "../blocks/info/__paragraph/_sale/info__paragraph_sale.css";
+@import "../blocks/info/__paragraph/_intro/info__paragraph_intro.css";
+@import "../blocks/info/__paragraph/_sm/info__paragraph_sm.css";
+@import "../blocks/info/__tech-inline/info__tech-inline.css";
+
+
+@import "../blocks/info/__quote/info__quote.css";
+
+@import "../blocks/picwcaption/picwcaption.css";
+
+
+@import "../blocks/infocards/infocards.css";
+@import "../blocks/rtable/rtable.css";
+@import "../blocks/plastdetail/plastdetail.css";
+@import "../blocks/truncated-section/truncated-section.css";
+@import "../blocks/truncated-section/__more-button/truncated-section__more-button.css";
+
+@import "../blocks/footer/footer.css";
+
+@import "../blocks/link-beauty/link-beauty.css";

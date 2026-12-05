@@ -1,0 +1,111 @@
+<nav class="nav <%= page && page === 'main' ? 'nav_page_main' : '' %> ">
+    <div class="z-10 basis-[368px] shrink-0 mvpc:basis-[296px] laptop:basis-auto">
+   
+      <a class=" max-w-80 mvpc:max-w-72 min-w-0" href="/">
+        <% if (page !== 'main') { %>
+          <img class="mobile:hidden max-w-full min-w-0" src="/src/images/svg/logo-place-header.svg" alt="Лого">
+          <img class="hidden mobile:block" src="/src/images/svg/logo-mobile.svg" alt="Лого">
+        <% } else { %>
+          <img class="mobile:hidden max-w-full min-w-0" src="/src/images/svg/logo-place-header-theme-dark.svg" alt="Лого">
+          <img class="hidden mobile:block" src="/src/images/svg/logo-mobile-theme-dark.svg" alt="Лого">
+        <% } %>
+        
+      </a>
+  
+    </div>
+    <ul class="nav__menu-links <%= page === 'main' ? 'nav__menu-links_theme_dark' : '' %> col-start-8 col-span-8 ">
+      <li class="nav__ul-item">
+        <a class="nav__link" href="<%= ROUTES.catalog %>">Продукция</a>
+        <ul class="nav__submenu">
+          <li class="flex items-center relative group">
+            <a class="nav__sub-link transition-all border-b group-hover:text-primary-accent" href="<%= ROUTES.brackets %>">
+              <span class="absolute top-0 left-0 w-full h-full"></span>
+              Кронштейны под светильники
+            </a>
+          </li>
+          <li class="flex items-center relative group/subb">
+            <a class="nav__sub-link border-y transition-all relative group-hover/subb:text-primary-accent" href="<%= ROUTES.oporyMain %>">
+              <span class="absolute top-0 left-0 w-full h-full"></span>
+              Опоры освещения
+              <span class="block text-xs uppercase mt-1 text-gray-600">СФГ•СПГ•НФГ•НПГ•ОГК</span>
+              <span class="absolute top-5 right-0 transition-opacity duration-300 opacity-10 group-hover/subb:opacity-100">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                </svg>
+              </span>
+            </a>
+            <ul class="absolute left-full top-0  bg-primary-lightup border border-primary-lighterdouble w-full hidden group-hover/subb:block">
+              <li class="flex items-center relative">
+                <a class="nav__sub-link  nav__sub-link_subb border-b" href="<%= ROUTES.sfg %>">
+                  <span class="absolute top-0 left-0 w-full h-full"></span>
+                  Опоры силовые фланцевые граненые
+                </a>
+              </li>
+              <li class="flex items-center relative">
+                <a class="nav__sub-link nav__sub-link_subb border-y" href="<%= ROUTES.spg %>">
+                  <span class="absolute top-0 left-0 w-full h-full"></span>
+                  Опоры силовые прямостоечные граненые
+                </a>
+              </li>
+              <li class="flex items-center relative">
+                <a class="nav__sub-link nav__sub-link_subb border-y" href="<%= ROUTES.nfg %>">
+                  <span class="absolute top-0 left-0 w-full h-full"></span>
+                  Опоры несиловые фланцевые граненые
+                </a>
+              </li>
+              <li class="flex items-center relative">
+                <a class="nav__sub-link nav__sub-link_subb border-t" href="<%= ROUTES.npg %>">
+                  <span class="absolute top-0 left-0 w-full h-full"></span>
+                  Опоры несиловые прямостоечные граненые
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="flex items-center relative group">
+            <a class="nav__sub-link border-y transition-all group-hover:text-primary-accent" href="<%= ROUTES.machty %>">
+              <span class="absolute top-0 left-0 w-full h-full"></span>
+              Высокомачтовые опоры
+            </a>
+          </li>
+          <li class="flex items-center relative group">
+            <a class="nav__sub-link border-t transition-all group-hover:text-primary-accent" href="<%= ROUTES.fundamenty %>">
+              <span class="absolute top-0 left-0 w-full h-full"></span>
+              Фундаменты под опоры
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav__ul-item"><a class="nav__link" href="<%= ROUTES.news %>">Новости</a></li>
+      <li class="nav__ul-item"><a class="nav__link" href="<%= ROUTES.techDocs %>">Проектировщикам</a></li>
+      <li class="nav__ul-item">
+        <a class="nav__link" href="<%= ROUTES.about %>">О компании</a>
+        <ul class="nav__submenu bg-primary-light">
+          <li class="flex items-center relative group"><a class="nav__sub-link group-hover:text-primary-accent" href="<%= ROUTES.about %>">О производстве</a></li>
+          <li class="flex items-center relative group"><a class="nav__sub-link group-hover:text-primary-accent" href="<%= ROUTES.uslugiAndEquip %>">Парк оборудования и услуги</a></li>
+          <li class="flex items-center relative group"><a class="nav__sub-link group-hover:text-primary-accent" href="<%= ROUTES.ourValues %>">Наши ценности</a></li>
+          <!--<li class="flex items-center relative group"><a class="nav__sub-link group-hover:text-primary-accent" href="<%= ROUTES.about %>">Документация</a></li>-->
+        </ul>
+      </li>
+      <li class="nav__ul-item"><a class="nav__link" href="<%= ROUTES.contacts %>">Контакты</a></li>
+    </ul>
+
+    <ul class="z-10 flex items-center justify-end  basis-[368px] shrink-0  mvpc:basis-[296px]  laptop:basis-auto mobile:flex-col mobile:items-start">
+      <li class="flex items-center mr-5 mvpc:mr-3">
+        <svg class="size-6  mvpc:size-5 mr-2 mvpc:mr-1 nav__ic <%= page === 'main' ? 'nav__ic_theme_dark' : ''  %>" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.3" stroke="currentColor" >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+        </svg>               
+        <a class="text-xl font-medium text-primary-darker  <%= page ==='main' ? 'text-themewhite' : '' %>  pc:text-base mobile:text-base" href="mailto:info@ssk.ru">ssk@sskbsz.ru</a>
+      </li>
+      <li class="flex items-center">
+        <svg class="size-6 mvpc:size-5 mr-2  mvpc:mr-1 nav__ic <%= page === 'main' ? 'nav__ic_theme_dark' : '' %>"  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.3" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+        </svg>        
+        <a class="text-[18px] font-medium text-primary-darker <%= page ==='main' ? 'text-themewhite' : '' %>  pc:text-base mobile:text-base"  href="<%= contacts[2].contact_url %>"><%= contacts[2].contact_text %></a>
+      </li>
+    </ul>
+    <% if (page !== 'main') { %>
+      <button class="nav__mobile-icon"><img src="/src/images/svg/menu-link-mobile.svg" alt="Кнопка меню" ></button>
+    <% } else { %>
+      <button class="nav__mobile-icon"><img src="/src/images/svg/menu-link-mobile-theme-dark.svg" alt="Кнопка меню" ></button>
+    <% } %>
+</nav>

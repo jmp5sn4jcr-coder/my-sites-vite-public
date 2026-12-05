@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/blochnye-teplovye-punkty/"  rel="canonical" />
+  <style>
+    .swiper-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    .swiper-slide-btp {
+      text-align: center;
+      font-size: 18px;
+
+
+      /* Center slide text vertically */
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      align-self: flex-end;
+    }
+
+    .swiper-slide .btp-big-swiper__image {
+      display: block;
+      width: 100%;
+
+      object-fit: contain;
+      object-position: bottom;
+    }
+
+    .btp-big-swiper {
+      height: auto;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+
+      margin: 0px auto 20px;
+      border: 1px solid #1f1f1f;
+      background-color: #f2f2f221;
+      border-radius: 8px;
+      box-shadow: 1px 2px 1px rgb(0 0 0 / 22%);
+    }
+    .btp-big-swiper .swiper-wrapper {
+      align-items: flex-end;
+    }
+
+  </style>
+</head>
+
+<body class="page">
+    <%= include('./inner-metrika.html') %>
+    <header class="header header-up content">
+      <a href="/" class="header__logo"><img class="header__logo-img" alt="Лого Термоблок" src="/src/images/header-logo-1.svg"/></a>
+      <div class="header__right">
+        <%= include('./insets/asides/inner-header.html') %>
+      </div>
+    </header>
+    <main>
+      <div class="flexburton flexburton_test flexburton_static-bg">
+        <div class="flex w-full content">
+          <div class="basis-1/2 flex justify-center items-center">
+            <img class="flexburton__main-image" src="/src/images/btp-new-img.png" alt="Пластинчатый теплообменник">
+          </div>
+          <div class="basis-1/2 flex flex-col justify-between">
+            <div class="flexburton__breadcrumbs">
+              <a class="flexburton__breadcrumbs-link" href="/">Главная</a>
+              <a class="flexburton__breadcrumbs-link" href="/production.html">Продукция</a>
+              <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_type_here" href="/<%= page.filename %>">Блочные тепловые пункты</a>
+            </div>
+              <!--<img class="logo logo_place_header" src="images/logo-to-2_place_header.svg" alt="Профи">-->
+            <h1 class="title-page animated slower fadeInLeftPlastTo">Блочные тепловые пункты</h1>
+            <p class="flexburton__subtitle flexburton__subtitle_size_m"><!--Отечественные разборные пластинчатые теплообменники и пластины от производителя ООО "Термоблок"<br> с доставкой по России. --></p>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <section class="container-2 my-14">
+            <h2 class="up-title up-title_svg">О продкуции</h2>
+            <div class="">
+              <p class="text-m max-w-[760px]">БТП - блочные тепловые пункты - готовое решение от производителя теплообменного
+                оборудования. Другими словами, это блочные ИТП, которые изготавливаются и испытываются на территории
+                предприятия.</p>
+              <p class="text-m max-w-[760px] mt-5">На БТП, в отличие от ИТП, выдается гарантия целиком на изделие. Изготавливаем
+                блоки ГВС и блоки отопления по принципиальным схемам, которые представлены ниже, также вы можете заказать
+                автоматизированный тепловой пункт, заполнив опросный лист. Мы предлагаем купить блочные тепловые пункты по
+                выгодной цене, которую оперативно рассчитают инженеры предприятия ООО "Термоблок" и проконсультируют по вопросам
+                монтажа, доставки и сервису оборудования.</p>
+            </div>
+        </section>
+        <section class="container-2 ">
+          <h2 class="up-title up-title_svg">Схемы узлов</h2>
+          <div class="">
+            <h2 class="subtitle max-w-[760px]">Схемы комплектации тепловых пунтков</h2>
+            <p class="text-m max-w-[760px]">Мы предлагаем блочные тепловые пункты, изготавливаемые в соответствии с типовыми схемами комплектации. В зависимости от используемого оборудования, а также от конкретных условий эксплуатации, возможно добавление в тепловой пункт дополнительных элементов. Внесение изменений в схему теплового узла под требования заказчика допускается. К примеру, может быть добавлен резервный насос или резервный теплообменник.</p>
+          </div>
+          <div class="col-span-2 mt-8 *:pt-4 *:border-t *:border-primary-strokke1 *:grid *:grid-cols-12">
+            <div  class="btp-shemes-section">
+              <ul class="btp-schemes__pagination-container bem__list">
+                <li class="btp-schemes__bullet btp-schemes__bullet_active" tabindex="0">
+                  <h3 class="btp-schemes__bullet-title">Узел ввода и учета тепловой энергии</h3>
+                  <p class="btp-schemes__bullet-desc">Узел ввода</p>
+                </li>
+                <li class="btp-schemes__bullet" tabindex="0">
+                  <h3 class="btp-schemes__bullet-title">Узел на отопление зависимое</h3>
+                  <p class="btp-schemes__bullet-desc">Зависимая схема подключения отопления</p>
+                </li>
+                <li class="btp-schemes__bullet" tabindex="0">
+                  <h3 class="btp-schemes__bullet-title">Узел отопления с независимой схемой подключения</h3>
+                  <p class="btp-schemes__bullet-desc">Независимое отопление</p>
+                </li>
+                <li class="btp-schemes__bullet" tabindex="0">
+                  <h3 class="btp-schemes__bullet-title">Тепловой узел горячего водоснабжения с одноступенчатым теплообменником гвс</h3>
+                  <p class="btp-schemes__bullet-desc">Одноступенчатое ГВС</p>
+                </li>
+                <li class="btp-schemes__bullet" tabindex="0">
+                  <h3 class="btp-schemes__bullet-title">Узел ГВС с моноблоком</h3>
+                  <p class="btp-schemes__bullet-desc">Двухступенчатое ГВС моноблок</p>
+                </li>
+                <li class="btp-schemes__bullet" tabindex="0">
+                  <h3 class="btp-schemes__bullet-title">Узел ГВС с двухступенчатой схемой подключения</h3>
+                  <p class="btp-schemes__bullet-desc">Двухступенчатое ГВС с двумя теплообменниками</p>
+                </li>
+              </ul>
+              <div class="btp-schemes">
+                <div class="swiper-wrapper">
+                  <div class="btp-schemes__sheme swiper-slide">
+                    <img src="/src/images/schemes_btp/uzel_vvoda.svg" alt="Узел ввода и учета схема" class="btp-schemes__img">
+                  </div>
+                  <div class="btp-schemes__sheme swiper-slide">
+                    <img src="/src/images/schemes_btp/otop_zav.svg" alt="Узел зависимого отопления схема" class="btp-schemes__img">
+                  </div>
+                  <div class="btp-schemes__sheme swiper-slide">
+                    <img src="/src/images/schemes_btp/svg_top_nez.svg" alt="Узел независимого отопления схема" class="btp-schemes__img">
+                  </div>
+                  <div class="btp-schemes__sheme swiper-slide">
+                    <img src="/src/images/schemes_btp/svg_gvs.svg" alt="Узел ГВС горячего водоснабжения схема" class="btp-schemes__img">
+                  </div>
+                  <div class="btp-schemes__sheme swiper-slide">
+                    <img src="/src/images/schemes_btp/gvs_monoblok.svg" alt="Узел ГВС с моноблоком двухступенчатая схема" class="btp-schemes__img">
+                  </div>
+                  <div class="btp-schemes__sheme swiper-slide">
+                    <img src="/src/images/schemes_btp/two_step_gvs.svg" alt="Узел ГВС двухступенчатая схема с двумя теплообменниками" class="btp-schemes__img">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="container-2 mt-14 py-8 border-t border-primary-strokke1">
+          <span class="up-title up-title_svg row-span-2">БТП "Термоблок"</span>
+          <h2 class="subtitle">БТП «Термоблок»</h2>
+          <p class="text-m max-w-[760px]">
+            Блочные тепловые пункты изготавливаются на базе производственных мощностей компании
+              <span class="span-no-wrap">ООО "Термоблок"</span>. Являясь непосредственным производителем пластинчатых
+              теплообменников <span class="span-no-wrap"><img class="inline-block" src="/src/images/svg-teplohit.svg"
+                  style="height: 1em;position: relative;" alt="Теплохит"> ™ </span> , мы обладаем большим опытом
+              производства теплообменного оборудования и установок.
+          </p>
+          <div class="row-span-3">
+            <!-- тут фото подробнее-->
+          </div>
+          <div class="btp-adv">
+            <div class="btp-adv__feats">
+              <img src="/src/images/btp_page_btp.png" alt="Преимущества блочных тепловых пунктов заводского производства" class="btp-adv__image">
+              <div class="btp-adv__plus wow" data-wow-offset="200" data-wow-delay=".5s" data-wow-duration="3s">
+                <p class="btp-adv__feat wow" data-wow-offset="200" data-wow-delay=".5s" data-wow-duration="3s">Теплообменник собственного производства</p>
+              </div>
+              <div class="btp-adv__plus wow" data-wow-offset="200" data-wow-delay="1.5s" data-wow-duration="3s">
+                <p class="btp-adv__feat wow" data-wow-offset="200" data-wow-delay="1.5s"  data-wow-duration="3s">Квалифицированный подбор оборудования на обвязку</p>
+              </div>
+              <div class="btp-adv__plus wow" data-wow-offset="200" data-wow-delay="2s" data-wow-duration="3s"">
+                <p class="btp-adv__feat wow" data-wow-offset="200" data-wow-delay="2s"  data-wow-duration="3s">Заводские испытания теплового пункта</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-m max-w-[760px] my-5">
+            Блоки теплового пункта смонтированы на раме и укомплектованы всеми необходимыми
+            комплектующими. Все узлы и соединения тепловых пунктов выполнены в заводских условиях с использованием
+            высококачественных материалов, обеспечивающих максимальную надежность работы оборудования. Производство БТП - одно из
+            приоритетных направлений деятельности завода.
+          </p>
+          <!--<button class="ui-button justify-self-start mt-5" type="button">Проконсультироваться</button>-->
+          <p class="text-m uppercase font-medium"><span class="text-orange">Срок изготовления: </span>от 20 дней</p>
+        </section>
+        <section class="container-2 mt-14 border-t border-primary-strokke1">
+          <h2 class="up-title up-title_svg mt-4">Преимущества</h2>
+          <ul class="frequently__questions">
+            <li class="group frequently__item relative">
+              <h3 class="frequently__question text-m">Оперативный расчёт</h3>
+              <p class="frequently__answer text-m">В сжатые сроки рассчитаем стоимость и при необходимости подготовим проект блочного теплового пункта. Расчёт стоимости - от 1 рабочего дня.</p>
+            </li>
+            <li class="group frequently__item relative">
+                <h3 class="frequently__question text-m">Выгодная цена</h3>
+                <p class="frequently__answer text-m">Мы предлагаем гибкие ценовые условия на БТП за счет оптимальной стоимости
+                  теплообменника собственного производства со скидкой в совокупности с опотовыми поставками доп. оборудованиия.</p>
+            </li>
+
+            <li class="group frequently__item relative">
+              <h3 class="frequently__question text-m">Разработка персонализированной панели управления БТП</h3>
+              <p class="frequently__answer text-m">По желанию заказчика возможна разработка интерфейса панели управления, выведенной на шкаф управления теплового пункта.</p>
+            </li>
+            <li class="group frequently__item relative">
+              <h3 class="frequently__question text-m">Технический дизайн</h3>
+              <p class="frequently__answer text-m">При построении модели блочного теплового пункта мы можем подойти индивидуально, чтобы обеспечить удобное для заказчика расположение элементов. Расположим элементы блочного теплового узла таким образом, чтобы в дальнейшем сервис оборудования было проводить проще.</p>
+          </li>
+          </ul>
+        </section>
+
+        <!--<div class="techniques__after" >
+          <div class="techniques__after_before wow" data-wow-offset="100"></div>
+        </div>-->
+        <section class="container-2 my-20">
+          <h2 class="up-title up-title_svg mt-4">Примеры блочных тепловых пунктов</h2>
+          <p class="subtitle subtitle-sm max-w-[750px]">Блочные тепловые пункты можно разделить по назначению</p>
+          <div class="container-2 col-span-2 border-t border-primary-strokke1">
+            <h3 class="upsubtitle mt-4">Для отопления</h3>
+            <ul class="">
+              <% btps.filter(i => i.type==='otop').sort((a,b) => Number(a.name.split(' ')[0])- Number(b.name.split(' ')[0])).forEach(function(item, index) { %>
+                <li class=""><a class="link-beauty text-m py-4 block <%= index!==0 ? `border-t border-primary-strokke1` : '' %>" target="_blank" href="<%-item.link%>">БТП <%-item.name%></a></li>
+              <% }); %>
+            </ul>
+          </div>
+          <div class="container-2 col-span-2 border-t border-primary-strokke1">
+            <h3 class="upsubtitle mt-4">Для ГВС</h3>
+            <ul class="">
+              <% btps.filter(i => i.type==='gvs').sort((a,b)=> Number(a.name.split(' ')[0])- Number(b.name.split(' ')[0])).forEach(function(item, index) { %>
+                <li class=""><a class="link-beauty text-m py-4 block <%= index!==0 ? `border-t border-primary-strokke1` : '' %>" target="_blank" href="<%-item.link%>">БТП <%-item.name%></a></li>
+              <% }); %>
+            </ul>
+          </div>
+          <div class="container-2 col-span-2 border-t border-primary-strokke1">
+            <h3 class="upsubtitle mt-4">Для вентиляции</h3>
+            <ul class="">
+              <% btps.filter(i => i.type==='vent').sort((a,b)=> Number(a.name.split(' ')[0])- Number(b.name.split(' ')[0])).forEach(function(item, index) { %>
+                <li class=""><a class="link-beauty text-m py-4 block <%= index!==0 ? `border-t border-primary-strokke1` : '' %>" target="_blank" href="<%-item.link%>">БТП <%-item.name%></a></li>
+              <% }); %>
+            </ul>
+          </div>
+          <div class="container-2 col-span-2 border-t border-primary-strokke1">
+            <h3 class="upsubtitle mt-4">Узлы ввода</h3>
+            <ul class="">
+              <% btps.filter(i => i.type==='vvoda').sort((a,b)=> Number(a.name.split(' ')[0])- Number(b.name.split(' ')[0])).forEach(function(item, index) { %>
+                <li class=""><a class="link-beauty text-m py-4 block <%= index!==0 ? `border-t border-primary-strokke1` : '' %>" target="_blank" href="<%-item.link%>">БТП <%-item.name%></a></li>
+              <% }); %>
+            </ul>
+          </div>
+        </section>
+      <div class="btp-big-swiper">
+        <div class="swiper-container btpBigSwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img class="btp-big-swiper__image" alt="Блочные тепловые пункты изготовленные" src="/src/images/btp_slider/btp-slider-1.png" />
+            </div>
+            <div class="swiper-slide">
+              <img class="btp-big-swiper__image" alt="Блочные тепловые пункты изготовленные 2" src="/src/images/btp_slider/btp-slider-2.png" />
+            </div>
+            <div class="swiper-slide">
+              <img class="btp-big-swiper__image" alt="Блочные тепловые пункты изготовленные 3" src="/src/images/btp_slider/btp-slider-3.png" />
+            </div>
+          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+      <section class="container-2 py-14">
+        <span class="up-title up-title_svg">Смотрите также</span>
+        <a class="pt-4 border-t border-primary-strokke1 grid grid-cols-6 link-beauty_moveup" href="/pasterizatsionno-okhladitelnye-ustanovki.html">
+          <img class="col-span-2 row-span-3" src="/src/images/main_mini/teplojit-pou.png" alt="Готовое решение - пастеризационная охладительная остановка">
+          <h3 class="up-text-title col-span-4">Установки пищевые пастеризационно охладительные</h3>
+          <p class="text-m col-span-4">На базе теплообменников собственного производства наше предприятие имеет большой опыт в изготовлении пищевых установок. Зачастую - это пастеризаторы вина, сусла на основе двухступенчатой системы нагрева.</p>
+          <span class="col-span-4 text-m uppercase font-medium text-orange mt-5">Перейти ↗</span>
+        </a>
+      </section>
+  </div>
+  </main>
+  <%= include('./insets/asides/inner-footer.html') %>
+  <%= include('./insets/popup-mini-form.html') %>
+
+</body>
+</html>

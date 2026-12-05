@@ -1,0 +1,43 @@
+<section class="mx-auto bg-[#E9F5FF] pt-16 rounded-t-lg pc:max-w-full">
+  <div class="content upf flex gap-5 mobile:flex-col mobile:*:basis-auto">
+      <figure class="basis-1/2 form-section__bg">
+          <figcaption class="basis-auto text-3xl pr-7 font-semibold uppercase text-primary-accent laptop:text-2xl mobile:text-xl">Остались вопросы? Свяжитесь <span class="whitespace-nowrap">с нами!</span></figcaption>
+          
+      </figure>
+      <div class="basis-1/2 pb-12 ">
+          <h2 class="text-3xl font-semibold text-primary-darker mb-4 laptop:text-3xl mobile:text-2xl">Менеджер готов решить Ваш вопрос</h2>
+          <form class="w-full mt-8"  method="post" action="#" id="formFreePopup" name="upFooterForm" novalidate>
+              <span class="block text-primary-darker mb-5">Ваши контактные данные</span>
+              <div class="flex flex-wrap justify-between mobile:flex-col ">
+                  <label class="form__field basis-full mb-4">
+                  <!--<span class="form__label-title block mobile:hidden">Как к Вам обращаться?</span>
+                  <span class="form__label-title hidden mobile:block">Как к Вам обращаться?</span>-->
+                  <input class="form__input form__input_up raschet-bem__input_type_flex" placeholder="Ваше имя или организация" data-alias="Как можно обращаться" type="text" name="name" id="name-input" required minlength="1">
+                  <span class="form__input-error name-input-error"></span>
+                  </label>
+                  <label class="form__field basis-[calc(50%-16px)]">
+                  <!--<span class="form__label-title block mobile:hidden">Ваш телефон</span>
+                  <span class="form__label-title hidden mobile:block">Телефон</span>-->
+                  <input data-alias="Телефон" placeholder="Телефон" type="tel" name="tel" id="tel-input" class="form__input form__input_up raschet-bem__input_type_flex" required minlength="1">
+                  <span class="form__input-error tel-input-error"></span>
+                  </label>
+                  <label class="form__field basis-1/2">
+                  <!--<span class="form__label-title block mobile:hidden">Email, куда отправить расчёт</span>
+                  <span class="form__label-title hidden mobile:block">Email</span>-->
+                  <input data-alias="Email"  placeholder="E-mail" type="email" name="email" id="email-input" class="form__input form__input_up raschet-bem__input_type_flex" required minlength="1">
+                  <span class="form__input-error email-input-error"></span>
+                  </label>
+              </div>
+              <div class="mt-8 w-full">
+                  <label class="form__field form__field_type_textarea">
+                  <span class="block text-primary-darker mb-5">Опишите Вашу задачу</span>
+                  <textarea class="form__input form__input_up form__input_type_textarea" data-alias="Текст заявки" placeholder="Опишите Вашу задачу" name="comment" id="comment-pto-free-input"></textarea>
+                  <span class="form__input-error comment-pto-free-input-error"></span>
+                  </label>
+                  <button class="form__submit-button w-full" type="submit">Отправить</button>
+                  <span class="block text-primary-lighter text-xs mt-2 mb-1">Нажимая кнопку отправить, Вы даете свое <a class="underline" href="/sonsent/">согласие на обработку персональных данных</a></span>
+              </div>
+          </form>
+      </div>
+  </div>
+</section>

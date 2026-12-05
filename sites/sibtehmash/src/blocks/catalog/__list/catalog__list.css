@@ -1,0 +1,29 @@
+.catalog__list {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.catalog__list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1025px) {
+  .catalog__list {
+    display: flex;
+    gap: 1rem;
+    margin: 0 -2rem;
+    padding: 0 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .catalog__list {
+    order: 2;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    scroll-padding: 0 1rem;
+  }
+}

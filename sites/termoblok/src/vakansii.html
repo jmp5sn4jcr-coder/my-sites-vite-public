@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link href="<%= canonicalURL %>/about/vakansii/"  rel="canonical" />
+  </head>
+
+  <body>
+    <%= include('./inner-metrika.html') %>
+
+    <div class="page">
+      <header class="header">
+        <a href="/" class="header__logo"><img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термоблок"/></a>
+        <div class="header__right">
+          <%= include('./insets/asides/inner-header.html') %>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="flexburton flexburton_size_m flexburton_test">
+          <div class="flexburton__left-side">
+            <div class="flexburton__breadcrumbs">
+                <a class="flexburton__breadcrumbs-link" href="/">Главная</a>
+                <a class="flexburton__breadcrumbs-link" href="/about/">О компании</a>
+                <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_type_here" href="/about/vakansii/">Вакансии</a>
+            </div>
+            <h1 class="flexburton__title flexburton__title_size_m">Вакансии</h1>
+            <p class="flexburton__subtitle flexburton__subtitle_size_m">Вакансии на производство, в инженерно-технические отделы завода по проивзодству пластинчатых теплообменников ООО "Термоблок".</p>
+          </div>
+          <img  alt="Каталог пластинчатых теплообменников" src="/src/images/catalog.png">
+        </div>
+        <div style="max-width: 1170px; margin: 40px auto;">
+          <p class="info__paragraph">ООО "Термоблок" - быстроразвивающаяся торгово-промышленная компания по производству теплообменного оборудования.</p>
+          <h2 class="info__paragraph-title" style="margin-bottom: 20px;">Актуальные вакансии</h2>
+          <ul class="infoitems infoitems_page_spec" style="grid-template-columns: repeat(auto-fill,minmax(342px,1fr));">
+            <li class="infoitem">
+              <div class="infoitem__header">
+                <span class="infoitem__span-button">Вакансия</span>
+              </div>
+              <a class="infoitem__link" href="/about/vakansii/vakansiya-inzhenera-konstruktora-barnaul.html">
+                <h2 class="infoitem__name">Вакансия инженера конструктора</h2>
+                <p class="infoitem__description">Инженер по блочным индивидуальным тепловым пунктам</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </main>
+
+
+    </div>
+    <%= include('./insets/asides/map-section.html') %>
+    <%= include('./insets/asides/inner-footer.html') %>
+  </body>
+</html>

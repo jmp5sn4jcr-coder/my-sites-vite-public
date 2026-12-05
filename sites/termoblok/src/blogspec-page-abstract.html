@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+<body>
+  <%= include('./inner-metrika.html') %>
+  <div class="page">
+    <header class="header header-up content">
+      <a href="/" class="header__logo">
+        <img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термблок">
+      </a>
+      <div class="header__right">
+        <%= include('./insets/asides/inner-header.html') %>
+      </div>
+    </header>
+    <main class="content">
+      <div class="flexburton__breadcrumbs flexburton__breadcrumbs_spec">
+        <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec" href="/">Главная</a>
+        <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec" href="/plastinchatye-teploobmenniki/">Пластинчатые теплообменники</a>
+        <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_spec flexburton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+      </div>
+
+      <!--<p class="text-sm text-gray-300 max-w-3xl mobile:text-xs"><%= page.intro %></p>-->
+
+      <section class="container-12 items-start pt-8 mt-14 border-t border-primary-strokke1 mobile:block">
+        <span class="col-span-2 upsubtitle block"><%= upsubtitle %></span>
+        <h1 class="title-page col-span-10 mt-0"><%= page.heading %></h1>
+        <% if (Object.keys(page.templateParameters).includes('bannerImg')) { %>
+          <img class="col-span-2 col-start-3 min-w-[150px] rounded-2xl max-w-[382px] mobile:object-cover mobile:object-left-top" src="/src/images/<%= bannerImg %>">
+        <% } else if (Object.keys(page.templateParameters).includes('poster')) { %>
+          <img class="col-span-3 col-start-3 w-[83.34%]" src="/src/images/serv/<%= poster %>">
+        <% } %>
+        <div class="specarticle-cont col-start-6 col-span-7">
+          <%= include('./articles-spec/' + articleFile) %>
+        </div>
+      </section>
+      <h2 class="up-title up-title_svg">Смотрите также</h2>
+      <div class="my-6 container-12 border-t border-primary-strokke1 laptop:grid-cols-1 laptop:*:col-start-1 laptop:*:col-span-1">
+        <h3 class="upsubtitle mt-4 leading-none">Конструкция</h3>
+        <ul class="col-start-4 col-span-9 ">
+          <% specPages.filter(i => i.filename !== page.filename).filter(i=> i.type==='construction').map((art, index) => { %>
+            <li class="relative pt-4 <%= index!==0 ? `border-t border-primary-strokke1` : '' %> grid grid-cols-9 gap-5">
+              <% if (art.templateParameters.poster) { %>
+                <img class="col-span-2" src="/src/images/serv/<%= art.templateParameters.poster %>">
+              <% } %>
+              <div class="col-span-7">
+                <h3 class="up-text-title mb-6"><%= art.heading %></h3>
+                <p class="text-m max-w-[444px]"><%= art.intro %></p>
+              </div>
+              <a class="" href="<%= `/${art.filename}` %>">
+                <span class="inset0"></span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+      <div class="my-6 container-12 border-t border-primary-strokke1 laptop:grid-cols-1 laptop:*:col-start-1 laptop:*:col-span-1">
+        <h3 class="upsubtitle mt-4 leading-none">Эксплуатация</h3>
+        <ul class="col-start-4 col-span-9 ">
+          <% specPages.filter(i => i.filename !== page.filename).filter(i=> i.type==='service').map((art, index) => { %>
+            <li class="relative pt-4 <%= index!==0 ? `border-t border-primary-strokke1` : '' %> grid grid-cols-9 gap-5">
+              <% if (art.templateParameters.poster) { %>
+                <img class="col-span-2" src="/src/images/serv/<%= art.templateParameters.poster %>">
+              <% } %>
+              <div class="col-span-7">
+                <h3 class="up-text-title mb-6"><%= art.heading %></h3>
+                <p class="text-m max-w-[444px]"><%= art.intro %></p>
+              </div>
+              <a class="" href="<%= `/${art.filename}` %>">
+                <span class="inset0"></span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+      <div class="my-6 container-12 border-t border-primary-strokke1 laptop:grid-cols-1 laptop:*:col-start-1 laptop:*:col-span-1">
+        <h3 class="upsubtitle mt-4 leading-none">Продукция</h3>
+        <ul class="col-start-4 col-span-9 ">
+          <% specPages.filter(i => i.filename !== page.filename).filter(i=> i.type==='production').map((art, index) => { %>
+            <li class="relative pt-4 <%= index!==0 ? `border-t border-primary-strokke1` : '' %> grid grid-cols-9 gap-5">
+              <% if (art.templateParameters.poster) { %>
+                <img class="col-span-2" src="/src/images/serv/<%= art.templateParameters.poster %>">
+              <% } %>
+              <div class="col-span-7">
+                <h3 class="up-text-title mb-6"><%= art.heading %></h3>
+                <p class="text-m max-w-[444px]"><%= art.intro %></p>
+              </div>
+              <a class="" href="<%= `/${art.filename}` %>">
+                <span class="inset0"></span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </main>
+    <%= include('./insets/asides/map-section.html') %>
+    <%= include('./insets/asides/inner-footer.html') %>
+  </div>
+  <!--Шаблон формы-->
+  <template class="form-big-template">
+    <%= include('./insets/big-form-template.html') %>
+  </template>
+</body>
+</html>

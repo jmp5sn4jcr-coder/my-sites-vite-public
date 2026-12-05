@@ -1,0 +1,93 @@
+@reference "@site-tailwind";
+
+@import "../blocks/link-beauty/link-beauty.css";
+
+
+@import "../blocks/rotation/rotation.css";
+
+
+@import "../blocks/animatecss/_base.css";
+@import "../blocks/animatecss/_vars.css";
+@import "../blocks/animatecss/fading_entrances/fadeInRight.css";
+@import "../blocks/animatecss/fading_entrances/fadeInUp.css";
+@import "../blocks/animatecss/zooming_entrances/zoomIn.css";
+@import "../blocks/animatecss/fading_entrances/fadeInLeft.css";
+@import "../blocks/animatecss/attention_seekers/pulse.css";
+
+/*@import "../blocks/stickaround/stickaround.css";*/
+
+@import "../blocks/nav/nav.css";
+@import "../blocks/up-footer/up-footer.css";
+
+@import "../blocks/header/header.css";
+@import "../blocks/header/__title/header__title.css";
+@import "../blocks/header/__link/header__link.css";
+@import "../blocks/header/__lang-link/header__lang-link.css";
+@import "../blocks/header/__lang-link/_underlined/header__lang-link_underlined.css";
+@import "../blocks/header/__lang-column/header__lang-column.css";
+@import "../blocks/header/__contacts/header__contacts.css";
+
+
+@import "../blocks/flexburton/flexburton.css";
+@import "../blocks/flexburton/__link/flexburton__link.css";
+@import "../blocks/flexburton/__main-illustration/flexburton__main-illustration.css";
+@import "../blocks/flexburton/__square-pic/flexburton__square-pic.css";
+@import "../blocks/flexburton/__subtitle/flexburton__subtitle.css";
+@import "../blocks/flexburton/__subtitle/_size_m/flexburton__subtitle_size_m.css";
+@import "../blocks/flexburton/__title/flexburton__title.css";
+@import "../blocks/flexburton/__breadcrumbs/flexburton__breadcrumbs.css";
+@import "../blocks/flexburton/__breadcrumbs-link/flexburton__breadcrumbs-link.css";
+
+
+
+@import "../blocks/description/description.css";
+/*
+@import "../blocks/two-columns/two-columns.css";
+@import "../blocks/two-columns/__brief/two-columns__brief.css";
+@import "../blocks/two-columns/__main-text/two-columns__main-text.css";
+@import "../blocks/two-columns/__paragraph/two-columns__paragraph.css";
+@import "../blocks/two-columns/__span-accent/two-columns__span-accent.css";
+@import "../blocks/two-columns/__image/two-columns__image.css";
+*/
+
+@import "../blocks/techniques/techniques.css";
+
+@import "../blocks/upcard/upcard.css";
+@import "../blocks/upborder/upborder.css";
+
+/*ПРЕИМУЩЕСТВА В ВИДЕ СЛАЙДЕРА СБОРКИ*/
+@import "../blocks/slider-sborka/slider-sborka.css";
+
+
+/*Пластина пластинчатого теплообменника ГРИД*/
+@import "../blocks/projects/projects.css";
+@import "../blocks/plates/plates.css";
+@import "../blocks/plastdetail/plastdetail.css";
+@import "../blocks/highliter/highliter.css";
+
+
+@import "../blocks/khan/khan.css";
+/*
+@import "../blocks/table/table.css";kaufman*/
+@import "../blocks/kaufman/kaufman.css";
+
+@import "../blocks/princip/princip.css";
+@import "../blocks/po/po.css";
+@import "../blocks/oakley/oakley.css";
+@import "../blocks/footer/footer.css";
+
+
+@import "../blocks/heatex/__models-heading/heatex__models-heading.css";
+@import "../blocks/heatex/__models-heading/_theme_dark/heatex__models-heading_theme_dark.css";
+
+@import "../blocks/heatex/__to-3dlink/heatex__to-3dlink.css";
+
+
+
+@import "../blocks/popup/__to-info/popup__to-info.css"; /*контейнер для ТО + описание со ссылками справа*/
+@import "../blocks/popup/__to-img/popup__to-img.css";
+@import "../blocks/popup/__desc-container/popup__desc-container.css";
+@import "../blocks/popup/__to-name/popup__to-name.css";
+@import "../blocks/popup/__to-desc/popup__to-desc.css";
+@import "../blocks/popup/__to-3dlink/popup__to-3dlink.css";
+@import "../blocks/popup/__to-baseurl/popup__to-baseurl.css";

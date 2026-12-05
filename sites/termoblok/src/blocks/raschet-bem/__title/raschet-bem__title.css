@@ -1,0 +1,12 @@
+.raschet-bem__title {
+
+  margin: 20px 0 0 0;
+  flex-basis: 74px;
+}
+
+@media screen and (max-width: 768px) {
+  .raschet-bem__title{
+   
+    margin: 10px ;
+  }
+}

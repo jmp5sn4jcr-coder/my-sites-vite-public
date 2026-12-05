@@ -1,0 +1,83 @@
+.localprod__title {
+  text-align: center;
+  /*без указания ширины плывет верстка*/
+  width: 950px;
+  margin: 0 auto;
+  line-height: 1.15;
+  font-size: 62px;
+  font-weight: bold;
+  color: #c4c4c4;
+
+  
+}
+
+.localprod__title_size_50 {
+  text-align: center;
+
+  width: 100%;
+  padding: 0 0;
+  font-size: 42px;
+
+  color: #ffffff;
+  z-index: 3;
+
+  /*padding-top: 20%;*/
+
+  max-width: 699px;
+  
+  margin: 0 auto;
+
+}
+
+@media screen and (max-width:1440px) {
+  .localprod__title_size_50 {
+    font-size: calc( (100vw - 1024px)/(1440 - 1024) * (42 - 28) + 28px);
+  }
+  }
+
+  .localprod__title_tmprod {
+    text-align: center;
+  
+    width: 100%;
+    padding: 0 0;
+    font-size: 32px;
+    line-height: 1.2;
+    color: #ffffff;
+  
+  
+    padding-top: calc(0.15*(49vw));;
+  
+    max-width: 85%;
+    
+    margin: 0 auto;
+  
+  }
+  
+  @media screen and (max-width:1440px) {
+    .localprod__title_tmprod {
+      font-size: calc( (100vw - 1024px)/(1440 - 1024) * (32 - 18) + 18px);
+    }
+    }
+
+/*
+@media screen and (max-width:1024px) {
+.localprod__title {
+  width: 90%;
+  font-size: 36px;
+}
+}
+
+@media screen and (max-width:768px) {
+.localprod__title {
+  width: 90%;
+  font-size: 24px;
+}
+}
+
+
+@media screen and (max-width: 420px) {
+.localprod__title {
+  font-size: 28px;
+  width: 90%;
+}
+}*/

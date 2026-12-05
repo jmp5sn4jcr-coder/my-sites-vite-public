@@ -1,0 +1,9 @@
+.footer__cell_type_logo {
+  padding: 2rem 1.5rem 0;
+}
+
+@media (max-width: 1025px) {
+  .footer__cell_type_logo {
+    padding: 1.5rem;
+  }
+}

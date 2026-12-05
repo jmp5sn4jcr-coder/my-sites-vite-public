@@ -1,0 +1,11 @@
+.capabilities__card_order_1 {
+  grid-column-start: 1;
+  grid-row-start: 1;
+  align-self: start;
+}
+
+@media (max-width: 639px) {
+  .capabilities__card_order_1 {
+    order: 1;
+  }
+}

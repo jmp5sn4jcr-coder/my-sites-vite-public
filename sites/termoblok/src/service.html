@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+  </head>
+  <body class="page">
+    <%= include('./inner-metrika.html') %>
+    <header class="header header-up content">
+      <a href="/" class="header__logo"><img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термоблок"/></a>
+      <div class="header__right">
+        <%= include('./insets/asides/inner-header.html') %>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="flexburton__breadcrumbs service-grid__breadcrumbs">
+        <a class="flexburton__breadcrumbs-link" href="/">Главная</a>
+        <a class=" flexburton__breadcrumbs-link flexburton__breadcrumbs-link_type_here" href="/<%= page.filename %>">Сервис и обслуживание теплообменников</a>
+      </div>
+      <h1 class="title-page">Сервис и обслуживание теплообменников</h1>
+      <section class="container-2 my-14">
+        <h2 class="up-title up-title_svg">Полезная информация</h2>
+        <div>
+          <span class="subtitle block">Как правильно</span>
+          <p class="text-m mb-14">Советы от производителя по обслуживанию и сервису теплообменных аппаратов.</p>
+          <ul class="*:pt-4 *:grid *:grid-cols-6 *:gap-5 *:relative *:border-t *:border-primary-strokke1">
+            <li>
+              <img class="row-span-3" src="/src/images/serv/montazh.png" alt="монтаж теплообменника">
+              <h3 class="up-text-title col-span-4">Монтаж пластинчатого теплообменника</h3>
+              <p class="text-m col-span-3">Как правильно осуществить монтаж теплообменника: какое расстояние от стен, размеры стяжки и прочее.</p>
+              <a class="ui-button-text col-span-3" href="/plastinchatye-teploobmenniki/montazh-teploobmennika.html">
+                <span class="inset0"></span>
+                Читать подробнее
+              </a>
+            </li>
+            <li>
+              <img class="row-span-3" src="/src/images/serv/wash.png" alt="монтаж теплообменника">
+              <h3 class="up-text-title col-span-4">Промывка теплообменника</h3>
+              <p class="text-m col-span-3">Как промыть теплообменник: разборным или безразборным способом, какие растворы подходят для промывки пластинчатых разборных теплообменников.</p>
+              <a class="ui-button-text col-span-3" href="/plastinchatye-teploobmenniki/promyvka-teploobmennika.html">
+                <span class="inset0"></span>
+                Читать подробнее
+              </a>
+            </li>
+            <li>
+              <img class="row-span-3" src="/src/images/serv/remont.png" alt="монтаж теплообменника">
+              <h3 class="up-text-title col-span-4">Ремонт пластинчатого теплообменника</h3>
+              <p class="text-m col-span-3">Основные типы неисправностей и способы их устранения, инструменты, которые для этого необходимы.</p>
+              <a class="ui-button-text col-span-3" href="/plastinchatye-teploobmenniki/remont-plastinchatogo-teploobmennika.html">
+                <span class="inset0"></span>
+                Читать подробнее
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="container-2 pt-4 border-t border-primary-strokke1">
+        <h2 class="up-title up-title_svg">Ремкоплект</h2>
+        <div>
+          <h2 class="subtitle">Заказать ремкомплект пластин и уплотнений</h2>
+          <p class="text-m mb-8 max-w-[644px]">Вместе с теплообменником могут быть поставлены теплоизоляция разаботанная специально под нашу линейку теплообменников</p>
+          <form class="formx" name="vacancyForm" id="vacancyForm" method="post" action="#" novalidate>
+            <div class="formx__field">
+              <input class="formx__input formx__input_type_name " id="name-input" name="name" placeholder="Как к Вам обращаться?" minlength="2" maxlength="30" type="text" required  />
+              <span class="formx__input-error name-input-error"></span>
+            </div>
+            <div class="formx__field">
+              <input class="formx__input formx__input_type_tel" id="tel-input" name="tel" placeholder="Телефон для связи" type="tel" minlength="2" maxlength="200" required  />
+              <span class="formx__input-error tel-input-error"></span>
+            </div>
+            <label class="formx__field formx__field_type_textarea">
+              <span class="text-base text-blacktheme-white mt-2 mb-2">Что Вас интересует?</span>
+              <textarea class="formx__input formx__input_type_textarea" data-alias="Текст заявки" placeholder="Какие запасные части Вам нужны" name="comment-free" id="comment-free-input" style="height: 100%;" minlength="1"></textarea>
+              <span class="formx__input-error comment-free-input-error"></span>
+            </label>
+            <button class="button-bem formx__submit-button" style="background-color: var(--main-color); border-radius: 4px;" type="submit">Отправить заявку на запчасти</button>
+            <span class="text-xs text-white">Нажимая кнопку отправить, Вы принимаете <a class="" href="/sonsent/">согласие на обработку персональных данных</a></span>
+          </form>
+        </div>
+      </section>
+
+
+    </main>
+    <%= include('./insets/asides/map-section.html') %>
+    <%= include('./insets/asides/inner-footer.html') %>
+    <%= include('./insets/popup-mini-form.html') %>
+
+  </body>
+</html>

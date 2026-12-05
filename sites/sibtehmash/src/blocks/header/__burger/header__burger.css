@@ -1,0 +1,20 @@
+.header__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #ff7220;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.header__burger:hover {
+  background-color: #ff8a45;
+}
+
+@media (max-width: 1025px) {
+  .header__burger {
+    display: flex;
+  }
+}

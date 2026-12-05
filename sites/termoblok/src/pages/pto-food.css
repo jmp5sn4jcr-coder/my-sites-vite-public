@@ -1,0 +1,88 @@
+@reference "@site-tailwind";
+
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/root/root.css";
+
+@import "../styles/fonts.css";
+/*Спаны*/
+@import "../blocks/span/span.css";
+
+@import "../blocks/list/list.css";
+
+@import "../blocks/animatecss/_base.css";
+@import "../blocks/animatecss/_vars.css";
+@import "../blocks/animatecss/fading_entrances/fadeInRight.css";
+@import "../blocks/animatecss/fading_entrances/fadeInLeft.css";
+@import "../blocks/animatecss/fading_entrances/fadeInUp.css";
+@import "../blocks/animatecss/attention_seekers/pulse.css";
+
+@import "../blocks/bem/__link/bem__link.css";
+@import "../blocks/bem/__link/_color_theme/bem__link_color_theme.css";
+@import "../blocks/bem/__link/_more/bem__link_more.css";
+@import "../blocks/bem/__link/_arrowup/bem__link_arrowup.css";
+@import "../blocks/bem/__link/_arrowright/bem__link_arrowright.css";
+
+@import "../blocks/flexburton/flexburton.css";
+@import "../blocks/flexburton/__link/flexburton__link.css";
+@import "../blocks/flexburton/__main-illustration/flexburton__main-illustration.css";
+@import "../blocks/flexburton/__square-pic/flexburton__square-pic.css";
+@import "../blocks/flexburton/__subtitle/flexburton__subtitle.css";
+@import "../blocks/flexburton/__title/flexburton__title.css";
+@import "../blocks/flexburton/__breadcrumbs/flexburton__breadcrumbs.css";
+@import "../blocks/flexburton/__breadcrumbs-link/flexburton__breadcrumbs-link.css";
+
+
+
+@import "../blocks/description/description.css";
+@import "../blocks/two-columns/two-columns.css";
+@import "../blocks/two-columns/__brief/two-columns__brief.css";
+@import "../blocks/two-columns/__main-text/two-columns__main-text.css";
+@import "../blocks/two-columns/__paragraph/two-columns__paragraph.css";
+@import "../blocks/two-columns/__span-accent/two-columns__span-accent.css";
+@import "../blocks/two-columns/__image/two-columns__image.css";
+
+@import "../blocks/two-columns/__brief/_flexed/two-columns__brief_flexed.css";
+@import "../blocks/two-columns/__main-text/_flexed/two-columns__main-text_flexed.css";
+
+
+
+@import "../blocks/link-beauty/link-beauty.css";
+@import "../blocks/rotation/rotation.css";
+
+
+@import "../blocks/stickaround/stickaround.css";
+
+@import "../blocks/nav/nav.css";
+
+@import "../blocks/header/header.css";
+@import "../blocks/header/__title/header__title.css";
+@import "../blocks/header/__link/header__link.css";
+@import "../blocks/header/__lang-link/header__lang-link.css";
+@import "../blocks/header/__lang-link/_underlined/header__lang-link_underlined.css";
+@import "../blocks/header/__lang-column/header__lang-column.css";
+@import "../blocks/header/__contacts/header__contacts.css";
+
+
+
+@import "../blocks/flexburton/__breadcrumbs/flexburton__breadcrumbs.css";
+@import "../blocks/flexburton/__breadcrumbs-link/flexburton__breadcrumbs-link.css";
+
+
+@import "../blocks/table/__heading/table__heading.css";
+@import "../blocks/table/__heading/_theme/table__heading_theme_dark.css";
+@import "../blocks/table/__text/table__text.css";
+@import "../blocks/table/__text/_theme/table__text_theme_dark.css";
+@import "../blocks/table/__cell/table__cell.css";
+@import "../blocks/oakley/oakley.css";
+/*ГридГибрид*/
+@import "../blocks/introgrid/introgrid.css";
+
+
+/*ПИЩЕВОЙ ГРИД*/
+@import "../blocks/food-acc/food-acc.css";
+
+@import "../blocks/food-grid/food-grid.css";
+@import "../blocks/food-type/food-type.css";
+@import "../blocks/feedback/feedback.css";
+
+@import "../blocks/footer/footer.css";

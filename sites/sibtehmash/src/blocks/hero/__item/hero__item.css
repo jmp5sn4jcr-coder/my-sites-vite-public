@@ -1,0 +1,22 @@
+.hero__item {
+  display: flex;
+  align-items: center;
+  padding-top: 0.25rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.1875rem;
+  text-transform: uppercase;
+}
+
+.hero__item:not(:last-child)::after {
+  content: '·';
+  padding: 0 0.625rem;
+}
+
+@media (max-width: 639px) {
+  .hero__item {
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+}

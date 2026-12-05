@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+  </head>
+  <body class="page">
+    <style>
+      .nav-button {
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .nav-button[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+      }
+
+      .nav-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    </style>
+    <%= include('./inner-metrika.html') %>
+    <header class="header header-up content">
+      <a href="/" class="header__logo"><img src="/src/images/header-logo-1.svg" class="header__logo-img" alt="Лого Термоблок"/></a>
+      <div class="header__right">
+        <%= include('./insets/asides/inner-header.html') %>
+      </div>
+    </header>
+    <main class="content">
+      <h1 class="title-page">Модалки</h1>
+
+      <!--Тестовая секция для рендера карточек партнера-->
+      <div class="test-partner-section py-10 my-10">
+      </div>
+
+      <div class="map map__list-container my-10 grid grid-cols-12 gap-5 mobile:block">
+        <div class="map__popup col-span-5 relative">
+          <h3 class="text-lg font-medium text-white mb-4">Партнеры в городе <span class="map-popup-city"></span></h3>
+          <button class="popup-button-close w-6 h-6 absolute top-0 right-0">
+            <svg class="stroke-orange" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <ul class="map__popup-container">
+
+          </ul>
+        </div>
+        <ul class="map__list">
+        </ul>
+        <!--Сюда встанут карточки партнеров-->
+
+      </div>
+    </main>
+    <!--Можно раскомментировать тогда темплейта попапа подтянется отсюда-->
+<!--
+    <div class="popup popup_darked test-dyn-popup">
+      <div class="popup__container">
+          <button class="popup__button-close link-beauty" type="button"></button>
+          <img class="popup__image" src="" alt="">
+          <h2 class="popup__title"></h2>
+          <p class="popup__description text-3xl text-white"></p>
+      </div>
+      -->
+      <template id="tag-template">
+        <div class="tag">
+            <a href="#" class="tag__link text-white bg-orange rounded-full"></a>
+        </div>
+     </template>
+
+  </div>
+  </body>
+  <%= include('./insets/asides/inner-footer.html') %>
+</html>

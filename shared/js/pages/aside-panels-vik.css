@@ -1,0 +1,7 @@
+
+.shared-aside_viking .shared-aside-list__item {
+    @apply bg-mary-blueacc text-center;
+    border-bottom: solid #8d8d8d 1px;
+    border-top: solid #8d8d8d 1px;
+    border-left: solid #8d8d8d 1px;
+}

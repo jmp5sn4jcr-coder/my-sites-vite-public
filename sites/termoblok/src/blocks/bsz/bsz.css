@@ -1,0 +1,28 @@
+.bsz {
+  margin-top: 180px;
+}
+
+@media screen and (max-width: 768px) {
+  .bsz {
+   margin-top: 30px;
+  }
+}
+
+.bsz__wrapper {
+    max-width: 1600px;
+    margin: 40px auto;
+}
+
+@media screen and (max-width: 1640px) {
+  .bsz__wrapper {
+    max-width: calc(100% - 40px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .bsz__wrapper {
+    max-width: calc(100% - 20px);
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<%/* Tailwind 4: prose-lg — утилита и перебивает my-10/mt-0 у потомков; в v3 они выигрывали только вне pc:prose-xl (шире 1537px), поэтому min-[1538px]: */%>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+
+<body class="page">
+  <%= include('./inner-metrika.html') %>
+  <header class="border-b border-primary-lighterdouble">
+    <%=include('./insets/inner-header.html',{ROUTES: ROUTES, contacts: contactsData, 'theme': 'transparent', page: 'default'}) %>
+  </header>
+  <div class="content mb-10 mt-20 mobile:mb-10">
+    <a class="link-beauty ml-[25%] text-primary-darkerdouble text-2xl mobile:text-base mobile:ml-0" href="<%= ROUTES.news %>">&larr; Новости производства</a>
+  </div>
+  <main class="content mt-14">
+    <article class="ml-[25%] mobile:ml-0 prose prose-lg prose-ssk olpc:prose-lg pc:prose-xl">
+      <h1 class="section-title text-primary-black normal-case not-prose"><%= article.title %></h1>
+      <div>
+        <img src="<%= article.poster %>" alt="<%= article.posterAlt %>">
+        <% if (article.right_note) { %>
+          <p class="text-sm min-[1538px]:mt-0"><%= article.right_note %></p>
+        <% } %>
+        </div>
+      <p class="min-[1538px]:my-10"><%= article.desc %></p>
+      <% if (article.images.length) { %>
+        <div class="grid grid-cols-3 gap-2 mt-10 mb-20">
+          <% galleryData.map((i) => { %> 
+            <figure class="<%= popupImageClass %> basis-full"> 
+              <img class="object-cover object-center" src="<%= isDevServer ? 'https://станкостальконструкция.рф' : '' %>/api-images/gallery/<%= i.fileName %>" alt="<%= i.title %>">
+            </figure>
+          <% }) %>
+        </div>  
+      <% } %>
+      
+    </article>
+    <%= include('./insets/form-section-test.html',{title: false}) %>
+  </main>
+      
+  
+  <!--FOOTER-->
+  <%= include('./insets/inner-footer.html',{ROUTES: ROUTES, contacts: contactsData}) %>
+  <!--POPUPS-->
+  <%= include('./insets/popups/popupImage.html') %>
+</body>
+</html>

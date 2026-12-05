@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="<%= dateNowUtc %>">
+    <shop>
+        <name>Termoblok</name>
+        <company>ООО "Термоблок"</company>
+        <url>https://www.termoblok.ru</url>
+        <currencies>
+            <currency id="RUR" rate="1"/>
+        </currencies>
+        <categories>
+            <category id="1">Теплообменники</category>
+            <category id="101" parentId="1">пластинчатые теплообменники для гвс (горячего водоснабжения)</category>
+            <category id="102" parentId="1">пластинчатые теплообменники для отопления</category>
+            <category id="103" parentId="1">пластинчатые теплообменники пищевые</category>
+        </categories>
+        <offers>
+            <% priceItems.map((pto)=> { %>
+                <offer id="<%= pto.id %>">
+                    <name><%= pto.name %></name>
+                    <url>https://www.termoblok.ru/plastinchatye-teploobmenniki/<%= pto.categoryPath %>/<%= pto.path %>.html</url>
+                    <price><%= pto.price_rub*1.2 %></price>
+                    <currencyId>RUR</currencyId>
+                    <categoryId><%= pto.price_category_id %></categoryId>
+                    <picture><%= pto.image_url %></picture>
+                    <description>
+                        <![CDATA[
+                           Теплообменник расчитан для двух сред, по греющей стороне: <span class="text-orange font-medium"><%=pto.sreda1%></span>, по нагреваемой <span class="text-orange font-medium"><%=pto.sreda2%></span>
+                            <%= pto.naznach==='гвс' ? `для системы горячего водоснабжения` : '' %><%= pto.naznach==='отопление' ? `для системы отопления` : '' %>. Пластинчатый теплообменник <%= `${pto.name.split(':')[1].toUpperCase().split('-')[0]}` %> на <%= pto.plastinKolich %> пластин (<%= `${pto.name.split(':')[1].toUpperCase().trim()}` %>)
+                            способен обеспечить мощность <%= pto.moshnostNumber %> <%= pto.moshnostMeasure %> и имеет оптимальный запас поверхности теплообмена   <%= pto.naznach ? `для ${pto.naznach}` : '' %> <%= pto.zapasPoverhnosti %>%. Общая площадь теплообмена составляет <%= pto.sOfHeatexchange%> м<sup>2</sup>.
+                            Условный диаметр присоединений теплообменника по греющей и нагреваемой среде ДУ<%= pto.nagrSredaConnection_du%>
+                        ]]>
+                    </description>
+                    <param name="Мощность теплообменника"><%= pto.moshnostNumber %> <%= pto.moshnostMeasure %></param>
+                    <param name="Температура на выходе" unit="°C"><%= pto.grSredaParameters_out %></param>
+                </offer>
+            <% }) %>
+        </offers>
+    </shop>
+</yml_catalog>

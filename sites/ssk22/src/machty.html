@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+
+<body class="page">
+  <%= include('./inner-metrika.html') %>
+  <header class="border-b border-primary-lighterdouble">
+    <%=include('./insets/inner-header.html',{ROUTES: ROUTES, contacts: contactsData, 'theme': 'transparent', page: 'default'}) %>
+  </header>
+  <div class="relative flex ">
+    <ul class="breadcrumbs">
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="/">Главная</a></li>
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="/<%= page.filename.split('/index.html')[0] %>/">Высокомачтовые опоры</a></li>
+    </ul>
+  </div>
+  <main class="content">
+    <h1 class="title">Высокомачтовые опоры</h1>
+    <section class="grid grid-cols-3 gap-5 mt-20 laptop:grid-cols-2">
+      <div class="laptop:col-span-2">
+        <h2 class="up-title mb-[30px] w-full up-title_svg font-bold text-primary-accent basis-1/4">О продукции</h2>
+        <p class="basis-1/2 text-2xl w-full max-w-[90%]  text-primary-darker">
+          Мы изготавливаем многогранные мачты освещения. Изготавливаются составные части мачты, каждая из которых проходит
+          горячее цинкование. Высокомачтовые опоры можно разделить на две категории
+        </p>
+      </div>
+      <ul class="grid grid-cols-2 col-span-2 gap-5 mobile:grid-cols-1">
+        <li class="card card__link">
+            <h2 class="card__title card__title_page_main text-primary-darker">Мачты с мобильной короной</h2>
+            <p class="text-lg leading-snug mt-5 mb-[35px] text-primary-accent">
+              Корона мачты имеет возможность динамически опускаться и подниматься для проведения ремонтных и сервисных работ
+            </p>
+            <img class="w-full mt-auto" src="/src/images/maincards/machty-mob.png" alt="мачты с мобильной короной">
+            <svg class="card__svg fill-primary-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" />
+            </svg>                  
+        </li>
+        <li class="card card__link">
+            <h2 class="card__title card__title_page_main text-primary-darker">Мачты со стационарной короной</h2>
+            <p class="text-lg leading-snug mt-5 mb-[35px] text-primary-accent">
+              В такой конфигурации корона статична и для проведения ремонтных и сервисных работ необходимо подниматься на нее по лестнице.
+            </p>
+            <img class="w-full mt-auto" src="/src/images/maincards/machty-stat.png" alt="мачты со стационарной короной">
+            <svg class="card__svg fill-primary-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" />
+            </svg>                  
+        </li>
+      </ul>
+  </section>
+  <div class="ssk-grid grid-cols-3">
+    <button class="ui-button <%= ctaButtonClass %> col-start-2 mobile:col-span-3 transition-all duration-300 hover:bg-primary-white">Запросить КП на высокомачтовые опоры</button>
+  </div>
+  <section class="mb-10 mt-20">
+    <h2 class="up-title mb-5 w-full up-title_svg">Номенклатура высокомачтовых опор</h2>
+    <div class="overflow-x-auto">
+      <%= include('./templates/table.html',{tableData: machtyData, d:dictDataObj}) %>
+    </div>
+  </section>
+  <section class="mb-10 mt-20">
+    <p class="up-title mb-5 w-full up-title_svg">Мачты механической защиты</p>
+    <h2 class=" olpc:col-span-1  laptop:col-span-2 max-w-[500px] text-4xl font-bold text-primary-darker pt-2">Мачты защиты от БПЛА</h2>
+    
+  </section>
+  <section class="my-[130px]">
+    <span class="up-title mb-5 w-full up-title_svg font-bold text-primary-accent basis-1/4">Производство</span>
+    <div class="ssk-grid grid-cols-3 mt-0 laptop:grid-cols-2">
+      <h2 class=" olpc:col-span-1  laptop:col-span-2 max-w-[500px] text-4xl font-bold text-primary-darker pt-2">Как изготавливаются высокомачтовые опоры</h2>
+      <p class=" text-lg mobile:col-span-2 leading-tight text-primary-darker">
+        ООО «Станкостальконструкция» создано в январе 2020 года на базе Акционерного Общества «Холдинговая Компания «Барнаульский Станкостроительный Завод». Наше предприятие специализируется на производстве строительных металлоконструкций.
+      </p>
+       <p class=" text-lg mobile:col-span-2 leading-tight text-primary-darker">
+          Основная продукция - многогранные металлические опоры освещения всех типов, опоры ЛЭП и контактных сетей, а также комплектующие: фундаменты и закладные элементы под опоры всех типов, кронштейны под светильники, металлооснастка.
+       </p>
+    </div>
+    <div id="vmo-proc" class="ssk-grid mobile:grid-cols-2 gap-y-14 *:rounded-lg ">
+      <% galleryData.filter(i => i.consumersIds.includes("vmo-proc")).map((photo) => { %>
+        <figure class="<%= popupImageClass %> cursor-pointer relative after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-primary-accent/20 after:transition-all after:z-[1] hover:after:bg-primary-accent/40">
+          <img class="w-full h-full object-cover object-center" src="<%= isDevServer ? 'https://станкостальконструкция.рф' : '' %>/api-images/gallery/<%= photo.fileName %>" alt="<%= photo.title %>" >
+          <figcaption class="my-1"><%= photo.title %></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </section>
+  </main>
+  <%= include('./insets/form-section-test.html',{title: false}) %>
+  <!--POPUPS-->
+  <%= include('./insets/popups/popupImage.html') %>
+  <!--FOOTER-->
+  <%= include('./insets/inner-footer.html',{ROUTES: ROUTES, contacts: contactsData}) %>
+</body>
+</html>

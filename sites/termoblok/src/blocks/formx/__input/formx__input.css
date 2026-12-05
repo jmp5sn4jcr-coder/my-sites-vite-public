@@ -1,0 +1,38 @@
+.formx__input {
+    border: 1px solid #4a4747;;
+
+    border-radius: 4px;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.2;
+    /*min-height: 27px;*/
+    padding: 16px;
+
+    background: none;
+    background-color: var(--bg-darker-color);
+    outline: none;
+
+    transition: background-color .2s ease-in;
+}
+
+.formx__input:nth-of-type(n + 2) {
+    margin-left: 20px;
+}
+
+.formx__input:focus {
+  border: 1px solid #4a4747;
+  background-color: #181717;
+}
+
+.formx__input_type_textarea{
+
+}
+
+@media screen and (max-width: 768px) {
+  .formx__input {
+
+  }
+  .formx__input:nth-of-type(n + 2) {
+    margin-left: 0px;
+}
+}

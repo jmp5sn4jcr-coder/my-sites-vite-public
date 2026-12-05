@@ -1,0 +1,6 @@
+/* @apply в подключаемых блоках берёт тему сайта, сам CSS утилит не генерирует */
+@reference "../../../../tailwind/ssk22.css";
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/_root/root.css";
+@import "../styles/fonts.css";
+

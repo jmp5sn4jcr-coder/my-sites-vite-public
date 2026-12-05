@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link href="<%= canonicalURL %>/about/gallery/<%= photo.textId %>.html"  rel="canonical" />
+  </head>
+  <body class="page">
+    <%= include('./inner-metrika.html') %>
+      <header class="header header-up content">
+        <a href="/" class="header__logo"><img class="header__logo-img" src="/src/images/header-logo-1.svg" alt="Лого Термоблок"/></a>
+        <div class="header__right">
+          <%= include('./insets/asides/inner-header.html') %>
+        </div>
+      </header>
+      <div class="flexburton__breadcrumbs content mb-10">
+        <a class="flexburton__breadcrumbs-link" href="/">Главная</a>
+        <a class="flexburton__breadcrumbs-link" href="/about/">О компании</a>
+        <a class="flexburton__breadcrumbs-link" href="/about/gallery/">Галерея</a>
+        <a class="flexburton__breadcrumbs-link flexburton__breadcrumbs-link_type_here" href="/about/gallery/<%= photo.textId %>.html"><%= photo.title %></a>
+      </div>
+    <main class="content pb-20">
+      <h1 class="title-page mt-0"><%= photo.title %></h1>
+      <% if (photo.desc) { %>
+        <p class="mt-4 mb-6 max-w-5xl text-white"><%= photo.desc %></p>
+      <% } %>
+      <img  class="rounded-lg w-full" src="https://www.termoblok.ru/api-images/gallery/<%= photo.fileName %>" alt="<%= photo.title %>">
+    </main>
+    <%= include('./insets/asides/inner-footer.html') %>
+  </body>
+</html>

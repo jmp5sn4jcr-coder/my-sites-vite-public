@@ -1,0 +1,127 @@
+{
+    "addit_quests": {
+        "Result": {
+            "result": [
+                "Для каких систем применяется теплообменник 2 ступени?",
+                "Каковы основные функции теплообменника 2 ступени?",
+                "Какие преимущества даёт использование теплообменника 2 ступени?"
+            ],
+            "seoDescription": "Теплообменник 2 ступени — эффективное решение для повышения температуры теплоносителя в системах ГВС и отопления. Узнайте о его функциях и преимуществах",
+            "seoKeywords": [
+                "теплообменник 2 ступени",
+                "ГВС",
+                "отопление",
+                "повышение температуры",
+                "эффективность",
+                "двухступенчатая схема"
+            ]
+        }
+    },
+    "input": {
+        "owner_company": "termoblok",
+        "owner_gateway": "api.termoblok.ru",
+        "question": "Что такое теплообменник 2 ступени?",
+        "variables": {
+            "additional": "Упомяни про 4х ступенчатый теплообменик!!"
+        }
+    },
+    "iter_add_questions": [
+        {
+            "get_previous_id": null
+        },
+        {
+            "get_previous_id": null
+        },
+        {
+            "get_previous_id": null
+        }
+    ],
+    "main_question_func": {
+        "output_text": "Уточните, пожалуйста, ваш вопрос о пластинчатых теплообменниках.",
+        "previousId": "708877b0-6f3b-440b-a00b-81b8bec43148"
+    },
+    "map_addit_q": [
+        {
+            "add_question": "Для каких систем применяется теплообменник 2 ступени?",
+            "main_question_id": 22
+        },
+        {
+            "add_question": "Каковы основные функции теплообменника 2 ступени?",
+            "main_question_id": 22
+        },
+        {
+            "add_question": "Какие преимущества даёт использование теплообменника 2 ступени?",
+            "main_question_id": 22
+        }
+    ],
+    "owner_company": "termoblok",
+    "owner_gateway": "api.termoblok.ru",
+    "question": "Что такое теплообменник 2 ступени?",
+    "question_id": 22,
+    "table_schemes": {
+        "addit": [
+            {
+                "field_name": "add_answer",
+                "field_type": "UTF8",
+                "is_optional_field": true
+            },
+            {
+                "field_name": "add_question",
+                "field_type": "UTF8",
+                "is_optional_field": true
+            },
+            {
+                "field_name": "main_question_id",
+                "field_type": "INT64",
+                "is_optional_field": true
+            }
+        ],
+        "items": [
+            {
+                "field_name": "answer",
+                "field_type": "UTF8",
+                "is_optional_field": true
+            },
+            {
+                "field_name": "owner_company",
+                "field_type": "UTF8",
+                "is_optional_field": true
+            },
+            {
+                "field_name": "owner_gateway",
+                "field_type": "UTF8",
+                "is_optional_field": true
+            },
+            {
+                "field_name": "question",
+                "field_type": "UTF8",
+                "is_optional_field": true
+            }
+        ]
+    },
+    "translit": "chto-takoe-teploobmennik-2-stupeni",
+    "upsert_add": [
+        {
+            "add_answer": null,
+            "add_question": "Для каких систем применяется теплообменник 2 ступени?",
+            "id": "49",
+            "main_question_id": "22"
+        },
+        {
+            "add_answer": null,
+            "add_question": "Каковы основные функции теплообменника 2 ступени?",
+            "id": "50",
+            "main_question_id": "22"
+        },
+        {
+            "add_answer": null,
+            "add_question": "Какие преимущества даёт использование теплообменника 2 ступени?",
+            "id": "51",
+            "main_question_id": "22"
+        }
+    ],
+    "upsert_qa": 22,
+    "variables": {
+        "additional": "Упомяни про 4х ступенчатый теплообменик!!"
+    }
+}

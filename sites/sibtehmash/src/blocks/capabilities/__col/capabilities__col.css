@@ -1,0 +1,19 @@
+/* На десктопе колонки «растворяются», и карточки встают в одну строку сетки */
+.capabilities__col {
+  display: contents;
+}
+
+@media (max-width: 1025px) {
+  .capabilities__col {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .capabilities__col {
+    display: contents;
+  }
+}

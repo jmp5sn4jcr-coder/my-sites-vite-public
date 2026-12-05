@@ -1,0 +1,14 @@
+.glass-card__title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .glass-card__title {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+}

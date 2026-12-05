@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+
+<body class="page">
+  <%= include('./inner-metrika.html') %>
+  <header class="border-b border-primary-lighterdouble">
+    <%=include('./insets/inner-header.html',{ROUTES: ROUTES, contacts: contactsData, 'theme': 'transparent', page: 'default'}) %>
+  </header>
+  <div class="relative flex ">
+    <ul class="breadcrumbs">
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="/">Главная</a></li>
+        <li class="breadcrumbs__list-item"><a class="breadcrumbs__link" href="<%= ROUTES.techDocs %>">Проектировщикам</a></li>
+    </ul>
+  </div>
+  <main class="my-14 content">
+    <h1 class="title">Проектировщикам</h1>
+    <p class="w-1/3 olpc:w-2/3 mx-auto mt-7 mb-16 text-center text-primary-darker text-2xl olpc:text-base">Приглашаем к сотрудничеству проектные организации в сфере дорожного освещения.</p>
+  
+        <!--<h1 class="text-6xl font-bold uppercase text-primary-darker mobile:text-3xl mobilesm:text-2xl">Проектировщикам</h1>-->
+        
+    <div class="flex gap-5 mx-auto  justify-between">
+        <img class="min-w-0 basis-1/2 object-left-top object-cover" src="/src/images/tech-view.png" alt="мачта со стационарной короной">
+        <div class="basis-1/2 gap-5 flex flex-col">
+          <img class="min-w-0 basis-2/3 min-h-0 object-left-top object-cover" src="/src/images/hero-bg-ld.png"  alt="сск">
+          <img class="min-w-0 basis-1/3 min-h-0 object-left-top object-cover" src="/src/images/about-view-test.png"  alt="сск">
+        </div>
+    </div>
+    
+    <h2 class="up-title up-title_svg font-bold text-primary-dark relative mt-48 mb-8  mobile:text-xl mobile:w-full">Документы для проектировщиков</h2>
+    <ul class="mt-7 mb-40">
+      <li>
+        <a href="<%= ROUTES.oprosniiFile %>" class="link-beauty flex w-full text-2xl font-medium text-primary-accent justify-between border-b border-primary-darker pt-7 pb-4" download>
+            Опросный лист для подбора опоры освещения
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-10 bg-primary-accent stroke-white p-2 rounded-lg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </a>
+    </li>
+      <li>
+          <a href="<%= ROUTES.stoFile %>" class="link-beauty flex w-full text-2xl font-medium text-primary-accent  justify-between border-b border-primary-darker pt-7 pb-4" download>
+              СТО для проектных организаций
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-10 bg-primary-accent stroke-white p-2 rounded-lg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+          </a>
+      </li>
+  </ul>
+  </main>
+  <%= include('./insets/form-section-test.html',{title: false}) %>
+  <!--FOOTER-->
+  <%= include('./insets/inner-footer.html',{ROUTES: ROUTES, contacts: contactsData}) %>
+</body>
+</html>

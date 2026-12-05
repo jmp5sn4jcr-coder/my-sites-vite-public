@@ -1,0 +1,58 @@
+/* @apply в подключаемых блоках берёт тему сайта, сам CSS утилит не генерирует */
+@reference "../../../../tailwind/ssk22.css";
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/_root/root.css";
+@import "../styles/fonts.css";
+
+@import "../blocks/content/content.css";
+
+@import "../blocks/animatecss/_base.css";
+@import "../blocks/animatecss/_vars.css";
+@import "../blocks/animatecss/fading_entrances/fadeInRight.css";
+@import "../blocks/animatecss/fading_entrances/fadeInUp.css";
+@import "../blocks/animatecss/fading_entrances/fadeIn.css";
+@import "../blocks/animatecss/fading_entrances/fadeInLeft.css";
+@import "../blocks/animatecss/attention_seekers/pulse.css";
+@import "../blocks/link-beauty/link-beauty.css";
+@import "../blocks/span/span.css";
+
+@import "../blocks/burton/burton.css";
+@import "../blocks/sert-grid/sert-grid.css";
+@import "../blocks/products-list/products-list.css";
+
+
+
+
+
+@import "../blocks/cennosti/cennosti.css";
+
+@import "../blocks/popupmenu/popupmenu.css";
+@import "../blocks/popup/popup.css";
+
+@import "../blocks/bem/__link/bem__link.css";
+@import "../blocks/bem/__link/_email/bem__link_email.css";
+@import "../blocks/bem/__link/_arrowup/bem__link_arrowup.css";
+@import "../blocks/bem/__link/_download/bem__link_download.css";
+@import "../blocks/bem/__link/_newwindow/bem__link_newwindow.css";
+
+/*  новые бем блоки  */
+@import "../blocks/title/title.css";
+@import "../blocks/card/card.css";
+@import "../blocks/card/__subtitle/card__subtitle.css";
+@import "../blocks/card/__cont-text/card__cont-text.css";
+@import "../blocks/newscard/newscard.css";
+
+@import "../blocks/mainpage/bpla/bpla.css";
+
+@import "../blocks/breadcrumbs/breadcrumbs.css";
+@import "../blocks/nav/nav.css";
+@import "../blocks/form/form.css";
+@import "../blocks/workflow/workflow.css";
+@import "../blocks/news/news.css";
+
+@import "../blocks/contacts/contacts.css";
+
+
+
+@import "../blocks/lpopory-grid/lpopory-grid.css";
+@import "../blocks/frequently/frequently.css";

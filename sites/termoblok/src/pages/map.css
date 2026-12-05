@@ -1,0 +1,4 @@
+@reference "@site-tailwind";
+
+@import "../blocks/map/map.css";
+@import "../blocks/section-loading/section-loading.css";
