@@ -1,0 +1,16 @@
+.button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding-top: 0.125rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0 0.25rem 0.25rem 0;
+  background-color: #ff7220;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover .button__icon {
+  background-color: #ff8a45;
+}

@@ -1,0 +1,19 @@
+.footer__cell_type_hours {
+  gap: 1.5rem;
+  padding: 2.5rem 1.5rem;
+}
+
+@media (max-width: 1025px) {
+  .footer__cell_type_hours {
+    grid-column-start: 2;
+    grid-row-start: 2;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .footer__cell_type_hours {
+    grid-column-start: auto;
+    grid-row-start: auto;
+  }
+}

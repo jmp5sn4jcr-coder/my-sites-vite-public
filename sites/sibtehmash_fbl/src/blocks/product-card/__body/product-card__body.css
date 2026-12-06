@@ -1,0 +1,9 @@
+.product-card__body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 18px rgba(14, 17, 23, 0.08);
+}

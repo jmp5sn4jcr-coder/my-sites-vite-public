@@ -1,0 +1,23 @@
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  color: #616161;
+}
+
+@media (max-width: 1025px) {
+  .breadcrumbs {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.0625rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .breadcrumbs {
+    gap: 0.5rem;
+  }
+}

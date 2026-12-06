@@ -1,0 +1,7 @@
+.contacts__link {
+  transition: color 0.2s ease;
+}
+
+.contacts__link:hover {
+  color: #ff7220;
+}

@@ -1,0 +1,19 @@
+.vpu__cols {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (max-width: 1025px) {
+  .vpu__cols {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .vpu__cols {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+}

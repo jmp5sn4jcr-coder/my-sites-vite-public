@@ -1,0 +1,10 @@
+/* Шапка на тёмном фоне */
+.header_theme_dark {
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+  background-color: #1b1b1b;
+}
+
+.header_theme_dark .header__logo,
+.header_theme_dark .header__link {
+  color: #fff;
+}

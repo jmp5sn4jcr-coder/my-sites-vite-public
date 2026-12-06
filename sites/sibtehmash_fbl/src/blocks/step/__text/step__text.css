@@ -1,0 +1,14 @@
+.step__text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 2.375rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1025px) {
+  .step__text {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+  }
+}

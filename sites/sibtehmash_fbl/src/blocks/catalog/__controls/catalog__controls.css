@@ -1,0 +1,6 @@
+@media (max-width: 639px) {
+  .catalog__controls {
+    order: 3;
+    align-self: flex-end;
+  }
+}

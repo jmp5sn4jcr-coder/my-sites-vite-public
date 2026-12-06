@@ -1,0 +1,9 @@
+.contacts__text {
+  max-width: 46.25rem;
+}
+
+@media (max-width: 1025px) {
+  .contacts__text {
+    max-width: 35.625rem;
+  }
+}

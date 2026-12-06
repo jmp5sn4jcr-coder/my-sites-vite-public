@@ -1,0 +1,17 @@
+.stats {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1025px) {
+  .stats {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

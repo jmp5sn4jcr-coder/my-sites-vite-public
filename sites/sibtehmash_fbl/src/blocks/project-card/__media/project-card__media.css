@@ -1,0 +1,6 @@
+.project-card__media {
+  position: relative;
+  aspect-ratio: 660 / 371;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}

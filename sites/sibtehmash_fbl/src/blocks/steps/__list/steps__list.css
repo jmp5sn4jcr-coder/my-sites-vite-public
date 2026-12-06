@@ -1,0 +1,11 @@
+.steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1025px) {
+  .steps__list {
+    order: 2;
+  }
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html class="page" lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СИБТЕХМАШ — станки и прессы для строительных материалов</title>
+  <meta name="description" content="Станки и гидравлические прессы для кирпича «Лего», шлакоблока, арболита и топливных брикетов. Собственное производство с 2010 года, доставка по России.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./output.css">
+</head>
+<body class="page__body">
+
+  <!-- Переключатель мобильного меню (без JS, через :checked) -->
+  <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Открыть меню">
+
+  <div class="mobile-menu" id="mobile-menu">
+    <label class="mobile-menu__backdrop" for="menu-toggle" aria-hidden="true"></label>
+    <div class="mobile-menu__panel">
+      <div class="mobile-menu__top">
+        <a class="mobile-menu__logo" href="#">СИБТЕХМАШ</a>
+        <label class="mobile-menu__close" for="menu-toggle" aria-label="Закрыть меню">
+          <img class="mobile-menu__close-icon" src="./icons/close.svg" alt="" width="20" height="20">
+        </label>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+        <a class="mobile-menu__link" href="#products">Продукция</a>
+        <a class="mobile-menu__link" href="#capabilities">Возможности</a>
+        <a class="mobile-menu__link" href="#projects">Проекты</a>
+        <a class="mobile-menu__link" href="#steps">Как работаем</a>
+        <a class="mobile-menu__link" href="#contacts">Контакты</a>
+      </nav>
+      <a class="button button_wide_mobile mobile-menu__action" href="#contacts">
+        <span class="button__label">Оставить заявку</span>
+        <span class="button__icon"><img class="button__icon-img" src="./icons/arrow-corner.svg" alt="" width="24" height="24"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <header class="header hero__header">
+      <a class="header__logo" href="#">СИБТЕХМАШ</a>
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="header__link" href="#products">Продукция</a>
+        <a class="header__link" href="#capabilities">Возможности</a>
+        <a class="header__link" href="#projects">Проекты</a>
+        <a class="header__link" href="#steps">Как работаем</a>
+        <a class="header__link" href="#contacts">Контакты</a>
+      </nav>
+      <a class="button header__action" href="#contacts">
+        <span class="button__label">Оставить заявку</span>
+        <span class="button__icon"><img class="button__icon-img" src="./icons/arrow-corner.svg" alt="" width="24" height="24"></span>
+      </a>
+      <label class="header__burger" for="menu-toggle" aria-label="Открыть меню">
+        <img class="header__burger-icon" src="./icons/burger.svg" alt="" width="20" height="20">
+      </label>
+    </header>
+
+    <div class="hero__content">
+      <h1 class="hero__title">Станки и прессы <br class="hero__break"> для строительных <br class="hero__break"> материалов</h1>
+      <div class="hero__actions">
+        <div class="hero__materials">
+          <p class="hero__label">Для производства</p>
+          <ul class="hero__list">
+            <li class="hero__item">Кирпич «Лего»</li>
+            <li class="hero__item">Шлакоблок</li>
+            <li class="hero__item">Арболит</li>
+            <li class="hero__item">Топливные брикеты</li>
+          </ul>
+        </div>
+        <a class="button button_wide_mobile hero__button" href="#contacts">
+          <span class="button__label">Оставить заявку</span>
+          <span class="button__icon"><img class="button__icon-img" src="./icons/arrow-corner.svg" alt="" width="24" height="24"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="page__main">
+
+    <!-- ЧТО МЫ ПРЕДЛАГАЕМ -->
+    <section class="offers" id="offers">
+      <div class="heading offers__heading">
+        <h2 class="heading__title">Что мы предлагаем</h2>
+      </div>
+      <div class="offers__list">
+        <article class="offer-card">
+          <h3 class="offer-card__title">Своё производство</h3>
+          <p class="offer-card__text">Разрабатываем и производим собственное оборудование с 2010 года.</p>
+        </article>
+        <article class="offer-card">
+          <h3 class="offer-card__title">Линии для кирпича «Лего»</h3>
+          <p class="offer-card__text">Линии МИНИ и СТАНДАРТ для облицовочного гиперпрессованного кирпича.</p>
+        </article>
+        <article class="offer-card">
+          <h3 class="offer-card__title">По чертежам заказчика</h3>
+          <p class="offer-card__text">Изготовим оборудование и металлоконструкции по вашим техническим чертежам.</p>
+        </article>
+        <article class="offer-card">
+          <h3 class="offer-card__title">Доставка по России</h3>
+          <p class="offer-card__text">Отправляем оборудование по всей России и в ближнее зарубежье.</p>
+        </article>
+        <article class="offer-card">
+          <h3 class="offer-card__title">Гарантия и поддержка</h3>
+          <p class="offer-card__text">Предоставляем гарантию и техническую поддержку.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ПРОДУКЦИЯ -->
+    <section class="products" id="products">
+      <div class="heading">
+        <h2 class="heading__title">Продукция</h2>
+        <p class="heading__lead">Станки и гидравлические прессы для кирпича «Лего», прессы для топливных брикетов и вспомогательное оборудование.</p>
+      </div>
+
+      <div class="catalog">
+        <div class="catalog__toolbar">
+          <div class="tabs catalog__tabs" role="tablist">
+            <button class="tabs__item tabs__item_active" type="button" role="tab" aria-selected="true">Кирпич «Лего»</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false">Топливные брикеты</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false">Смесители</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false">Дробилки</button>
+          </div>
+          <div class="slider-controls catalog__controls">
+            <button class="slider-controls__button" type="button" data-slider="prev" aria-label="Назад">
+              <img class="slider-controls__icon" src="./icons/arrow-left.svg" alt="" width="20" height="20">
+            </button>
+            <button class="slider-controls__button" type="button" data-slider="next" aria-label="Вперёд">
+              <img class="slider-controls__icon" src="./icons/arrow-right.svg" alt="" width="20" height="20">
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog__list catalog__list_type_products">
+          <article class="product-card catalog__item">
+            <div class="product-card__media">
+              <picture>
+                <source srcset="./img/hero.webp" type="image/webp">
+                <img class="product-card__image" src="./img/hero.jpg" alt="Линия МИНИ на ПК-15" loading="lazy" width="1600" height="1200">
+              </picture>
+              <span class="tag product-card__category">Кирпич «Лего»</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__text">
+                <h3 class="product-card__title">Линия МИНИ на ПК-15</h3>
+                <p class="product-card__description">Станок ПК-15, смеситель и ленточный транспортёр в одном комплекте.</p>
+              </div>
+              <ul class="product-card__params">
+                <li class="tag tag_rounded">15 тонн</li>
+                <li class="tag tag_rounded">до 250 шт./час</li>
+                <li class="tag tag_rounded">цикл 8 сек</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="product-card catalog__item">
+            <div class="product-card__media">
+              <picture>
+                <source srcset="./img/hero.webp" type="image/webp">
+                <img class="product-card__image" src="./img/hero.jpg" alt="Гиперпресс ПК-55 А" loading="lazy" width="1600" height="1200">
+              </picture>
+              <span class="tag product-card__category">Кирпич «Лего»</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__text">
+                <h3 class="product-card__title">Гиперпресс ПК-55 А</h3>
+                <p class="product-card__description">Гидравлический пресс-автомат для кирпича «Лего» и брусчатки.</p>
+              </div>
+              <ul class="product-card__params">
+                <li class="tag tag_rounded">до 5700 шт/сутки</li>
+                <li class="tag tag_rounded">цикл 15 сек</li>
+                <li class="tag tag_rounded">55 тонн</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="product-card catalog__item">
+            <div class="product-card__media">
+              <picture>
+                <source srcset="./img/hero.webp" type="image/webp">
+                <img class="product-card__image" src="./img/hero.jpg" alt="Линия «ПРОФИ»" loading="lazy" width="1600" height="1200">
+              </picture>
+              <span class="tag product-card__category">Кирпич «Лего»</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__text">
+                <h3 class="product-card__title">Линия «ПРОФИ»</h3>
+                <p class="product-card__description">Дробилка, сито-калибратор, смеситель, транспортёры и пресс ПК-55 А.</p>
+              </div>
+              <ul class="product-card__params">
+                <li class="tag tag_rounded">Автомат</li>
+                <li class="tag tag_rounded">полусухое прессование</li>
+                <li class="tag tag_rounded">кирпич и брусчатка</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВОЗМОЖНОСТИ ПРОИЗВОДСТВА -->
+    <section class="capabilities" id="capabilities">
+      <div class="heading heading_theme_light capabilities__heading">
+        <h2 class="heading__title">Возможности производства</h2>
+        <p class="heading__lead">Готовы предложить и изготовить оборудование для любых строительных материалов.</p>
+      </div>
+
+      <div class="capabilities__grid">
+        <div class="capabilities__col">
+          <article class="glass-card capabilities__card capabilities__card_order_1">
+            <h3 class="glass-card__title">Строительные материалы</h3>
+            <p class="glass-card__text">Оборудование для шлакоблока, кирпича, пеноблоков, арболитовых блоков и тротуарной плитки.</p>
+          </article>
+          <article class="glass-card capabilities__card capabilities__card_order_3">
+            <h3 class="glass-card__title">Вспомогательное оборудование</h3>
+            <p class="glass-card__text">Смесители разных модификаций, транспортёры, дробилки и измельчители.</p>
+          </article>
+        </div>
+        <div class="capabilities__col capabilities__col_shifted">
+          <article class="glass-card capabilities__card capabilities__card_order_2">
+            <h3 class="glass-card__title">Топливные брикеты</h3>
+            <p class="glass-card__text">Гидравлические прессы для брикетов из опилки, кормовых добавок и угольной пыли.</p>
+          </article>
+          <article class="glass-card capabilities__card capabilities__card_order_4">
+            <h3 class="glass-card__title">Спецтехника и дровоколы</h3>
+            <p class="glass-card__text">Малогабаритная спецтехника, дровоколы, веткорубы и станки для кузнечного производства.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- РЕАЛИЗОВАННЫЕ ПРОЕКТЫ -->
+    <section class="projects" id="projects">
+      <div class="heading">
+        <h2 class="heading__title">Реализованные проекты</h2>
+        <p class="heading__lead">Кейсы клиентов — заменить</p>
+      </div>
+
+      <div class="catalog">
+        <div class="catalog__toolbar">
+          <div class="tabs catalog__tabs" role="tablist">
+            <button class="tabs__item tabs__item_active" type="button" role="tab" aria-selected="true">Кирпич «Лего»</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false">Топливные брикеты</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false">Смесители</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false">Дробилки</button>
+          </div>
+          <div class="slider-controls catalog__controls">
+            <button class="slider-controls__button" type="button" data-slider="prev" aria-label="Назад">
+              <img class="slider-controls__icon" src="./icons/arrow-left.svg" alt="" width="20" height="20">
+            </button>
+            <button class="slider-controls__button" type="button" data-slider="next" aria-label="Вперёд">
+              <img class="slider-controls__icon" src="./icons/arrow-right.svg" alt="" width="20" height="20">
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog__list catalog__list_type_projects">
+          <article class="project-card catalog__item">
+            <div class="project-card__media">
+              <picture>
+                <source srcset="./img/hero.webp" type="image/webp">
+                <img class="project-card__image" src="./img/hero.jpg" alt="Название проекта" loading="lazy" width="1600" height="1200">
+              </picture>
+              <span class="tag project-card__category">Кирпич «Лего»</span>
+            </div>
+            <div class="project-card__text">
+              <h3 class="project-card__title">Название проекта — заменить</h3>
+              <p class="project-card__description">Город, объект и что поставили — заменить на кейс клиента.</p>
+            </div>
+          </article>
+
+          <article class="project-card catalog__item">
+            <div class="project-card__media">
+              <picture>
+                <source srcset="./img/hero.webp" type="image/webp">
+                <img class="project-card__image" src="./img/hero.jpg" alt="Название проекта" loading="lazy" width="1600" height="1200">
+              </picture>
+              <span class="tag project-card__category">Топливные брикеты</span>
+            </div>
+            <div class="project-card__text">
+              <h3 class="project-card__title">Название проекта — заменить</h3>
+              <p class="project-card__description">Город, объект и что поставили — заменить на кейс клиента.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК НАЧИНАЕТСЯ РАБОТА -->
+    <section class="steps" id="steps">
+      <div class="steps__intro">
+        <div class="heading steps__heading">
+          <h2 class="heading__title">Как начинается работа</h2>
+          <p class="heading__lead">От заявки до отправки оборудования — четыре шага.</p>
+        </div>
+        <a class="button button_wide_mobile steps__action" href="mailto:stm.54@mail.ru">
+          <span class="button__label">Оставить заявку</span>
+          <span class="button__icon"><img class="button__icon-img" src="./icons/arrow-corner.svg" alt="" width="24" height="24"></span>
+        </a>
+      </div>
+
+      <ol class="steps__list">
+        <li class="step">
+          <p class="step__label">Заявка</p>
+          <p class="step__text">Пришлите на <a class="step__link" href="mailto:stm.54@mail.ru">stm.54@mail.ru</a> название оборудования, город доставки, реквизиты и телефон</p>
+        </li>
+        <li class="step">
+          <p class="step__label">Договор и счёт</p>
+          <p class="step__text">В ответ отправим договор купли-продажи с техническими условиями и счёт</p>
+        </li>
+        <li class="step">
+          <p class="step__label">Оплата</p>
+          <p class="step__text">Оборудование в наличии — 100%, под заказ — аванс 70% и остаток перед отправкой</p>
+        </li>
+        <li class="step">
+          <p class="step__label">Доставка</p>
+          <p class="step__text">Отправляем транспортной компанией, доставку оплачиваете при получении</p>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="footer" id="contacts">
+    <div class="footer__grid">
+      <div class="footer__cell footer__cell_type_logo">
+        <a class="footer__logo" href="#">СИБТЕХМАШ</a>
+      </div>
+      <div class="footer__cell footer__cell_type_contacts">
+        <a class="footer__contact" href="tel:+79529338935">+7 (952) 933-89-35</a>
+        <a class="footer__contact footer__contact_underline" href="mailto:stm.54@mail.ru">stm.54@mail.ru</a>
+      </div>
+      <div class="footer__cell footer__cell_type_hours">
+        <p class="footer__contact">ПН–ПТ</p>
+        <p class="footer__contact">09–00 до 18–00</p>
+      </div>
+      <div class="footer__cell footer__cell_type_nav">
+        <nav class="footer__menu" aria-label="Меню в подвале">
+          <a class="footer__link" href="#products">Продукция</a>
+          <a class="footer__link" href="#capabilities">Возможности</a>
+          <a class="footer__link" href="#projects">Проекты</a>
+          <a class="footer__link" href="#steps">Как работаем</a>
+          <a class="footer__link" href="#contacts">Контакты</a>
+        </nav>
+        <a class="footer__policy" href="#">Политика конфиденциальности</a>
+      </div>
+      <div class="footer__cell footer__cell_type_map">
+        <img class="footer__map-icon" src="./icons/map-point.svg" alt="" width="24" height="24">
+        <p class="footer__map-title">Карта проезда</p>
+        <p class="footer__map-caption">Здесь будет интерактивная карта</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./blocks/catalog/catalog.js" defer></script>
+</body>
+</html>

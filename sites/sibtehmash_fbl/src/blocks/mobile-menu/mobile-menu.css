@@ -1,0 +1,20 @@
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-toggle:checked ~ .mobile-menu {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 1025px) {
+  .mobile-menu {
+    display: block;
+  }
+}

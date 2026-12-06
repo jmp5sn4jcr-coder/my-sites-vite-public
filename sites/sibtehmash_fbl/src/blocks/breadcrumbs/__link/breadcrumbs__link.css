@@ -1,0 +1,7 @@
+.breadcrumbs__link {
+  transition: color 0.2s ease;
+}
+
+.breadcrumbs__link:hover {
+  color: #1b1b1b;
+}

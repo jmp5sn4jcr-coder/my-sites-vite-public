@@ -1,0 +1,12 @@
+.heading__lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: rgba(27, 27, 27, 0.68);
+}
+
+@media (max-width: 639px) {
+  .heading__lead {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}

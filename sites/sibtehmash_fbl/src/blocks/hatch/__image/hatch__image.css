@@ -1,0 +1,5 @@
+.hatch__image {
+  width: 33.75rem;
+  max-width: calc(100% - 0.5rem);
+  height: auto;
+}

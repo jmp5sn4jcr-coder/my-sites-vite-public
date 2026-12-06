@@ -1,0 +1,22 @@
+.hatch__info {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  padding-top: 2.5rem;
+}
+
+@media (max-width: 1025px) {
+  .hatch__info {
+    gap: 1rem;
+    padding-top: 0;
+  }
+}
+
+/* На мобильных обёртка «растворяется», порядок задают order у вложенных элементов */
+@media (max-width: 639px) {
+  .hatch__info {
+    display: contents;
+  }
+}

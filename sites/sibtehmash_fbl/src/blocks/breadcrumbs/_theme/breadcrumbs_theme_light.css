@@ -1,0 +1,8 @@
+.breadcrumbs_theme_light {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.breadcrumbs_theme_light .breadcrumbs__link:hover,
+.breadcrumbs_theme_light .breadcrumbs__current {
+  color: #fff;
+}

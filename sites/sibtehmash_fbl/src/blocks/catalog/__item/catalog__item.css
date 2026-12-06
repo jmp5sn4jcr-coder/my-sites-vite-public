@@ -1,0 +1,13 @@
+@media (max-width: 1025px) {
+  .catalog__item {
+    flex-shrink: 0;
+    width: 21.5rem;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 639px) {
+  .catalog__item {
+    width: 19.4375rem;
+  }
+}

@@ -1,0 +1,14 @@
+.offer-card {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 3.375rem 1.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.25rem;
+  background-color: #f6f6f6;
+  background-image: url('./icons/mark-tl.svg'), url('./icons/mark-tr.svg'), url('./icons/mark-bl.svg'), url('./icons/mark-br.svg');
+  background-position: left 0.75rem top 0.75rem, right 0.75rem top 0.75rem, left 0.75rem bottom 0.75rem, right 0.75rem bottom 0.75rem;
+  background-repeat: no-repeat;
+  background-size: 0.375rem 0.375rem;
+}

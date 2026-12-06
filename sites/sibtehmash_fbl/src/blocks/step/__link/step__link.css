@@ -1,0 +1,7 @@
+.step__link {
+  transition: color 0.2s ease;
+}
+
+.step__link:hover {
+  color: #ff7220;
+}

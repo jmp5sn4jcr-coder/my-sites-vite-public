@@ -1,0 +1,18 @@
+/* Ширина колонки — доля от макета: 648 из 1344 (1440) и 343 из 704 (768) */
+.contacts__list {
+  flex: 0 0 48.2143%;
+  min-width: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 1025px) {
+  .contacts__list {
+    flex-basis: 48.7216%;
+  }
+}
+
+@media (max-width: 639px) {
+  .contacts__list {
+    flex: none;
+  }
+}
