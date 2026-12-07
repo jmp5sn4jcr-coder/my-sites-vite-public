@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>"  rel="canonical" />
+</head>
+<body class="page">
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+    <%=include('./inner-metrika.html')%>
+    <header class="burtonnc burtonnc_page_index">
+      <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+      <div class="content basis-full pb-14 w-full flex flex-col mt-12 mobile:mt-[262px] z-[3] relative">
+        <h1 class="title-page max-w-[890px]">
+          Свежий взгляд на&nbsp;теплоэнергетику
+        </h1>
+        <!--<a class="ui-button ui-button_size_m" href="<%= ROUTES.calc %>">Подобрать оборудование</a>-->
+        <p class="mt-auto text-xl pc:text-base max-w-[473px] w-full pt-5 text-twtheme-white border-t border-primary-strokketr"><span class="span-color-brand span-800">Ю</span>термо - производитель блочных тепловых пунктов  и пластинчатых теплообменников.</p>
+      </div>
+    </header>
+    <main class="">
+      <section class="parallax1 panel first-panel z-[1] pt-10  bg-twtheme-bgdark content container-12 gap-x-5 gap-y-5 items-center group">
+        <span class="col-span-3 upsubtitle m-0 mobile:col-span-12 mobile:block">Продукция</span>
+        <h2 class="parallax1__title  h3 h3_page_main">Блочные тепловые пункты</h2>
+        <figure class="parallax1__arrow opacity-0 group-hover:opacity-100 mobile:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="size-6 stroke-twtheme-white group-hover:stroke-maincolor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+          </svg>
+        </figure>
+        <img class="col-span-12 w-full" src="/src/images/1mary/btp-main.png" alt="Блочные тепловые пункты">
+        <a class="" href="<%= ROUTES.btp %>">
+          <span class="inset0 flex justify-end items-start">
+          </span>
+        </a>
+      </section>
+      <section class="panel second-panel z-[2] relative pt-10  bg-twtheme-bgdark content container-12 gap-x-5 gap-y-5 items-center group">
+        <span class="col-span-3 upsubtitle m-0">Продукция</span>
+        <h2 class="parallax1__title  h3 h3_page_main">Пластинчатые теплообменники</h2>
+        <figure class="parallax1__arrow opacity-0 group-hover:opacity-100 mobile:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"  class="size-6 stroke-twtheme-white group-hover:stroke-maincolor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+          </svg>
+        </figure>
+        <img class="col-span-12 w-full" src="/src/images/1mary/pto.jpg" alt="Пластинчатые теплообменники">
+        <a class="" href="<%= ROUTES.pto %>">
+          <span class="inset0 flex justify-end items-start">
+          </span>
+        </a>
+      </section>
+      <section class="panel py-[130px] relative z-[3]   bg-twtheme-bgdark  grid grid-cols-4 mobile:grid-cols-1 gap-5 content">
+        <h2 class="upsubtitle">Дополнительно</h2>
+        <ul class="grid grid-cols-3 gap-5 col-span-3 items-stretch mobile:grid-cols-1">
+          <li class="cardm cardm__content">
+              <span class="upsubtitle">01</span>
+              <h3 class="h5 cardm__title">Пластинчастые теплообменники  под различные задачи</h3>
+              <p class="descsubtitle normal-case border-none">Примеры расчетов теплообменников</p>
+              <figure  class="absolute top-6 right-6 invisible group-hover:visible">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-8 h-8 stroke-primary-white">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </figure>
+              <a class="inset0" href="<%= ROUTES.ptoRaschets %>"></a>
+          </li>
+          <li class="cardm cardm__content">
+            <span class="upsubtitle">02</span>
+            <h3 class="h5 cardm__title">Принципиальные схемы тепловых пунктов</h3>
+            <p class="descsubtitle normal-case border-none">Блочные тепловые пункты изготовленные строго по принципиальным схемам</p>
+            <figure  class="absolute top-6 right-6 invisible group-hover:visible">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-8 h-8 stroke-primary-white">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </figure>
+            <a class="" href="<%= ROUTES.btpSchemes %>"></a>
+          </li>
+          <li class="cardm cardm__content">
+            <span class="upsubtitle">03</span>
+            <h3 class="h5 cardm__title">Запрос на расчет оборудования</h3>
+            <p class="descsubtitle normal-case border-none">Инженер по расчёту и подбору теплообменного оборудования ответит на любые ваши вопросы</p>
+            <figure  class="absolute top-6 right-6 invisible group-hover:visible">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-8 h-8 stroke-primary-white">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </figure>
+            <a class="" href="<%= ROUTES.calc %>"></a>
+          </li>
+        </ul>
+      </section>
+      <div class="z-[4] bg-twtheme-bgdark relative">
+        <section class="content  grid grid-cols-4 gap-5 relative mobile:block">
+          <h2 class="upsubtitle mobile:relative">О нас</h2>
+          <p class="font-play col-span-4 text-6xl pc:text-[52px] leading-[1.15] text-white mobile:text-[22px] mobile:indent-0">
+            «Ютермо» — тепло, которому доверяют.<br> В нашей команде — амбициозные и опытные специалисты: инженеры-проектировщики,
+            технологи и сварщики высокой квалификации. Мы объединились ради одной цели — создать продукт неповторимого качества.
+          </p>
+          <img class="col-span-2 mb-10 object-cover object-center mobile:my-6 mobile:min-h-96" src="/src/images/mainpage-about.png" alt="Наша команда на фоне самого крупного изготовленного теплового пункта">
+          <p class="text-twtheme-white text-lg pc:text-base max-w-[315px] mobile:text-sm">
+            Тепловые пункты и теплообменники под брендом «Ютермо» изготавливаются в заводских условиях с контролем качества на
+            каждом этапе производства. Это гарантирует надёжность, долговечность и высокие технические характеристики.
+          </p>
+          <div>
+            <p class="text-twtheme-white text-lg pc:text-base max-w-[315px] mobile:text-sm">
+              Продукция «Ютермо» уже сегодня используется в различных регионах России и за её пределами, доказывая свою
+              эффективность и качество в реальных условиях эксплуатации.
+            </p>
+            <a class="text-[#CF470F] block mt-6 text-lg pc:text-base font-semibold" href="<%= ROUTES.about%>">Узнать больше</a>
+          </div>
+        </section>
+
+        <!-- ЦИФРЫ ПЛЮС КАРТА -->
+        <section class="py-[130px] content mobile:pt-[60px] mobile:pb-0">
+          <h2 class="text-2xl leading-uz font-play text-twtheme-white mb-8 max-w-[632px] mobile:text-lg">Составляем расчёт, собираем согласно ГОСТам и отправляем наше оборудование по всей России</h2>
+          <ul class="container-4 mb-10 mobile:grid-cols-2 mobile:mb-14">
+            <li>
+              <h3 class="title-page mb-5">10</h3>
+              <p class="descsubtitle">лет на рынке</p>
+            </li>
+            <li>
+              <h3 class="title-page mb-5">2500+</h3>
+              <p class="descsubtitle">единиц оборудования Ютермо</p>
+            </li>
+            <li>
+              <h3 class="title-page mb-5"><%= regionsDb.length %></h3>
+              <p class="descsubtitle">регионов присутствия</p>
+            </li>
+            <li>
+              <h3 class="title-page mb-5">1000+</h3>
+              <p class="descsubtitle">объектов по России с нашии оборудованием</p>
+            </li>
+          </ul>
+
+          <!-- КАРТА -->
+          <div class="bg-[#232323] py-[30px] px-6 relative map-sectrect cursor-none">
+            <% regionsDb.map((r) => { %>
+              <button class="map-flag absolute" data-region="<%= r.regionNumber	%>" style="top:<%= r.y %>%;left:<%= r.x %>%">
+                <!--
+                  <div class="relarive">
+                   <span class="text-[7px] absolute top-2 left-0"><%= r.regionName %></span>
+                  </div>
+                -->
+              </button>
+            <% }) %>
+            <div class="modal-map absolute bg-[#2f2f2f50] w-full h-full top-0 left-0 cursor-default" style="visibility: hidden; opacity:0;">
+              <div class="w-full h-full relative">
+                <div class="modal-map-overlay absolute w-full h-full"></div>
+                <div class="section-mini-objects modal-map-cont absolute top-10 left-10 max-h-48 bg-[#232323] rounded overflow-y-auto overflow-y-custom">
+
+                </div>
+              </div>
+            </div>
+            <div class="cursor relative">
+              <div class="cursor--region pl-8 text-white text-sm w-40 h-auto absolute top-0 left-0"></div>
+            </div>
+            <%= include('@src/insets/schemes/svg-schemes/russia-map.svg') %>
+          </div>
+        </section>
+        <section class="py-[130px] content grid grid-cols-[1fr_3fr] gap-5 mobile:py-[120px] laptop:flex laptop:flex-col">
+          <div class="relative">
+            <h2 class="upsubtitle">Новости</h2>
+            <p class="text-2xl leading-uz max-w-[274px] text-primary-white mt-7 mb-6 mobile:text-lg">Рассказываем чем живём, как работаем и отдыхаем</p>
+            <div class="top-0 right-0 laptop:absolute">
+              <button class="w-9 prev-button" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="size-8 stroke-primary-white">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 9-3 3m0 0 3 3m-3-3h7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+              </button>
+              <button class="w-9 next-button"  type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="size-8 stroke-primary-white">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m12.75 15 3-3m0 0-3-3m3 3h-7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <ul class="news-cards grid grid-rows-1 gap-5">
+            <% newsArr.slice(0,1).map((n) => { %>
+              <%= include('./templates/news-card-mainpage.html',{obj: ({...n, poster: `${canonicalURL}/api-images/anews/${n.textId}/poster.png`})}) %>
+            <% }) %>
+          </ul>
+        </section>
+
+        <section class="relative">
+          <span class="absolute bg-primary-gray left-0 bottom-0 h-2 md:h-6 laptop:bottom-12 mobile:h-1 mobile:bottom-4 bg-current z-2 w-full"></span>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0" style="height: 3.00vw" data-stack-item="0">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+                <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0" style="height: 4.17vw" data-stack-item="1">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+              <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0" style="height: 5.33vw;" data-stack-item="2">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+              <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0" style="height: 6.50vw" data-stack-item="3">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+              <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0" style="height: 7.67vw" data-stack-item="4">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+              <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0" style="height: 8.83vw" data-stack-item="5">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+              <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+          <div class="overflow-hidden px-8 mx-auto large-logo mobile:px-0 h-[17.8vw] laptop:h-[22.4vw]" data-stack-item="6">
+            <!--<div data-animation="moveDown" data-from="0" data-to="100%" data-ease="none" data-scrub="" data-start="top center" data-end="bottom top" data-no-fade="" data-repeat="" style="" class="">-->
+              <img class="w-full h-auto large-logo-img" src="/src/images/1mary/svg/large-logo.svg" alt="">
+            <!--</div>-->
+          </div>
+        </section>
+        <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+      </div>
+    </main>
+  </div>
+  </div><!--Закрывающий тег для полотна резиновой прогрутки-->
+  <!--Менюшка и други вспл окна-->
+  <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+  <div class="popup popup_darked popup-news-item">
+    <div class="popup__newcontainer relative z-10 max-w-3xl w-full bg-[#171717] h-[80vh] p-8 overflow-y-auto mobile:p-5 laptop:w-full laptop:h-screen ">
+        <button class="popup-button-close w-9 h-9 top-4 right-4 absolute link-beauty laptop:right-0 laptop:sticky laptop:block laptop:ml-auto" type="button"></button>
+        <span class="popup-news-date block text-twtheme-gray mb-4"></span>
+        <img class="popup-news-poster opacity-95 w-4/5 my-8 mobile:w-full" alt="картинка под загрузку" src="<%= `https://www.utermo.ru/api-images/anews/poster.png`%>">
+        <h3 class="popup-title font-semibold my-4 text-2xl mobile:text-xl text-maincolor-equival"></h3>
+        <p class="popup-desc text-xl text-twtheme-lightgray mobile:text-base"></p>
+    </div>
+  </div>
+  <div class="popup popup_darked popup-pto-obj">
+    <div class="popup__newcontainer relative z-10 max-w-3xl w-full bg-[#171717] h-[80vh] p-8 overflow-y-auto mobile:p-5 laptop:w-full laptop:h-screen ">
+        <button class="popup-button-close popup__button-close w-9 h-9 top-4 right-4 absolute link-beauty laptop:right-0 laptop:sticky laptop:block laptop:ml-auto" type="button"></button>
+        <img class="-z-10 popup-pto-obj-poster absolute top-4 right-4 opacity-40" alt="картинка под загрузку" src="/src/articles/pto/pto-kamelya-gk/aside-images/poster.png">
+        <span class="popup-pto-obj-region span-geo span-geo_popup">Московская область</span>
+        <h2 class="popup-pto-obj-title max-w-sm text-2xl font-semibold text-gray-50 my-6 mobile:text-xl">Многоквартирный жилой дом от ООО "Дом с Камелиями"</h2>
+        <span class="popup-pto-obj-location text-sm text-[#a4a4a4] block max-w-xs">город Пушкино</span>
+        <ul class="flex flex-col mt-28 mobile:mt-12">
+          <li class="basis-[138px]">
+            <h3 class="text-[#939393] font-medium text-xl mb-2 mobile:text-base">Установлено <span class="text-[#ec2022]">></span></h3>
+            <p class="popup-pto-obj-subtitle text-xl text-gray-100 font-medium mobile:text-base">Теплообменник UT 21-101</p>
+          </li>
+          <li class="basis-[175px]">
+            <h3 class="text-[#939393] font-medium text-xl mb-2 mobile:text-base">Подробнее про оборудование <span class="text-[#ec2022]">></span></h3>
+            <p class="popup-pto-obj-equip text-xl text-gray-100 font-medium mobile:text-base">Пластинчатый теплообменник UT 21-101 мощностью 476,34 кВт</p>
+          </li>
+          <li class="">
+            <h3 class="text-[#939393] font-medium text-xl mb-2 mobile:text-base">Краткая справка об объекте <span class="text-[#ec2022]">></span></h3>
+            <p class="popup-pto-obj-desc text-base text-gray-100 mobile:text-sm">В рамках государственной программы Московской области "Переселение граждан из аварийного жилищного фонда в Мовсковской области на 2019-2025 годы" был заключён контракт на проектирование и строитекльство данного дома.</p>
+          </li>
+        </ul>
+        <a class="popup__static-page-link bem__link_newwindow" target="_blank" href="#">Читать подробнее</a>
+    </div>
+  </div>
+  <!--Карточка новости на странице старая-->
+  <template id="card-news-template-old">
+    <li class="news-small-card cursor-pointer relative transition-all group bg-twtheme-bgdark p-4 olpc:p-2 mobile:p-4">
+      <img class="card-news__image w-full max-h-[277px] object-cover object-top group-hover:opacity-70" src="/src/images/ufa_zaton.png">
+      <div class="flex justify-between flex-wrap bg-twtheme-bgdarker py-3 px-5">
+        <h3 class="card-news__title font-extrabold text-maincolor-equival basis-full mb-3">Посетили объект с нашим тепловым пунктом</h3>
+        <p class="card-news__intro max-w-[221px] text-twtheme-gray mb-1 text-sm">Lorem ipsum dolor sit amet consectetur. Viverra turpis <span class="text-maincolor">nunc</span> porttitor urna vulputate augue.</p>
+        <span class="card-news__date block text-sm text-gray-500">22.12.2023</span>
+        <!--<a class="" href="#">
+          <span class="absolute inset-0"></span>
+        </a>-->
+      </div>
+    </li>
+  </template>
+   <!--Карточка новости на странице новая-->
+  <template id="card-news-template">
+    <%= include('./templates/news-card-mainpage.html',{obj: {poster: '/images/ufa_zaton.png', title: '', date: ''}}) %>
+  </template>
+  <!--Мини карточка в списке-->
+  <template id="item-obj-new-template">
+    <div class="card-obk-mini flex w-full justify-between gap-5 p-4">
+      <h2 class="text-sm text-primary-white title-mini-card max-w-[243px] truncate"></h2>
+      <img src="" class="poster-image rounded-sm w-20 h-20">
+    </div>
+  </template>
+
+  </body>
+</html>

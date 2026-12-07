@@ -1,0 +1,16 @@
+.up-title {
+  @apply mb-8 font-medium text-base mvpc:text-sm text-mary-blueacc font-fr uppercase leading-none;
+}
+
+.up-title_svg {
+  @apply flex items-center ;
+}
+
+.up-title_svg::before {
+  content: '';
+  width: .5em;
+  height: .5em;
+  /*margin-right: 16px;
+  margin-bottom: .2em;*/
+  @apply shrink-0 mr-[1.5em] rounded-full bg-primary-prblue;
+}

@@ -1,0 +1,32 @@
+.formquiz__inputcheckbox {
+
+}
+
+.formquiz__content {
+  @apply max-w-[84%] mx-auto p-0 mvpc:max-w-full;
+}
+
+.formquiz__figchoice {
+  @apply h-full flex flex-col justify-center items-center p-4 cursor-pointer transition-all text-mary-blueacc bg-mary-blue100 rounded border border-mary-blue border-opacity-0 overflow-hidden hover:border-opacity-100;
+}
+
+.formquiz__figchoice::after{
+  @apply content-[''] w-6 h-6 bg-white border border-mary-blue rounded-full absolute top-4 left-4;
+}
+
+.formquiz__sizechoice {
+  @apply border border-primary-darkbg text-xl p-4 rounded flex flex-nowrap text-primary-black;
+}
+
+.formquiz__inputcheckbox:checked + .formquiz__figchoice{
+  /*@apply bg-primary-darkbg text-primary-prred border-primary-prred;*/
+}
+
+.formquiz__inputcheckbox:checked + .formquiz__figchoice::after{
+  @apply content-[''] bg-primary-prred ;
+
+}
+
+.formquiz__inputsizecheck:checked + .formquiz__sizechoice {
+ @apply border-primary-red bg-primary-red;
+}

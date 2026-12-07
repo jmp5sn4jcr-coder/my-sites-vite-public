@@ -1,0 +1,215 @@
+<section class="upf">
+  <h2 class="upf__title mb-16">Напишите нам!</h2>
+  <div class="flex justify-between laptop:flex-col laptop:*:basis-auto">
+    <div class="upf__intro">
+      <p class="upf__slogan">Инженер по расчёту и подбору теплообменного оборудования ответит на любые Ваши вопросы.</p>
+      <ul class="upf__contact upf__contact_tels">
+        <li><a class="span-no-auto-link" href="tel:88007000958">8 800 700-09-58</a></li>
+        <li><a class="span-no-auto-link" href="tel:+79054067576">8 (905) 406-75-76</a></li>
+      </ul>
+      <ul class="upf__contact upf__contact_email">
+        <li>info<span class="span-color-brand span-700">@utermo.ru</span></li>
+      </ul>
+    </div>
+    <div class="upf__form">
+      <form method="post" action="#" id="formFreePopup" name="upFooterForm" novalidate>
+        <!--R-->
+        <label class="form__field form__field_upf">
+          <!--<span class="form__label-title">Как к Вам можно обращаться?</span>-->
+          <input data-alias="Имя или название компании" placeholder="Как к Вам обращаться?" type="text" name="name-free" id="name-free-input" class="form__input" required minlength="1">
+          <span class="form__input-error name-free-input-error"></span>
+        </label>
+        <label class="form__field form__field_upf">
+          <!--<span class="form__label-title">Контактный телефон</span>-->
+          <input data-alias="Телефон" placeholder="Телефон" type="tel" name="tel-free" id="tel-free-input" class="form__input" required minlength="1">
+          <span class="form__input-error tel-free-input-error"></span>
+        </label>
+        <label class="form__field form__field_upf">
+          <!--<span class="form__label-title">Электронная почта</span>-->
+          <input data-alias="Почта" placeholder="Электронная почта" type="email" name="email-free" id="email-free-input" class="form__input" required>
+          <span class="form__input-error email-free-input-error"></span>
+        </label>
+        <div class="form__textarea-uwrap">
+          <label class="form__field form__field_type_textarea">
+          <!--<span class="form__label-title">Опишите Вашу задачу</span>-->
+            <textarea style="flex-basis: 160px;" data-alias="Текст заявки" placeholder="Опишите Вашу задачу" name="comment-free" id="comment-free-input"  class="form__input form__input_type_textarea" required minlength="1"></textarea>
+            <span class="form__input-error comment-free-input-error"></span>
+          </label>
+          <button class="bem__button form__submit-button" type="submit">Отправить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="ufooter" style="display: block;">
+  <ul class="ufooter__columns bem__list">
+    <li class="">
+      <a href="/" class="ufooter__span-u">
+        <span class="span-color-brand">U</span>termo <span class="span-color-brand span-500">></span>
+      </a>
+      <span class="ufooter__span-descriptor">Производитель блочных тепловых пунктов и пластинчатых теплообменников </span>
+    </li>
+  </ul>
+  <ul class="ufooter__columns bem__list">
+    <li class="ufooter__column">
+      <h3 class="ufooter__razd-title">Оборудование</h3>
+      <ul class="bem__list ufooter__column-links">
+        <li><a class="bem__link ufooter__link link-beauty" href="/plastinchatye-teploobmenniki/">Теплообменники</a></li>
+        <li><a class="bem__link ufooter__link link-beauty" href="/blochnye-teplovye-punkty/">Тепловые пункты</a></li>
+      </ul>
+    </li>
+    <li class="ufooter__column">
+      <h3 class="ufooter__razd-title">Тепловые пункты</h3>
+      <ul class="bem__list ufooter__column-links">
+        <li><a class="bem__link ufooter__link link-beauty" href="/blochnye-teplovye-punkty/schemes/">Схемы тепловых узлов</a></li>
+        <li><a class="bem__link ufooter__link link-beauty" href="/blochnye-teplovye-punkty/proektirovshchikam/">Что мы выдаем проектировщикам?</a></li>
+      </ul>
+    </li>
+    <li class="ufooter__column">
+      <h3 class="ufooter__razd-title">Заявка на подбор</h3>
+      <ul class="bem__list ufooter__column-links">
+        <li><a class="bem__link ufooter__link link-beauty" href="/raschet-teplovogo-punkta/">Тепловой пункт</a></li>
+        <li><a class="bem__link ufooter__link link-beauty" href="/raschet-i-podbor-teploobmennika/">Теплообменник</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <!--<div class="ufooter__under">
+    <a class="bem__link bem__link_newwindow ufooter__action-link link-beauty" href="#">Рассчитать теплообменник</a>
+    <a class="bem__link bem__link_newwindow ufooter__action-link link-beauty" href="#">Рассчитать тепловой пункт</a>
+    <img src="../../images/svg-elems/i-author.svg" style="margin-left: auto; height: 16px;">
+  </div>-->
+  <div class="ufooter__under">
+    <p class="ufooter__action-link" style="margin: 0;">© 2023, Все права защищены.</p>
+    <img class="ufooter__under-kupcov " src="../../images/svg-elems/i-author.svg" alt="Купцов">
+  </div>
+</footer>
+
+<!--Всплывающее меню-->
+<div class="popup popup_closed popup_type_menu popup-menu">
+  <div class="popup__container popup__container_menu">
+    <button class="popup__button-close popupmenu__button-close"></button>
+    <nav class="popup__menu">
+      <a class="popup__navlink" href="/">Главная</a>
+      <div class="dropdown popup__navlink">
+        <input type="checkbox" class="dropdown__checkbox" id="menu-checkbox">
+        <label class="dropdown__label" for="menu-checkbox">Оборудование</label>
+        <ul class="dropdown__list">
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="/plastinchatye-teploobmenniki/">Теплообменники</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="/blochnye-teplovye-punkty/">Тепловые пункты</a></li>
+        </ul>
+      </div>
+      <a class="popup__navlink" href="/info/">Полезная информация</a>
+      <a class="popup__navlink" href="/about/">О компании</a>
+      <div class="dropdown popup__navlink">
+        <input type="checkbox" class="dropdown__checkbox" id="menu-checkbox-1">
+        <label class="dropdown__label" for="menu-checkbox-1">Документация</label>
+        <ul class="dropdown__list">
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="/oprosnye-listy-teploobmennogo-oborudovaniya.html">Опросные листы</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="/catalogs.html">Каталог оборудования</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="/produkciya-sertificirovana.html">Сертификаты</a></li>
+        </ul>
+      </div>
+      <a class="popup__navlink" href="/contacts.html">Контакты</a>
+    </nav>
+    <div class="popup__menu">
+      <a class="popup__navlink popup__navlink_dop" href="/raschet-i-podbor-teploobmennika/">Подобрать теплообменник</a>
+      <a class="popup__navlink popup__navlink_dop" href="/raschet-teplovogo-punkta/">Подобрать тепловой пункт</a>
+    </div>
+  </div>
+</div>
+
+
+<div class="popup popup-callback">
+  <div class="popup__container">
+    <h2 class="section-title">Здравствуйте! Хотите, мы свяжемся с Вами за 28 секунд и всё обсудим?</h2>
+      <form class="form popup-form" method="post" action="#" id="formPopupCallback" name="formPopupCallbackStatic" novalidate>
+        <label class="form__field form__field_rasch" style="margin: 1em 0;">
+          <span class="form__label-title form__label-title_rasch span-mobile-hidden">Номер телефона</span>
+          <span class="form__label-title form__label-title_rasch span-mobile-show">Номер телефона</span>
+          <input data-alias="Температура греющей среды на входе" placeholder="Ваш номер" type="tel" name="popup-tel-field" id="popup-tel-input" class="form__input raschet-bem__input_type_flex" required minlength="1">
+          <span class="form__input-error popup-tel-input-error"></span>
+        </label>
+        <button class="bem__button form__submit-button form__submit-button_rasch" type="submit">Отправить</button>
+      </form>
+      <button class="popup__button-close popup__button-close_callback"></button>
+  </div>
+</div>
+
+
+<div class="popup popup_block popup-podbor py-24 px-[--aside-width] mobile:pt-24 mobile:pb-3">
+  <div class="max-w-[1600px] flex flex-col h-full w-full mx-auto">
+    <h2 class="text-6xl text-twtheme font-medium olpc:text-3xl mobile:hidden">Подбор оборудования</h2>
+    <p class="text-2xl text-twtheme font-medium mt-10 mb-4">Какое оборудование для Вас подобрать?</p>
+    <div style="margin-top: 20px;">
+      <ul class="flex max-w-4xl w-full">
+        <li class="mr-5 basis-1/2 relative group mobile:mr-1">
+          <img class="transition-all duration-300  min-w-0 w-full h-96 laptop:h-60 object-contain object-center bg-twtheme-bgdarker border border-solid border-twtheme-gray group-hover:border-maincolor-equival" src="../../images/schemes_btp/3d/gvs-reserve-pto.png" alt="Подбор теплового пункта">
+          <a class="block text-2xl text-twtheme mt-4 mobile:text-sm" href="/raschet-teplovogo-punkta/">
+            <span class="absolute inset-0"></span>
+            Блочный тепловой пункт
+          </a>
+        </li>
+        <li class="basis-1/2 relative group">
+          <img class="transition-all duration-300  min-w-0 w-full h-96 laptop:h-60  object-contain object-center bg-twtheme-bgdarker border border-solid border-twtheme-gray group-hover:border-maincolor-equival" src="../../images/ut21_new.png" alt="Подбор теплообменника">
+          <a class="block text-2xl text-twtheme mt-4 mobile:text-sm" href="/raschet-i-podbor-teploobmennika/">
+            <span class="absolute inset-0"></span>
+            Теплообменник
+          </a>
+        </li>
+      </ul>
+    </div>
+    <button class="mt-auto popup__button-close popup__button-close_obj max-w-4xl"></button>
+    <button class="p-4 bg-twtheme-bgdarker popup__button-close mt-auto max-w-4xl w-full mobile:mt-4">Ничего не нужно, спасибо!</button>
+  </div>
+</div>
+
+<div class="popup popup-objects">
+  <div class="popup__container popup__container_objects">
+    <div class="popup__reference-section" style="grid-auto-rows: min-content;">
+
+        <!--Здесь рендерятся области применения
+        <div class="apps__card apps__card_place_popup card">
+          <div class="card__image-container card__image-container_place_popup">
+            <img class="card__image" src="../../images/elabuga.png">
+          </div>
+          <span class="span-geo">Республика Татарстан</span>
+          <div class="apps__desc-n-button">
+            <h3 class="card__title card__title_utermo_object">Автоматизированный машиностроительный комплекс аконит-урал (оэз
+              алабуга)</h3>
+            <a class="bem__link bem__link_bgright bem__link_arrowup" href="/info/">Подробнее</a>
+          </div>
+        </div>
+      -->
+
+    </div>
+    <button class="popup__button-close popup__button-close_obj"></button>
+  </div>
+</div>
+
+
+
+<template id="item-obj-in-popup-template">
+  <div class="apps__card apps__card_place_popup  card card_withlinkwrapper">
+    <div class="card__linkwrapper" href="/" target="_blank">
+      <div class="card__image-container">
+        <img class="card__image" src="../../images/elabuga.png">
+      </div>
+      <span class="span-geo"></span>
+      <div class="apps__desc-n-button">
+        <h3 class="card__title card__title_place_row apps__object-title">Автоматизированный машиностроительный комплекс аконит-урал (оэз
+          алабуга)</h3>
+          <span class="" href=""></span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!--
+<div class="informer informer_maxi">
+  <a class="informer__link" href="/equipment-selection/">Расчет теплообменника</a>
+  <a class="informer__link" href="/catalog/">Каталог</a>
+  <a class="informer__link" href="/example.html">Пример расчёта</a>
+  <button class="informer__view-changer">Свернуть</div>
+</div>-->

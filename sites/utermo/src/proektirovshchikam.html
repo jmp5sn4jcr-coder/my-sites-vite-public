@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+    <main>
+      <section class="burton burton_nolp" style="height: 45vh;">
+        <div class="burton__content content" style="height: 100%;">
+          <div class="burton__info">
+            <div class="burton__breadcrumbs">
+              <a class="burton__breadcrumbs-link" href="/">Главная</a>
+              <a class="burton__breadcrumbs-link" href="/blochnye-teplovye-punkty/">Блочные тепловые пункты</a>
+              <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/blochnye-teplovye-punkty/proektirovshchikam/">Проектировщикам</a>
+            </div>
+            <h1 class="burton__title burton__title_nolp section-title">Проектировщикам</h1>
+            <p class="burton__subtitle">Для проектировщиков у нас есть специальное решение – мы разрабатываем полностью часть
+              ТМ проекта индивидуального теплового пункта на основе подбора БТП «Ютермо».</p>
+          </div>
+        </div>
+      </section>
+      <section class="content py-10">
+        <h2 class="section-title">Что мы выдаем проектировщикам?</h2>
+        <ul class="list-none mt-6 grid grid-cols-3 gap-6 pt-14 pb-14 laptop:grid-cols-2 mobile:grid-cols-1" style="margin: 1em 0;">
+          <% proektData.map((item) => { %>
+            <li class="group relative">
+              <div class="relative h-60 w-full overflow-hidden rounded-sm bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+                <img src="<%= `/src/images/protktir_mini_imgs/${item.poster_img}` %>" alt="" class="h-full w-full object-contain object-center">
+              </div>
+              <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base">
+                <a href="/<%= item.linkPath %>">
+                  <span class="absolute inset-0"></span>
+                  <%= item.title_card %>
+                </a>
+              </h3>
+            </li>
+          <% }) %>
+        </ul>
+
+      </section>
+      <section class="bg-buildings py-20">
+        <div class="content">
+          <p class="max-w-[999px] text-4xl text-primary-white mobile:text-xl">
+            Скорость подбора БТП с таким комплектом чертежей
+            <span class="span-color-brand whitespace-nowrap">составляет 1-2 дня</span>. Если меняются исходные данные, то выдаем откорректированный
+            подбор БТП в течении 1 дня.
+          </p>
+          <a  class="ui-button mt-6" href="<%= ROUTES.calcBtp %>">Подобрать оборудование</a>
+        </div>
+      </section>
+      <section style="background-color: var(--bg-darker-color); padding: 40px 0">
+        <div class="content text-gray-100">
+          <p class="bem__paragraph bem__paragraph_readable">Подбор БТП «Ютермо» производится в соответствии с СП124.13330.2012 «Тепловые сети»,
+            СП 41<span class="span-no-auto-link">&ndash;</span>101<span class="span-no-auto-link">&ndash;</span>95 «Проектирование тепловых пунктов» и СП 510 «Тепловые пункты и системы внутреннего теплоснабжения». Каждый тепловой пункт подбирается индивидуально, согласно данным для подбора.
+            Данные для подбора можно предоставить в виде заполненного опросного листа, технического задания от заказчика или
+            стадии «П» проекта ИТП. Также данные можно предоставить, набрав наш номер телефона и продиктовать нашему сотруднику.
+            При подборе учитываются особые пожелания, например: изготовление БТП наружного применения (в контейнере); размещение в
+            ограниченном по площади помещении, используя нестандартное оборудование в блоках; изготовление БТП с использованием
+            трубопроводов только из нержавеющей стали и т.д.
+          </p>
+          <p class="bem__paragraph bem__paragraph_readable">Используя в проекте наше решение, проектировщики экономят время, затраченное на проект.
+            Освободившееся время они могут использовать с пользой для себя. Например, почитать книгу или обыграть коллегу в
+            настольный теннис.
+          </p>
+          <a class="bem__link bem__link_download bem__link_page_proekt" href="/documents/sp-510-teplovye-punkty-i-sistemy-vnutrennego-teplosnabzheniya.pdf" style="margin: 2em 0;">Скачать свод правил тепловые пункты и системы внутреннего теплоснабжения</a>
+        </div>
+      </section>
+    </main>
+    <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false, isAbout: false}, page: 'main'}) %>
+     <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </div>
+</body>
+</html>

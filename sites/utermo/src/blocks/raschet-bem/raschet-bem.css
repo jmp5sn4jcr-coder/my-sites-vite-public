@@ -1,0 +1,69 @@
+@import "./__title/raschet-bem__title.css";
+@import "./__title/_subtitle/raschet-bem__title_subtitle.css"; /*  Когда форма вся открыта */
+/*   <!--Среды вход/выход-->  */
+
+@import "./__substantions/raschet-bem__substantions.css";
+@import "./__subst-title/raschet-bem__subst-title.css";
+
+@import "./__subst-selection-block/raschet-bem__subst-selection-block.css";
+
+/* <!--Температурные графики (темп - изображения - темп)--> */
+@import "./__temperatures/raschet-bem__temperatures.css";
+@import "./__temperature-set/raschet-bem__temperature-set.css";
+@import "./__temperature-img/raschet-bem__temperature-img.css";
+
+
+
+/* <!--Дополнительные параметры (мощность, расход по нагреваемой среде)--> */
+@import "./__parameters/raschet-bem__parameters.css";
+@import "./__comment/raschet-bem__comment.css";
+@import "./__addition-selection-block/raschet-bem__addition-selection-block.css";
+
+/* блоки формы */
+@import "./__field/raschet-bem__field.css";
+@import "./__field/_type_textarea/raschet-bem__field_type_textarea.css";
+@import "./__field/_type_block/raschet-bem__field_type_block.css";
+
+@import "./__label-title/raschet-bem__label-title.css";
+@import "./__input/raschet-bem__input.css";
+@import "./__input-error/raschet-bem__input-error.css";
+
+
+@import "./__select/raschet-bem__select.css";
+
+@import "./__contact-field/raschet-bem__contact-field.css";
+@import "./__submit-button/raschet-bem__submit-button.css";
+
+.raschet-bem {
+  padding: 0px;
+  background-color: #2f2f2f;
+  width: 100%;
+
+  box-sizing: border-box;
+  border-radius: 2px;
+}
+
+.raschet-bem_flexed {
+  max-height: 100vh;
+}
+
+
+.raschet-bem_bg_none {
+  background-color: transparent;
+}
+
+.raschet-bem option {
+  color: black;
+}
+
+.raschet-bem_theme_white .raschet-bem__select {
+  color: black;
+}
+
+.raschet-bem_theme_white .raschet-bem__label-title {
+  color: black;
+}
+
+.raschet-bem_theme_white .raschet-bem__input {
+  color: black;
+}

@@ -1,0 +1,45 @@
+<!--
+<table class="w-full border-collapse border border-slate-400">
+    <thead>
+        <tr>
+            <% d.sequence.map((key) => { %>
+                <th class="p-2 border border-slate-400 font-['YFF'] text-3xl"><%= d['dict'][key] ? d['dict'][key] : key %></th>
+            <% }) %>
+        </tr>
+    </thead>
+    <tbody>
+        <%  tableData.map((item) => { %>
+        <tr class="odd:bg-slate-50 relative">
+            <% d.sequence.map((key, index) => { %>
+                <td class="first:whitespace-nowrap first:font-medium p-2 border border-slate-300">
+                  <%= item[key] === null ? '-' : item[key]  %>
+                  <% if (item.linkPath && index===d.sequence.length-1) { %>
+                    <a class="absolute top-0 left-0 w-full h-full opacity-0" href="/<%=item.linkPath%>">Ссылка</a>
+                  <% } %>
+                </td>
+            <% }) %>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+-->
+
+<div class="w-full border-collapse border border-slate-400">
+        <div class="col-span-9 grid grid-cols-9 relative">
+            <% d.sequence.map((key) => { %>
+                <div class="p-2 border border-slate-400 font-['YFF'] text-3xl"><%= d['dict'][key] ? d['dict'][key] : key %></div>
+            <% }) %>
+        </div>
+        <%  tableData.map((item) => { %>
+            <div class="col-span-9 grid grid-cols-9 relative transition-all duration-200 hover:bg-gray-300">
+                <% d.sequence.map((key, index) => { %>
+                    <div class=" first:font-medium p-2 border border-slate-300">
+                        <%= item[key] === null ? '-' : item[key]  %>
+                        <% if (item.linkPath && index===d.sequence.length-1) { %>
+                        <a class="absolute top-0 left-0 w-full h-full opacity-0" href="/<%=item.linkPath%>">Ссылка</a>
+                        <% } %>
+                        </div>
+                <% }) %>
+            </div>
+        <% }) %>
+    </div>

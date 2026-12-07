@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/about/"  rel="canonical" />
+</head>
+<body class="page">
+    <%=include('./inner-metrika.html')%>
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+    <main class="mt-24">
+      <div class="content">
+        <h1 class="title-page max-w-[1291px] olpc:max-w-[855px] mb-14">Создаём решения, которые работают</h1>
+        <div class="marquee-wrapper">
+          <div class="marquee">
+            <% galleryItems.filter(i => !i.consumersIds.includes('about-clients')).map((item) => { %>
+              <div class="marquee-item">
+                <article class="member">
+                  <div class="member-link">
+                    <figure class="member-img-wrapper">
+                      <img class="member-img" src="https://www.utermo.ru/api-images/gallery/<%= item.fileName %>" alt="Team Member #1" />
+                    </figure>
+                    <figcaption class="member-details">
+                      <!--<h3 class="member-title">#1</h3>-->
+                      <p class="member-subtitle"><%=item.title %></p>
+                    </figcaption>
+                  </div>
+                </article>
+              </div>
+            <% }) %>
+          </div>
+          <button type="button" class="marquee-arrow arrow-prev" aria-label="Go to the previous team member">
+            <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd">
+              <path d="M20 .755l-14.374 11.245 14.374 11.219-.619.781-15.381-12 15.391-12 .609.755z" />
+            </svg>
+
+          </button>
+          <button type="button" class="marquee-arrow arrow-next" aria-label="Go to the next team member">
+            <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd">
+              <path d="M4 .755l14.374 11.245-14.374 11.219.619.781 15.381-12-15.391-12-.609.755z" />
+            </svg>
+          </button>
+        </div>
+
+
+        <section class="mt-36 text-primary-white grid grid-cols-2 olpc:grid-cols-1">
+          <div>
+            <span class="upsubtitle">наши ценности и правила</span>
+            <h2 class="h4 max-w-3xl mobile:text-[22px]">Наша цель — создать прочную основу доверия с клиентами, что, в свою очередь, способствует росту и процветанию нашего бизнеса.</h2>
+          </div>
+          <div>
+            <p class="text1 mobile:mt-4">Создавая прочную основу доверия с нашими клиентами, мы закладываем фундамент для долгосрочного и успешного сотрудничества. Это помогает нашему бизнесу расти и процветать, поскольку положительные отзывы и рекомендации от довольных клиентов привлекают новых заказчиков и укрепляют наши позиции на рынке.</p>
+            <p class="text1 mt-3">Мы стремимся к тому, чтобы каждый клиент чувствовал себя уверенно и комфортно, работая с нами. Это достигается за счёт индивидуального подхода к каждому заказчику, внимательного отношения к их потребностям и оперативного решения любых возникающих вопросов. Мы всегда открыты для обратной связи и готовы вносить необходимые изменения, чтобы наши клиенты получали наилучший сервис и продукцию.</p>
+            <p class="text1 mt-3">В конечном итоге, наша цель — не просто удовлетворить ожидания клиентов, но и превзойти их, создавая такие условия, при которых они будут выбирать нас снова и снова, а также рекомендовать нас своим партнёрам и коллегам. Мы уверены, что доверие и удовлетворённость клиентов — ключевые факторы успеха нашего бизнеса.</p>
+          </div>
+        </section>
+        <ul class="grid grid-cols-3 gap-5 text-primary-white mt-10 olpc:grid-cols-2 mobile:grid-cols-1">
+          <li class="rounded border-primary-strokketr border p-6">
+            <span class="upsubtitle text1-medium ">1</span>
+            <h3 class="h4 mt-64 mb-4">Улучшаем и создаём новое</h3>
+            <p class="text1 mt-1">Постоянно улучшаем текущие решения и разрабатываем новые, чтобы предложить вам лучшие варианты</p>
+          </li>
+          <li class="rounded border-primary-strokketr border p-6">
+            <span class="upsubtitle text1-medium ">2</span>
+            <h3 class="h4  mt-64 mb-4">Выбираем надежных поставщиков</h3>
+            <p class="text1 mt-1">Выбор правильных поставщиков является ключевым фактором для обеспечения высокого уровня продукции и услуг</p>
+          </li>
+          <li class="rounded border-primary-strokketr border p-6">
+            <span class="upsubtitle text1-medium ">3</span>
+            <h3 class="h4 mt-64 mb-4">Соблюдаем договорённости</h3>
+            <p class="text1 mt-1">Мы понимаем, что чёткое выполнение обязательств — основа для построения доверительных и продуктивных отношений</p>
+          </li>
+        </ul>
+
+
+        <section class="mt-60">
+          <h2 class="upsubtitle">Наша миссия</h2>
+          <p class="h3 mb-10 text-primary-white">Мы всегда прилагаем максимум усилий и проводим работы качественно, чтобы завоевать и укрепить доверие наших заказчиков.</p>
+          <ul class="grid grid-cols-2 gap-5 min-h-[760px] h-full mobile:gap-y-32 mobile:grid-cols-1">
+            <li class="relative">
+              <img class="w-full h-full object-cover object-center"  src="/src/images/1mary/btp-main.png" alt="Блочные тепловые пункты">
+              <h3 class="h5 mb-2 mt-4 text-primary-white">Тепловые пункты</h3>
+              <p class="text-2 text-primary-gray">Подберем и изготовим в течение 20 дней</p>
+              <a class="" href="<%= ROUTES.btp %>">
+                <span class="inset0"></span>
+              </a>
+            </li>
+            <li class="relative">
+              <img class="w-full h-[50%] object-cover object-left-bottom" src="/src/images/test4btp/test-btp-new-pto.png" alt="Блочные тепловые пункты">
+              <h3 class="h5 mb-2 mt-4 text-primary-white">Теплообменники пластинчатые</h3>
+              <p class="text-2 text-primary-gray">Подберем и изготовим в течение 3 дней</p>
+              <a class="" href="<%= ROUTES.pto %>">
+                <span class="inset0"></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <section class="marquee-container">
+        <div class="marquee1">
+          <div class="marquee__inner first">
+            <span class="text-9xl text-primary-white span1">UTERMO</span>
+            <span class="text-9xl text-primary-white span1">UTERMO</span>
+            <span class="text-9xl text-primary-white span1">UTERMO</span>
+            <span class="text-9xl text-primary-white span1">UTERMO</span>
+          </div>
+          <ul class="marquee__inner second text-white *:bg-[#383838] h-[145px] relative -top-[195px] mvpc:h-[105px] mvpc:-top-[130px]  flex items-start">
+            <li class="marquee-small-span">+140 реализанных проектов</li>
+            <li class="marquee-small-span self-end">100+ довольных клиентов</li>
+            <li class="marquee-small-span">10 лет совместного опыта</li>
+            <li class="marquee-small-span self-end">15 квалифицированных инженеров</li>
+            <li class="marquee-small-span">+140 реализанных проектов</li>
+            <li class="marquee-small-span self-end">100+ довольных клиентов</li>
+            <li class="marquee-small-span">10 лет совместного опыта</li>
+            <li class="marquee-small-span self-end">15 квалифицированных инженеров</li>
+            <li class="marquee-small-span">+140 реализанных проектов</li>
+            <li class="marquee-small-span self-end">100+ довольных клиентов</li>
+            <li class="marquee-small-span">10 лет совместного опыта</li>
+            <li class="marquee-small-span self-end">15 квалифицированных инженеров</li>
+            <li class="marquee-small-span">+140 реализанных проектов</li>
+            <li class="marquee-small-span self-end">100+ довольных клиентов</li>
+            <li class="marquee-small-span">10 лет совместного опыта</li>
+            <li class="marquee-small-span self-end">15 квалифицированных инженеров</li>
+          </ul>
+        </div>
+        <div class="w-2/4 ml-auto -mt-32 mvpc:-mt-10 mobile:w-full mobile:p-[var(--aside-width)] mobile:mx-auto">
+          <h2 class="h4 text-twtheme-white max-w-3xl">Стремимся к высоким результатам, поддерживая друг друга и делясь опытом, что позволяет нам достигать поставленных целей</h2>
+          <!-- <a class="ui-button mt-10">Стать частью команды</a> -->
+        </div>
+      </section>
+      <section class="container-4 content mt-[160px] mb-[30px]">
+        <h2 class="upsubtitle">Наши клиенты</h2>
+        <% galleryItems.filter(i => i.consumersIds.includes('about-clients')).map((item) => { %>
+          <figure class="border border-primary-strokketr rounded overflow-hidden">
+            <img class="w-full" src="https://www.utermo.ru/api-images/gallery/<%= item.fileName %>" alt="Team Member #1" />
+          </figure>
+        <% }) %>
+      </section>
+      <!--
+      <section class="uwrapper uwrapper_type_pl" style="margin: 50px 0; ">
+        <div class="uwrapper__section-pl">
+          <div class="quotewi">
+            <img class="quotewi__img" src="/src/images/CHEK7062.png" alt="Руководитель Ютермо" >
+            <div>
+              <p class="bem__paragraph">Для меня собственное производство – это огромный шаг вперед. Собрав команду профессионалов и
+                единомышленников, мы создали уникальный продукт со своей концепцией. Нашим клиентам мы предоставляем комплексное
+                решение от разработки технической документации до отгрузки на объект. Приведу некоторые преимущества для наших
+                клиентов при работе с нами:
+              </p>
+              <ul class="bem__list" style="margin-top: 40px;">
+                <li class="bem__list-item">Индивидуальный подход к подбору каждого БТП</li>
+                <li class="bem__list-item">Применение оборудования только проверенных производителей</li>
+                <li class="bem__list-item">Разработка тепломеханической части для проекта БТП</li>
+                <li class="bem__list-item">Маркировка всех проводов шкафа управления.</li>
+                <li class="bem__list-item">Контроль качества сварных швов</li>
+                <li class="bem__list-item">Применение нержавеющей стали в контуре ГВС</li>
+                <li class="bem__list-item">Четкое соблюдение сроков производства и отгрузки готового БТП на объект</li>
+              </ul>
+            </div>
+          </div>
+          <span>Руководитель компании Спасский Владимир Васильевич</span>
+        </div>
+      </section>
+      --->
+
+
+
+
+    </main>
+    <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+      </div>
+    </div>
+     <!--Менюшка и други вспл окна-->
+  <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+</body>
+</html>

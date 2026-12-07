@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="https://www.dromotron.ru/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <div class="breadcrumbs">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link" href="<%= ROUTES.kompls %>">Комплектующие к теплообменникам</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.kompls_uplots %>">Прайс на уплотнения для теплообменников</a>
+      </div>
+      <h1 class="up-title up-title_svg up-title_h1 mb-10 mt-2">Уплотнения для теплообменников</h1>
+      <ul class="container-4 gap-10">
+        <% kompls.filter(c=>c.parentCategory && c.parentCategory===2).map((category) => { %>
+          <li class="flex flex-col p-6 bg-white relative">
+            <h2 class="text-3xl font-semibold text-primary-red mb-2"><%= category.name %></h2>
+            <img class="basis-80 min-h-0 object-contain object-center w-full mx-auto" src="<%= isDevServer ? 'https://www.dromotron.ru' : '' %>/api-images/uplots/<%= category.imgUrl %>" alt="<%= category.name %>">
+            <% if (!category.linkPath) { %>
+              <button class="ui-button block mt-8 cta-button" data-additional="<%= category.name.toLowerCase()  %>">Запросить стоимость</button>
+            <% } else { %>
+              <a class="ui-button flex justify-center mt-8" href="/<%= category.linkPath %>/">Смотреть прайс</a>
+            <% } %>
+            <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+            <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+            <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+            <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+          </li>
+        <% }) %>
+      </ul>
+      <section class="mb-10 mt-20">
+        <h2 class="up-title mb-5 w-full up-title_svg">Номенклатура уплотнений</h2>
+        <div class="overflow-x-auto">
+          <%= include('@src/templates/table.html',{tableData: uplotsData, d:dictDataObj}) %>
+        </div>
+        <p class="my-4 text-lg">Прайс-лист на уплотнения будет пополнятся. Запросить полный прайс сейчас можно по email: <a class="text-primary-red" href="mailto:info@dromotron.ru">info@dromotron.ru</a></p>
+      </section>
+      <%= include('@src/insets/form-section-test.html',{title: "Предоставим КП на уплотнения для теплообменников"}) %>
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

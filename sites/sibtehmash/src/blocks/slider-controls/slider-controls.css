@@ -1,9 +1,0 @@
-.slider-controls {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem;
-  border-radius: 9999px;
-  background-color: #fff;
-}

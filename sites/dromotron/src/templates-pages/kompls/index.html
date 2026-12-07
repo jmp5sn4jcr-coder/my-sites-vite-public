@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="https://www.dromotron.ru/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <h1 class="up-title up-title_svg up-title_h1 mb-10">Комплектующие для теплообменников</h1>
+      <ul class="container-4 gap-10">
+        <% if (typeof isTemplate !== 'undefined' && !isTemplate) { %>
+          <%= include('./_komplz_list.html',{ kompls: kompls, isDevServer: isDevServer, _: _ }) %>
+        <% } else { %>
+          <%=include('./_komplz_list.html')%>
+        <% } %>
+      </ul>
+      <%= include('@src/insets/form-section-test.html',{title: "Предоставим КП на комплектующие к теплообменникам"}) %>
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

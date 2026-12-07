@@ -1,0 +1,11 @@
+.upsubtitle {
+  @apply text-primary-black block mb-8 text-3xl font-['YFF'] lowercase mobile:text-sm;
+}
+.upsubtitle::before {
+  content: '[';
+  @apply mr-1;
+}
+.upsubtitle::after {
+  content: ']';
+  @apply ml-1;
+}

@@ -1,5 +1,5 @@
-@import url(./__link/nav__link.css);
-@import url(./__mobile-icon/nav__mobile-icon.css);
+@import "./__link/nav__link.css";
+@import "./__mobile-icon/nav__mobile-icon.css";
 
 .nav-mobile-logo {
   display:  none;

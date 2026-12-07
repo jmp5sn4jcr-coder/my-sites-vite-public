@@ -1,0 +1,44 @@
+<!--<li class="card p-7 relative flex justify-between border-blue-200  bg-[#0139B01A] hover:bg-mary-lightred rounded-md transition-all  duration-300 group">
+  <div class="basis-2/3">
+    <h3 class="card-title font-medium font-fr max-w-[680px] text-4xl mvpc:text-3xl text-[#0054D1] laptop:text-lg"><%= obj.h1 %></h3>
+
+    <a href="/catalog/reviews/<%= obj.text_id %>/">
+      <span class="inset0">
+      </span>
+    </a>
+    </div>
+    <img class="basis-1/4 w-full min-w-0 object-contain object-right-top" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%><%= obj.posterSm %>" alt="<%= obj.title %>" >
+</li>
+
+
+-->
+<!-- Карточка товара -->
+<div class="product-mcard relative product-mcard_review">
+
+  <!-- Заголовок -->
+  <h3 class="product-mcard__title product-mcard__title_review">
+    <%= obj.h1 %>
+  </h3>
+
+  <!-- Подзаголовок -->
+  <p class="product-mcard__subtitle">
+     <%= obj.categoryDescSm %>
+  </p>
+
+  <!-- Контейнер с изображением -->
+  <div class="product-mcard__img-container">
+      <img
+          class="product-mcard__img"
+          src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%><%= obj.posterSm %>"
+          alt="<%= obj.title %>"
+      >
+  </div>
+
+
+
+  <a href="/catalog/reviews/<%= obj.text_id %>/">
+    <span class="inset0">
+    </span>
+  </a>
+
+</div>

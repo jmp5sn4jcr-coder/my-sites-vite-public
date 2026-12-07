@@ -1,0 +1,23 @@
+.popular-card {
+  @apply  relative flex rounded-md bg-[--blueaccopacity-color] p-6 mb-5;
+}
+
+.popular-card__text-container {
+  @apply basis-3/4 flex flex-col justify-between items-start;
+}
+
+.popular-card__img-container {
+  @apply basis-1/6 shrink-0;
+}
+
+.popular-card__title {
+  @apply font-medium text-2xl mb-4 text-[--blueacc-color];
+}
+
+.popular-card__subtitle {
+  @apply text-base text-[--secondary-color] mb-auto max-w-2xl;
+}
+
+.popular-card__link-button {
+  @apply rounded p-3 border border-[--blueacc-color] bg-white;
+}

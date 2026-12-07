@@ -1,0 +1,12 @@
+.small-cta {
+  @apply bg-[--blueaccopacity-color] rounded-3xl p-6 max-w-80;
+}
+
+.small-cta__title {
+  @apply text-lg font-medium mb-3 uppercase text-[#0054D1];
+}
+
+.small-cta__subtitle {
+  @apply text-lg leading-snug text-[--secondary-color] mb-14;
+}
+

@@ -1,0 +1,54 @@
+<!--
+
+  {
+        "availability": "Много",
+        "categoryNumId": 40,
+        "decimal_test": null,
+        "holes": "1234",
+        "id": 1,
+        "image_name": "https://www.dromotron.ru/api-images/plates/plast-ti025-1234-H.png",
+        "image_name_file": "plast-ti025-1234-H.png",
+        "linkPath": "komplektuyushchie-dlya-teploobmennikov/plates/ti025/ti025-aisi316-h-1234-0_4-mm.html",
+        "pattern": "H",
+        "pattern_img_num": 1,
+        "price": {},
+        "steel_mark": "1.4401/AISI316",
+        "steel_mark_aisi": "AISI316",
+        "steel_mark_aisi_ws": "AISI 316",
+        "teploobmennik": "ТИ025",
+        "teploobmennik_num": "025",
+        "textId": "ti025",
+        "thinkness": {},
+        "thinkness_mm": {},
+        "title": "Пластина для теплообменника ТИ025 1.4401/AISI316 0.4mm H 1234",
+        "weight": {}
+      },
+-->
+
+<h1 class="title-page"><%= review.h1 %></h1>
+<p class="text-m text-primary-black"><%= review.desc_page %></p>
+<% review.collections.map((collection)=> { %>
+  <h2><%= collection.title %></h2>
+  <p class="title-section title-section_sm"><%= collection.desc_ru %></p>
+  <!--карточки из коллекции-->
+  <ul class="grid grid-cols-6 laptop:grid-cols-1 gap-4">
+    <% collection.items.map((item)=> { %>
+      <li class="flex flex-col p-6 bg-white relative bg-primary-white rounded shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+        <h2 class="text-xl font-medium text-primary-red mb-2"><%= item.title %></h2>
+        <img class="basis-80 min-h-0 object-contain object-center w-full mx-auto" src="<%= item.image_name %>" alt="<%= item.title %>">
+        <% if (!item.linkPath) { %>
+          <button class="ui-button block mt-8 cta-button" data-additional="<%= category.name.toLowerCase()  %>">Запросить стоимость</button>
+        <% } else { %>
+          <a class="ui-button flex justify-center mt-8" href="/<%= item.linkPath %>/">Смотреть прайс</a>
+        <% } %>
+        <!--
+        <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+        <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+        <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+        <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+        -->
+      </li>
+    <% }) %>
+  </ul>
+<% }) %>
+

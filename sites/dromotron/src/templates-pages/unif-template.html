@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= htmlWebpackPlugin.options.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>" rel="canonical" />
+</head>
+<body class="page bg-primary-lightgray">
+  <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+  <header class="header__up py-8">
+    <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </header>
+
+  <main class="content relative mt-10 mb-20">
+    <!-- CONTENT_PLACEHOLDER -->
+  </main>
+
+  <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+</body>
+</html>

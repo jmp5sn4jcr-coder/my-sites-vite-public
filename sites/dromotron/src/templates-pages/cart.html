@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <div class="breadcrumbs">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.cart %>">Корзина</a>
+      </div>
+      <h1 class="up-title up-title_svg up-title_h1 mb-10 mt-2 bg-primary-lightgray">Корзина</h1>
+      <div class="flex  my-32">
+        <div class="cart py-4 w-1/2 mr-10">
+          <!--<p class="text-xl">Тут будут ваши комплектующие к теплоомбеннику.</p>-->
+          <div class="cart-preloader border-[6px] border-opacity-80 border-primary-red rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-red-400 mx-auto"></div>
+        </div>
+        <div class="sticky top-5 self-start">
+          <h3 class="up-title text-4xl">Итого</h3>
+          <div class="flex text-6xl text-primary-red items-end"><p class="cart-total-price mr-3  font-['Yff']"></p><span class="block text-3xl mb-2">руб.</span></div>
+          <form class="w-full mt-8 pt-14"  method="post" action="#" id="cartForm" name="cartForm" novalidate>
+            <div class="flex flex-wrap justify-between mobile:flex-col">
+                <label class="form__field basis-full mb-4">
+                  <span class="form__label-title block pl-0">Как к Вам обращаться</span>
+                  <input class="form__input form__input_up raschet-bem__input_type_flex" placeholder="Ваше имя или организация" type="text" name="name" id="name-input" required minlength="1">
+                  <span class="form__input-error text-primary-red name-input-error"></span>
+                </label>
+                <label class="form__field basis-full  mb-4">
+                  <span class="form__label-title block pl-0">Ваш телефон</span>
+                  <input placeholder="Телефон" type="tel" name="tel" id="tel-input" class="form__input form__input_up raschet-bem__input_type_flex" required minlength="1">
+                  <span class="form__input-error text-primary-red tel-input-error"></span>
+                </label>
+                <label class="form__field basis-full mb-4">
+                  <span class="form__label-title block pl-0">Email, куда будет отправлен счёт</span>
+                  <input  placeholder="E-mail" type="email" name="email" id="email-input" class="form__input form__input_up raschet-bem__input_type_flex" required minlength="1">
+                  <span class="form__input-error text-primary-red email-input-error"></span>
+                </label>
+            </div>
+            <button class="ui-button cart-submit-button w-full" type="submit">Отправить</button>
+        </form>
+        </div>
+      </div>
+
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    <script id="plates-data" type="application/json">
+      <%= JSON.stringify(platesData) %>
+    </script>
+  </body>
+  <template id="product-card-template">
+    <div class="product-card flex bg-white rounded-xl shadow-md overflow-hidden mb-4 hover:shadow-lg transition-shadow duration-300
+                pc:rounded-lg mvpc:rounded-md">
+      <img class="card__image w-48 h-48 object-cover
+                   pc:h-44 mvpc:h-40 laptop:h-36 mobile:h-32" src="" alt="">
+
+      <div class="p-4 pc:p-3 mvpc:p-2">
+        <h3 class="card__title text-primary-black text-lg font-semibold mb-2 line-clamp-2
+                    pc:text-base mvpc:text-sm laptop:text-base mobile:text-sm"></h3>
+
+        <div class="flex items-center justify-between mb-3 mvpc:mb-2">
+          <div class="card__price text-primary-red text-xl font-bold
+                       pc:text-lg mvpc:text-base laptop:text-lg mobile:text-base"></div>
+          <div class="card__weight text-primary-gray text-sm
+                       mvpc:text-xs mobile:text-xs"></div>
+        </div>
+
+        <div class="flex items-center gap-2 mb-3 mvpc:mb-2">
+          <button class="cart-btn-minus w-8 h-8 bg-primary-lightgray rounded-md flex items-center justify-center
+                         hover:bg-gray-200 transition-colors pc:w-7 pc:h-7 mvpc:w-6 mvpc:h-6">
+            <span class="text-primary-black text-lg pc:text-base mvpc:text-sm">-</span>
+          </button>
+
+          <input type="text" class="cart-quantity w-12 h-8 border border-primary-lightgray rounded-md text-center
+                                    text-primary-black pc:w-10 pc:h-7 mvpc:w-8 mvpc:h-6 mvpc:text-sm" value="1">
+
+          <button class="cart-btn-plus w-8 h-8 bg-primary-lightgray rounded-md flex items-center justify-center
+                        hover:bg-gray-200 transition-colors pc:w-7 pc:h-7 mvpc:w-6 mvpc:h-6">
+            <span class="text-primary-black text-lg pc:text-base mvpc:text-sm">+</span>
+          </button>
+        </div>
+
+        <a class="card__link w-full bg-primary-red text-primary-white py-2 px-4 rounded-md text-center block
+                  hover:bg-red-600 transition-colors pc:py-1.5 pc:px-3 pc:text-sm mvpc:py-1 mvpc:px-2 mvpc:text-xs" href="">
+          Подробнее
+        </a>
+      </div>
+    </div>
+  </template>
+</html>

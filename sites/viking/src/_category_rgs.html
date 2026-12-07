@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= categoryData.linkPath %>/"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+
+    <main>
+      <div class="mhero">
+        <%=include('./insets/asides/inner-header-animated.html',{...header_params, page: "cat"}) %>
+        <div class="mhero__content content">
+          <div class="mbreadcrumbs">
+            <a class="mbreadcrumbs__link" href="/">Главная</a>
+            <a class="mbreadcrumbs__link mbreadcrumbs__link_type_here" href="/<%= categoryData.linkPath %>/"><%= categoryData.categoryName %></a>
+          </div>
+          <h1 class="mhero__title mt-20">Горизонтальные резервуары РГС</h1>
+          <p class="mhero__subtitle mt-8">Для приёма, хранения и выдачи воды, топлива, нефтепродуктов и других жидкостей.</p>
+          <button class="ui-button popup-callback-button relative z-10 popup-callback-button mt-10">Отправить заявку</button>
+        </div>
+      </div>
+      <section class="content py-[70px]">
+        <h2 class="uptitlem">Конфигурация резервуара</h2>
+        <p class="section-title">Проектируем резервуар под продукт и условия эксплуатации</p>
+        <p class="section-subtitle">Подбираем конструкцию, материалы, защиту и оснащение с учётом хранимой среды, места установки и требований производства.</p>
+        <div class="container-2 items-center justify-center mt-12">
+          <div class="flex h-[50vh]">
+            <%  if (categoryData.resized_path_main_page) { %>
+              <img
+                class="main-category-img w-1/2 block mx-auto my-auto"
+                <%= categoryData.resized_path_razrez_page ? `data-hover="${canonicalURL}/${categoryData.resized_path_razrez_page}"` : '' %>
+                src="<%= canonicalURL %>/<%= categoryData.resized_path_main_page %>" alt="<%= categoryData.categoryName %>"
+              >
+            <% } %>
+          </div>
+          <div class="">
+            <ul class="grid grid-cols-2 gap-5">
+              <li class="max-w-[400px]">
+                <h3 class="section-paragraph-title">Хранимая среда</h3>
+                <p class="mt-4 text-[--secondary-color] leading-snug">Подземные дренажные ёмкости для сбора и временного хранения промышленных стоков, воды и нефтепродуктов. Производятся с подогревом и без него.</p>
+              </li>
+              <li class="max-w-[400px]">
+                <h3 class="section-paragraph-title">Конструкция</h3>
+                <p class="mt-4 text-[--secondary-color] leading-snug">Наземное или подземное, одностенное или двустенное, одно — или многосекционное исполнение. При необходимости добавляем утепление и подогрев.</p>
+              </li>
+              <li class="max-w-[400px]">
+                <h3 class="section-paragraph-title">Комплектация</h3>
+                <p class="mt-4 text-[--secondary-color] leading-snug">Оснащаем резервуар люками, патрубками, фланцами, лестницами, площадками обслуживания, опорами и другими необходимыми элементами.</p>
+              </li>
+              <li class="max-w-[400px]">
+                <h3 class="section-paragraph-title">Производство и защита</h3>
+                <p class="mt-4 text-[--secondary-color] leading-snug">Подбираем марку и толщину стали, антикоррозийное покрытие и способ изготовления. Производим по ГОСТ, техническому заданию или разработанной КМД.</p>
+              </li>
+            </ul>
+            <!-- <%= categoryData.categoryDesc %> -->
+          </div>
+        </div>
+      </section>
+
+    <% if (categoryProducts && categoryProducts.length) { %>
+      <section class="content pе-[70px] products-rgs">
+        <h2 class="uptitlem">Типоразмеры</h2>
+        <p class="section-title">Выберите резервуар нужного объёма</p>
+        <p class="section-subtitle">Серийные модели объёмом от 3 до 150 м³ и изготовление по индивидуальным параметрам.</p>
+        <h3 class="section-paragraph-title mt-16 mb-10">Резервуары <sup class="text-sm text-[--blueacc-color]">(25)</sup></h3>
+        <% categoryProducts.sort((a,b)=> a.sizeUtf - b.sizeUtf).map((obj, index)=> { %>
+          <div class="grid grid-cols-12 py-5 relative group products-rgs-item" data-visible="<%= obj.is_on_category_page %>">
+            <div class="flex items-center">
+              <%= index + 1 || '' %>
+            </div>
+            <div class="bg-[#E5EEFA] rounded-2xl flex justify-center py-2 group-hover:bg-[--red-opacity]">
+              <img class="w-[calc(100%-40px)] pc:w-[calc(100%-60px)] laptop:w-[calc(100%-40px)] mobile:hidden" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%>/<%= obj.resized_path_main_mini %>" alt="<%= obj.alt_main %>">
+            </div>
+            <div class="col-span-4 flex items-center text-center font-medium text-2xl pl-[13%] group-hover:text-[--redacc-color]">
+              <%= obj.h1_sm %>
+            </div>
+            <div class=" flex items-center  font-medium text-2xl group-hover:text-[--redacc-color]">
+              <%= obj.sizeUtf %> м³
+            </div>
+            <div class="col-span-4 flex items-center justify-center">
+              <% if (obj.drawingsGalleryIds) { %>
+                <span class="rounded-sm p-2 text-sm uppercase text-white bg-[--blueacc-color]">
+                  Популярное
+                </span>
+              <% } %>
+            </div>
+            <div class=" flex items-center ">
+              <a class="flex" href="/<%= obj.link_path %>">
+                <svg class="w-7 h-7 pc:w-6 pc:h-6 mvpc:w-5 mvpc:h-5 laptop:w-4 laptop:h-4 mobile:w-3 mobile:h-3 m-auto fill-gray-300 group-hover:fill-[--redacc-color]" width="50" height="51" viewBox="0 0 50 51" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.09138 50.8653L42.9504 12.941L42.8851 42.1839H50V0.800049H8.68146L8.61619 7.84966H37.859L0 45.7739L5.09138 50.8653Z" />
+                </svg>
+                <span class="inset0"></span>
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      </section>
+      <div class="flex py-5 items-center justify-center">
+        <button class="ui-button ui-button_white products-rgs-more-button">Показать все (25)</button>
+      </div>
+    <% } %>
+
+    <% if (categoryImages.length ) { %>
+      <section class="content mt-24"> <!--ВНИМАНИЕ КОСТЫЛЬ-->
+        <h2 class="uptitlem">Реализованные проекты</h2>
+        <p class="section-title">Резервуары РГС, которые мы уже изготовили</p>
+        <div class="h-[1200px] grid grid-cols-3 grid-flow-col grid-rows-12 gap-10 mvpc:h-auto mvpc:gap-5">
+          <!-- первый столбец -->
+          <div class="row-span-4">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[0].fileName %>" alt="Резервуар РГС горизонтальный стальной фото 1">
+            </figure>
+          </div>
+          <div class="row-span-4">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[1].fileName %>" alt="Резервуар РГС горизонтальный стальной фото 2">
+            </figure>
+          </div>
+          <div class="row-span-4">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[4].fileName %>" alt="Резервуар РГС горизонтальный стальной фото 3">
+            </figure>
+          </div>
+
+          <!-- второй столбец -->
+          <div class="row-span-6">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[5].fileName %>" alt="Резервуар РГС горизонтальный стальной фото 4">
+            </figure>
+          </div>
+          <div class="row-span-6">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[7].fileName %>" alt="Резервуар РГС горизонтальный стальной фото 5">
+            </figure>
+          </div>
+
+          <!-- третий столбец -->
+          <div class="row-span-7">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[8].fileName %>">
+            </figure>
+          </div>
+          <div class="row-span-5">
+            <figure class="h-full w-full rounded-2xl overflow-hidden">
+              <img class="h-full w-full object-cover" src="<%= categoryImages[8].fileName %>">
+            </figure>
+          </div>
+        </div>
+      </section>
+    <% } %>
+
+    <section class="content py-[70px]">
+      <h2 class="uptitlem">Порядок работы</h2>
+      <h2 class="section-title">Подберём, спроектируем, качественно и в срок изготовим резервуар</h2>
+      <p class="section-subtitle"></p>
+      <ul class="category-features-cards">
+
+          <li class="category-features-card">
+            <div class="category-features-card__header">
+              <h3 class="category-features-card__title">Подбор и оптимальное решение</h3>
+              <p class="category-features-card__desc">Предоставим коммерческое предложение в течение 1-2 дней</p>
+            </div>
+            <img class="category-features-card__img" src="/src/images/category-features-cards/3.svg" alt="">
+            <figure class="category-features-card__wrapper"></figure>
+          </li>
+          <li class="category-features-card">
+            <div class="category-features-card__header">
+              <h3 class="category-features-card__title">Проект резервуара</h3>
+              <p class="category-features-card__desc">Инженер-конструктор спроектирует резервуар и передаст проект в производство</p>
+            </div>
+            <img class="category-features-card__img" src="/src/images/category-features-cards/2.svg" alt="">
+            <figure class="category-features-card__wrapper"></figure>
+          </li>
+          <li class="category-features-card">
+            <div class="category-features-card__header">
+              <h3 class="category-features-card__title">Срок изготовления без задержек</h3>
+              <p class="category-features-card__desc">Качественно и в срок изготовим резервуар РГС</p>
+            </div>
+            <img class="category-features-card__img" src="/src/images/category-features-cards/1.svg" alt="">
+            <figure class="category-features-card__wrapper"></figure>
+          </li>
+          <li class="category-features-card">
+            <div class="category-features-card__header">
+              <h3 class="category-features-card__title">Гарантия качества</h3>
+              <p class="category-features-card__desc">Предоставим гарантии на изготовленный резервуар</p>
+            </div>
+            <img class="category-features-card__img" src="/src/images/category-features-cards/4.svg" alt="">
+            <figure class="category-features-card__wrapper"></figure>
+          </li>
+      </ul>
+    </section>
+
+
+
+    </main>
+    <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+   </div>
+  </div>
+  <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+.pto-draw {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pto-draw__links {
+  flex-basis: 350px;
+}
+
+.pto-draw__drawimg {
+  flex-basis: 950px;
+}
+
+@media screen and (max-width: 768px) {
+  .pto-draw__drawimg {
+    flex-basis: auto;
+  }
+
+  .pto-draw {
+    flex-direction: column;
+  }
+
+  .pto-draw__links {
+    margin-top: 20px;
+    flex-basis: auto;
+  }
+}

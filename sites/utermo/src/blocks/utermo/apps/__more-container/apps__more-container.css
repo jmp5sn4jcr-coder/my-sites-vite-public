@@ -1,0 +1,9 @@
+.apps__more-container {
+  padding: 0px 0px 20px 0;
+  background-color: var(--bg-darker-color);
+}
+
+.apps__more-container_pto {
+  background: none;
+  padding: 0;
+}

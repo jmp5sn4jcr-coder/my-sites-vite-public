@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="<%= dateNowUtc %>">
+    <shop>
+        <name>Viking</name>
+        <company>ООО "Викинг"</company>
+        <url>https://www.rezervuar22.ru</url>
+        <currencies>
+            <currency id="RUR" rate="1"/>
+        </currencies>
+        <categories>
+            <category id="1">Стальные резервуары</category>
+            <category id="101" parentId="1">Резервуары стальные горизонтальные РГС</category>
+            <category id="102" parentId="1">Резервуары стальные горизонтальные подземные РГСП</category>
+            <category id="103" parentId="1">Резервуары вертикальные стальные РВС</category>
+            <category id="104" parentId="1">Силосы</category>
+        </categories>
+        <offers>
+            <% priceItems.map((rezerv)=> { %>
+                <offer id="<%= rezerv.id %>">
+                    <name><%= rezerv.h1 %></name>
+                    <url>https://www.rezervuar22.ru/catalog/<%= rezerv.linkPath %>/<%= rezerv.textId %>.html</url>
+                    <price><%= rezerv.price %></price>
+                    <currencyId>RUR</currencyId>
+                    <categoryId><%= rezerv.category_in_price_id %></categoryId>
+                    <picture>https://www.rezervuar22.ru/api-images/gallery/<%= rezerv.main_image_fileName || rezerv.category_main_image_fileName %></picture>
+                    <description>
+                        <![CDATA[
+                            <%= rezerv.h1 %> - это надёжное решение для хранения различных сред. Объем стального резервуара - <%= rezerv.sizeNum %> м³. 
+                            Конструкция выполнена из стали марки <%= rezerv.product_steel %> с толщиной стенки от <%= rezerv.thinAll %> мм. 
+                            Габаритные размеры: диаметр <%= rezerv.product_diameter %> мм, ширина <%= rezerv.product_width %> мм, высота <%= rezerv.product_height %> мм.
+                        ]]>
+                    </description>
+                    <param name="Вес" unit="кг"><%= rezerv.product_massa %></param>
+                    <param name="Объем" unit="м³"><%= rezerv.sizeNum %></param>
+                    <param name="Толщина стенки от" unit="мм"><%= rezerv.thinAll %></param>
+                    <param name="Диаметр" unit="мм"><%= rezerv.product_diameter %></param>
+                    <param name="Ширина" unit="мм"><%= rezerv.product_width %></param>
+                    <param name="Высота" unit="мм"><%= rezerv.product_height %></param>
+                    <param name="Марка стали"><%= rezerv.product_steel %></param>
+                    <param name="Тип"><%= rezerv.acronymRu %></param>
+                </offer>
+            <% }) %>
+        </offers>
+    </shop>
+</yml_catalog>

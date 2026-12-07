@@ -1,0 +1,42 @@
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/_root/root.css";
+@import "../styles/fonts.css";
+
+@import "../blocks/leftnav/leftnav.css";
+@import "../blocks/formquiz/formquiz.css";
+
+
+@import "../blocks/nav/nav.css";
+@import "../blocks/hero/hero.css";
+
+@import "../blocks/highliter/highliter.css";
+@import "../blocks/list-adv/list-adv.css";
+@import "../blocks/list-uslugi/list-uslugi.css";
+@import "../blocks/form/form.css";
+
+@import "../blocks/popupmenu/popupmenu.css";
+@import "../blocks/figure/figure.css";
+@import "../blocks/breadcrumbs/breadcrumbs.css";
+.drawfig {
+  cursor: none;
+}
+.cursor {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 100;
+}
+.cursor-large {
+  --size: 40px;
+
+}
+
+.cursor--small {
+  --size: 10px;
+  background: #1d33fc;
+}

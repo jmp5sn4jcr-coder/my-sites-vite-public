@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/contacts/"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <div class="content contacts-sect relative mt-10">
+      <h1 class="up-title up-title_svg up-title_h1 mb-10">Контакты</h1>
+      <ul class="container-2 grid-flow-col mb-80">
+        <li class="">
+          <h3 class="contacts-sect_subhead">Адрес производства</h3>
+          <h4 class="text-4xl uppercase text-primary-black font-bold mt-5 mb-10">ООО «Дромотрон»</h4>
+          <p class="text-3xl max-w-sm">Россия, г. Барнаул, ул. Ткацкая, 75А, оф. 2</p>
+          <div class="mt-10">
+
+          </div>
+        </li>
+
+        <li>
+          <h3 class="contacts-sect_subhead mb-4">Директор</h3>
+          <a class="text-4xl " href="tel:79039123177">+7(903)912-31-77</a>
+          <h3 class="contacts-sect_subhead mt-8 mb-4">Email</h3>
+          <a class="text-4xl"  href="mailto:info@dromotron.ru">info@dromotron.ru</a>
+        </li>
+
+      </ul>
+    </div>
+  </body>
+  <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+</html>

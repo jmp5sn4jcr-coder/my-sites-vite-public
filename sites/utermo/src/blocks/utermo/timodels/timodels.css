@@ -1,0 +1,120 @@
+.timodels-container {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  margin: 50px 0;
+}
+
+.timodels-container__img {
+  flex-basis: 622px;
+  width: 100%;
+  min-width: 0;
+  border: 2px solid #c4c4c45b;
+  object-fit: contain;
+  margin-left: 10px;
+  object-position: bottom;
+}
+
+@media screen and (max-width: 700px) {
+  .timodels-container {
+    flex-wrap: wrap;
+  }
+  .timodels-container__img {
+    margin-left: 0;
+  }
+}
+
+.timodels {
+  justify-content:baseline;
+  flex-basis: 100%;
+  display: grid;
+  /*grid-template-columns: repeat(4, 89px);*/
+  grid-template-columns: repeat(5, max-content);
+  grid-template-rows: repeat(3, 67px);
+  gap: 30px 60px;
+  grid-auto-flow: row;
+  /*ul*/
+  padding: 0;
+  margin: 40px 0 20px;
+  list-style-type: none;
+}
+
+.timodels__link {
+  text-decoration: none;
+}
+
+
+
+.timodels__ptotitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 28px;
+
+  color: #E4E4E4;
+  transition: color 0.4s linear;
+  @apply font-play text-3xl;
+}
+
+.timodels__link:hover .timodels__ptotitle {
+  color: #ff5e3a;
+}
+
+.timodels__ptodu {
+  margin: 6px 0 0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+
+  color: #939393;
+
+}
+
+@media screen and (max-width: 1700px) {
+  .timodels {
+    grid-template-columns: repeat(4, max-content);
+    grid-template-rows: repeat(4, 67px);
+  }
+}
+
+@media screen and (max-width: 1600px) {
+  .timodels {
+    gap: 30px 40px;
+  }
+}
+
+@media screen and (max-width: 1281px) {
+  .timodels {
+    gap: 30px 30px;
+  }
+  .timodels__ptotitle {
+    font-size: 22px;
+  }
+  .timodels__ptodu {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .timodels {
+    grid-template-columns: repeat(4, 65px);
+
+  }
+  .timodels__ptotitle {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  /*.timodels__ptodu {
+    font-size: 10px;
+  }*/
+}
+
+@media screen and (max-width: 420px) {
+  .timodels {
+    gap: 20px 12px;
+  }
+  .timodels__ptotitle {
+    font-size: 18px;
+    font-weight: 600;
+  }
+}

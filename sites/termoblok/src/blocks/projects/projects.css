@@ -1,5 +1,5 @@
-@import url(./__details-button/projects__details-button.css);
-@import url(./__items/projects__items.css);
+@import "./__details-button/projects__details-button.css";
+@import "./__items/projects__items.css";
 
 .projects {
     display: flex;

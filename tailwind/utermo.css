@@ -1,0 +1,50 @@
+/* Tailwind 4: тема и источники классов сайта utermo (бывш. utermo.tailwind.config.js) */
+@import "./base.css";
+
+@source "../sites/utermo/src/**/*.{html,js}";
+@source "../shared/**/*.{html,js}";
+
+@theme {
+  --color-twtheme: #e8e8e8;
+  --color-twtheme-bgdark: #1F1F1F;
+  --color-twtheme-bgdarker: #1A1A1A;
+  --color-twtheme-white: #f1f1f1;
+  --color-twtheme-gray: #A7A7A7;
+  --color-twtheme-lightgray: #CBCBCB;
+  --color-twtheme-darkgray: #323232;
+
+  --color-maincolor: #EC2C02;
+  --color-maincolor-equival: #E7441C;
+
+  --color-primary-strokketr: #F2F2F215;
+  --color-primary-gray: #9B9B9B;
+  --color-primary-white: #f2f2f2;
+
+  --font-play: Play;
+}
+
+/* Тема типографики prose-utermo */
+@utility prose-utermo {
+  --tw-prose-body: #f2f2f2;
+  --tw-prose-headings: #e2e8f0;
+  --tw-prose-lead: #d7d7d7;
+  --tw-prose-links: #F36D4A;
+  --tw-prose-bold: #171717;
+  --tw-prose-counters: #737373;
+  --tw-prose-bullets: #ff5e3a;
+  --tw-prose-hr: #e5e5e5;
+  --tw-prose-quotes: #f2f2f2;
+  --tw-prose-quote-borders: #e5e5e5;
+  --tw-prose-captions: #a3a2a2;
+  --tw-prose-code: #171717;
+  --tw-prose-pre-code: #e5e5e5;
+  --tw-prose-pre-bg: #262626;
+  --tw-prose-th-borders: #773838;
+  --tw-prose-td-borders: #773838;
+}
+
+@utility bg-orange-dark  {
+  @apply text-xl text-white;
+  line-height: 1.375;
+  @apply mvpc:text-lg mobile:text-sm;
+}

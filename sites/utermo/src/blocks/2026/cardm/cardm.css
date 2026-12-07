@@ -1,0 +1,15 @@
+.cardm {
+  @apply relative border rounded border-primary-strokketr flex flex-col h-full hover:border-maincolor;
+}
+
+.cardm__content {
+  @apply p-6;
+}
+
+.cardm__title {
+  @apply text-[30px] font-play leading-snug mvpc:text-[22px] olpc:text-lg text-twtheme-white mt-[185px] mb-4 mvpc:mt-[140px] laptop:mt-[45px];
+}
+
+.cardm__desc {
+  @apply text-primary-gray text-xl mvpc:text-base olpc:text-sm;
+}

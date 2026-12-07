@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <div class="breadcrumbs">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.ptoFood %>">Пищевые теплообменники</a>
+      </div>
+      <h1 class="up-title up-title_svg up-title_h1 mb-10 mt-2 bg-primary-lightgray">Теплообменники для пищевой промышленности</h1>
+      <div class="container-4">
+        <img class="object-contain object-top" src="<%=require('@src/images/_dr/mo.png')%>" alt="Пищевые пластинчатые теплообменники">
+        <div class="col-span-2">
+          <p class="text-lg font-medium max-w-5xl">Использование пищевых теплообменников в сфере пищевой промышленности позволяет оптимизировать процессы охлаждения, нагрева и пастеризации, что, в свою очередь, способствует повышению производительности и снижению затрат. Эти устройства находят широкое применение в производстве напитков, молочных продуктов и других пищевых жидкостей или смесей. Выбор конкретного типа теплообменника зависит от требований к процессу и характеристик обрабатываемого продукта.</p>
+          <p class="text-lg font-medium max-w-5xl mt-3">Компания «Дромотрон» предлагает квалифицированный подбор пищевого теплообменника любой сложности, а также изготовление теплообменного аппарата.</p>
+          <a class="flex mt-6 text-xl items-center group hover:text-primary-red transition-all" href="<%= ROUTES.ptoFoodOpros %>">
+            <svg class="mr-2 size-6 stroke-primary-black group-hover:stroke-primary-red transition-all" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+            Опросные листы для подбора пищевого теплообменника
+          </a>
+        </div>
+      </div>
+
+      <!--<img class="w-full mb-8" alt="пищевой теплообменник" src="<%=require('@src/images/_dr/food-hero.jpg')%>">-->
+      <h2 class="up-title up-title_svg mt-12  mb-10 pto-items-title">Каталог пластинчатых теплообменников</h2>
+      <div class="foodcatalog">
+        <div class="aside">
+          <%= include('@src/templates/router.html',{ROUTES: ROUTES, textId: 'all', isDevServer}) %>
+        </div>
+        <ul class="foodcatalog__grid">
+          <% ptoFoodCards.map((item) => { %>
+            <%= include('@src/templates/card-pto.html',{ROUTES: ROUTES, item: item, isDevServer}) %>
+          <% }) %>
+        </ul>
+      </div>
+      <h2 class="up-title up-title_svg mt-12  mb-10">Производство пластинчатых теплообменников и комплектующих</h2>
+      <ul class="container-4">
+        <% galleryCards.map((c) => { %>
+          <li class="group">
+            <div class="w-full py-12 relative bg-white flex items-center justify-center ">
+              <img class="w-2/3 transition-all duration-200 group-hover:scale-110" src="<%= isDevServer ? 'https://www.dromotron.ru' : '' %>/api-images/gallery/<%= c.fileName %>" alt="<%= c.title %>">
+              <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+            </div>
+            <h3 class="text-xl font-bold text-primary-black mt-5 mb-3 uppercase"><%= c.title %></h3>
+            <p class="text-primary-gray text-base"><%= c.desc %></p>
+        </li>
+        <% }) %>
+      </ul>
+      <img class="mt-8 mb-2" src="<%=require('@src/images/_dr/svg/bg-geom-full-screen.svg')%>" alt="декор">
+
+
+
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

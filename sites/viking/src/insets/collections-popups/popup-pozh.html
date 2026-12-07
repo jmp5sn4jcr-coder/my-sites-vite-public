@@ -1,0 +1,142 @@
+<style>
+
+
+
+
+  .popup-subtitle {
+      font-size: 18px;
+      color: #666;
+  }
+
+
+  /* Сетка спецификаций как в вашем примере */
+  .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+  }
+
+  .spec-grid-item {
+      border: 1px solid #aeb0b3;
+      border-radius: 6px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+  }
+
+  .spec-number {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 8px;
+  }
+
+  .spec-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+  }
+
+  .spec-value {
+      font-size: 14px;
+      color: #374151;
+  }
+
+  .price::after {
+      content: " руб.";
+  }
+</style>
+
+<div class="popup popup-pozharnye bg-gray-200">
+  <button class="popup-button-close absolute top-10 right-10 w-6 h-6">
+    <svg class="stroke-primary-prred" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </svg>
+  </button>
+  <div class="max-w-[900px] py-10 pr-5 h-screen overflow-y-auto mx-auto">
+    <!-- Заголовок -->
+    <div class="mb-5">
+        <h2 id="h1" class="text-4xl text-blue-600 font-medium laptop:text-2xl  mb-2"></h2>
+        <h3 id="h1_sm" class="text-xl text-primary-black leading-snug mvpc:text-lg mobile:text-sm text-gray-400"></h3>
+    </div>
+
+    <!-- Изображения -->
+    <div class="grid grid-cols-2 gap-5 mb-5">
+        <img src="<% ROUTES.imgEmptySrc %>" alt="Основное изображение" class="w-full h-auto rounded-lg" id="main_image_fileName">
+        <img src="<% ROUTES.imgEmptySrc %>" alt="Разрез" class="w-full h-auto rounded-lg" id="razrez_image_fileName">
+    </div>
+
+    <!-- Основная информация
+    <div class="popup-info">
+        <p id="title_my" class="popup-description"></p>
+        <div class="popup-meta">
+            <span id="categoryTextId" class="meta-item"></span>
+            <span id="textId" class="meta-item"></span>
+            <span id="linkPath" class="meta-item"></span>
+        </div>
+    </div>
+    -->
+    <!-- Технические характеристики в сетке -->
+    <ul class="specs-grid">
+        <li class="spec-grid-item">
+            <span class="spec-number">[1]</span>
+            <h3 class="spec-title">Цена</h3>
+            <p id="price" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[2]</span>
+            <h3 class="spec-title">Название</h3>
+            <p id="h1_sm_2" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[3]</span>
+            <h3 class="spec-title">Сокращенно</h3>
+            <p id="acronymRu" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[4]</span>
+            <h3 class="spec-title">Расшифровка</h3>
+            <p id="acronym_exp" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[5]</span>
+            <h3 class="spec-title">Объем</h3>
+            <p id="sizeUtf" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[6]</span>
+            <h3 class="spec-title">Толщина</h3>
+            <p id="thinAll" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[7]</span>
+            <h3 class="spec-title">Диаметр</h3>
+            <p id="product_diameter" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[8]</span>
+            <h3 class="spec-title">Ширина</h3>
+            <p id="product_width" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[9]</span>
+            <h3 class="spec-title">Высота</h3>
+            <p id="product_height" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[10]</span>
+            <h3 class="spec-title">Масса</h3>
+            <p id="product_massa" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[11]</span>
+            <h3 class="spec-title">Материал</h3>
+            <p id="product_steel" class="spec-value"></p>
+        </li>
+        <li class="spec-grid-item">
+            <span class="spec-number">[12]</span>
+            <h3 class="spec-title">Скорость коррозии</h3>
+            <p id="product_corrosion_temp" class="spec-value"></p>
+        </li>
+    </ul>
+  </div>
+</div>

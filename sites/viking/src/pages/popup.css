@@ -1,0 +1,37 @@
+/*@import "../blocks/popup/popup.css";
+
+@import "../blocks/popup/__container/popup__container.css";
+@import "../blocks/popup/__button-close/popup__button-close.css";
+@import "../blocks/popup/__static-page-link/popup__static-page-link.css";
+
+/*
+@import "../blocks/popup/__title/popup__title.css";
+@import "../blocks/popup/__input/popup__input.css";
+@import "../blocks/popup/__input/_type/popup__input_type_error.css";
+@import "../blocks/popup/__input-error/popup__input-error.css";
+@import "../blocks/popup/__input-error/_visible/popup__input-error_visible.css";
+@import "../blocks/popup/__button-save/popup__button-save.css";
+@import "../blocks/popup/__button-save/_disabled/popup__button-save_disabled.css";
+
+
+
+@import "../blocks/popup/__form/popup__form.css";
+@import "../blocks/popup/__form/_theme_tm/popup__form_theme_tm.css";
+*/
+@import "../../../../shared/blocks/popup-shared/__container/popup-shared__container.css";
+@import "../../../../shared/blocks/popup-shared/__image-view/popup-shared__image-view.css";
+@import "../../../../shared/blocks/popup-shared/__image/popup-shared__image.css";
+@import "../../../../shared/blocks/popup-shared/_opened/popup_opened.css";
+
+
+.popup__container_viking {
+
+}
+
+.popup__image_viking {
+  @apply rounded-t-2xl;
+}
+
+.popup-shared__image-description {
+ @apply  p-4  bg-[--blueacc-color] w-full rounded-b-2xl transition-all duration-300 text-base mobile:text-sm text-white;
+}

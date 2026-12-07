@@ -1,0 +1,36 @@
+
+@reference "@site-tailwind";
+
+@import "../blocks/utermo/bem/bem.css";
+
+@import "../blocks/utermo/bem/__button/bem__button.css";
+@import "../blocks/utermo/bem/__link/bem__link.css";
+@import "../blocks/utermo/bem/__link/_newwindow/bem__link_newwindow.css";
+@import "../blocks/utermo/bem/__link/_arrowup/bem__link_arrowup.css";
+@import "../blocks/utermo/bem/__link/_bgleft/bem__link_bgleft.css";
+@import "../blocks/utermo/bem/__link/_download/bem__link_download.css";
+@import "../blocks/utermo/bem/__link/_arrowdown/bem__link_arrowdown.css";
+@import "../blocks/utermo/bem/__link/_bgright/bem__link_bgright.css";
+@import "../blocks/utermo/bem/__link/_uppercase/bem__link_uppercase.css";
+@import "../blocks/utermo/bem/__link/_column/bem__link_column.css";
+@import "../blocks/utermo/bem/__link/_download-right/bem__link_download-right.css";
+@import "../blocks/utermo/bem/__link/_color_theme/bem__link_color_theme.css";
+@import "../blocks/utermo/bem/__link/_page_proekt/bem__link_page_proekt.css";
+
+@import "../blocks/utermo/bem/__link/_email/bem__link_email.css";
+@import "../blocks/utermo/bem/__link/_etel/bem__link_etel.css";
+
+@import "../blocks/utermo/bem/__list/bem__list.css";
+@import "../blocks/utermo/bem/__list-item/bem__list-item.css";
+@import "../blocks/utermo/bem/__list/_line/bem__list_line.css";
+@import "../blocks/utermo/bem/__paragraph/bem__paragraph.css";
+@import "../blocks/utermo/bem/__paragraph/_readable/bem__paragraph_readable.css";
+
+@import "../blocks/utermo/bem/__title/bem__title.css";
+@import "../blocks/utermo/bem/__title/_color_darker/bem__title_color_darker.css";
+@import "../blocks/utermo/bem/__title/_color_brand/bem__title_color_brand.css";
+
+
+@import "../blocks/utermo/uph/uph.css";
+
+

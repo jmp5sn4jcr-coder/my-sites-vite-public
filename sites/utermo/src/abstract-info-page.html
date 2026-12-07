@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+  <main class="content uwrapper">
+    <h1 class="title-page-info mt-12"><%= page.heading %></h1>
+    <div class="">
+      <%= intro ? `<p class="info-section__subtitle">${intro}</p>` : '' %>
+      <div class="info-section__photo-container info-section__aside-slider my-4">
+          <div class="swiper-slide py-5 h-[33vh]">
+            <img class="info__aside-img"  alt="<%= page.title %>" src="https://www.utermo.ru/<%= asideImages[0] %>">
+          </div>
+          <ul class="meta bg-twtheme-bgdarker">
+            <% asideImages.map((c)=> { %>
+              <li class="meta__list-item">
+                <img class="meta__photo" src="https://www.utermo.ru/<%= c %>">
+              </li>
+            <% }) %>
+          </ul>
+      </div>
+      <div class="flex mobile:flex-col gap-4">
+        <a class="bem__link link-beauty px-5 py-4 bem__link_download bg-maincolor "  href="/documents/katalog-blochnyh-teplovyh-punktov.pdf" download>Скачать каталог</a>
+        <a class="bem__link link-beauty px-5 py-4 bem__link_newwindow bg-maincolor"  href="<%= isPto ? '/raschet-i-podbor-teploobmennika/' : '/raschet-teplovogo-punkta/' %>"><%= isPto ? 'Подобрать теплообменник' : 'Подобрать тепловой пункт' %></a>
+
+      </div>
+    </div>
+    <section class="my-20">
+
+      <!--<article class="article info-section__article">-->
+        <article class="prose prose-utermo prose-xl mvpc:prose-lg laptop:prose-base mx-auto">
+            <%= include(`./articles/${folder}/${articleId}/${articleId}.html`) %>
+        </article>
+    </section>
+  </main>
+  <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+   <!--Менюшка и други вспл окна-->
+   <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+</body>
+</html>

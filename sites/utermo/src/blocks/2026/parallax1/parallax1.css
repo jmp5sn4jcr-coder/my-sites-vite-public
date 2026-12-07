@@ -1,0 +1,23 @@
+
+/*Стрелка*/
+
+.parallax1__arrow {
+  @apply w-10 h-10 justify-self-end transition-all duration-150;
+}
+
+/*Заголовок*/
+.parallax1__title {
+  @apply col-span-8 mobile:col-span-12 flex items-center text-twtheme-white;
+}
+
+.parallax1__title::before {
+  @apply text-base font-semibold flex items-center justify-center w-9 h-9 border border-twtheme-white rounded-full mr-4  mobile:hidden
+}
+
+.parallax1__title_btp::before {
+  @apply content-['1'];
+}
+
+.parallax1__title_pto::before {
+  @apply content-['2'];
+}

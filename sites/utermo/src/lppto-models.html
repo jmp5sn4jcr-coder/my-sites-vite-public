@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+    <main>
+      <section class="burton burton_nolp" style="height: 45vh;">
+        <div class="burton__content content" style="height: 100%;">
+          <div class="burton__info">
+            <div class="burton__breadcrumbs">
+              <a class="burton__breadcrumbs-link" href="/">Главная</a>
+              <a class="burton__breadcrumbs-link" href="/plastinchatye-teploobmenniki/">Пластинчатые теплообменники</a>
+              <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+            </div>
+
+            <h1 class="burton__title burton__title_nolp burton__title_sm section-title"><%= page.heading %></h1>
+            <p class="burton__subtitle"><%= intro %></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content py-12">
+        <p class="bem__paragraph bem__paragraph bem__paragraph_readable" style="max-width: 800px;">
+          Теплообменники пластинчатые от ДУ25 до ДУ250. Всего доступно 14 типоразмеров теплообменных аппаратов, каждый из которых может отличаться типом присоединения, количеством пластин и др.
+        </p>
+        <p class="bem__paragraph bem__paragraph bem__paragraph_readable"  style="max-width: 800px;">Для каждой модели теплообменника для тепловых пунктов мы собрали 3D модели в разных вариациях и форматах. В случае, если у Вас нетиповой тепловой пункт или имеющиеся модели требуют корректировки, мы можем доработать модельку индивидуально для Вас.</p>
+        <div class="timodels-container">
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <h3 class="recomendations__heading">Типоразмеры пластинчатых теплообменников</h3>
+          <ul class="timodels" style="flex-basis: auto;">
+            <% items.forEach(function(item) { %>
+              <li class="timodels__pto">
+                <a class="timodels__link" href="<%-item.pagePath%>">
+                  <h5 class="timodels__ptotitle"><%-item.name%></h5>
+                  <p class="timodels__ptodu"><span>ДУ</span><% item.du.forEach(function(dushka) { %>
+                    <span>● <%=dushka%></span>
+                    <% }); %>
+                  </p>
+                </a>
+              </li>
+            <% }); %>
+          </ul>
+          </div>
+          <img class="timodels-container__img" src="/src/images/catalog.png" style="" alt="модельный ряд пластинчатых теплообменников">
+        </div>
+        <h3 class="recomendations__heading" style="margin-top: 100px;">Смотрите также</h3>
+        <a class="bem__link" href="/plastinchatye-teploobmenniki/raschets/">Примеры подобранных пластинчатых теплообменников</a>
+      </section>
+
+    </main>
+    <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+     <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+</body>
+</html>

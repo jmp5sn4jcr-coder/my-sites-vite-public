@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= page.title %>
+  </title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/" rel="canonical" />
+</head>
+
+<body class="page">
+  <style>
+    .image-animatable {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-animatable img {
+      width: 100%;
+    }
+
+    @keyframes scroll-up {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(calc(-100% + var(--figure-height)));
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .image-animatable img.animate {
+      animation: scroll-up 5s ease-in-out;
+    }
+  </style>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('animated-images-container');
+    const figures = document.querySelectorAll('#need-animation');
+
+    // Подготовка элементов
+    figures.forEach(figure => {
+      figure.classList.add('image-animatable');
+      const img = figure.querySelector('img');
+      const figureHeight = figure.offsetHeight;
+      figure.style.setProperty('--figure-height', `${figureHeight}px`);
+    });
+
+    // Настройка Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateFiguresSequentially();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    observer.observe(container);
+
+    // Функция последовательной анимации с keyframes
+    function animateFiguresSequentially() {
+      const figures = document.querySelectorAll('#need-animation');
+      const animationDuration = 5000; // 6s - должно совпадать с CSS animation-duration
+      const delayBetween = 500; // 1s задержка между анимациями
+
+      figures.forEach((figure, index) => {
+        const img = figure.querySelector('img');
+
+        setTimeout(() => {
+          // Добавляем класс анимации
+          img.classList.add('animate');
+
+          // Удаляем класс после завершения анимации
+          img.addEventListener('animationend', function handler() {
+            img.classList.remove('animate');
+            img.removeEventListener('animationend', handler);
+
+            // Повторяем анимацию через delayBetween
+            //setTimeout(() => {
+            //  img.classList.add('animate');
+            //}, delayBetween);
+          }, { once: true });
+
+        }, index * (animationDuration - 750 + delayBetween));
+      });
+    }
+  });
+  </script>
+
+
+  <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+  <header class="burtonnc burtonnc_page_index">
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, additional: _.additional || false, page: 'main'}) %>
+    <div class="content basis-full pb-14 w-full flex flex-col mt-12 z-[3] relative">
+      <h1 class="title-page indent-[3em] max-w-[1000px]">
+        <span class="absolute top-3 left-8"><img class="max-w-[3em]" src="/src/images/1mary/svg/mainpage-title-ic.svg"></span>
+        Блочные тепловые пункты
+      </h1>
+      <a class="ui-button ui-button_size_m" href="<%= ROUTES.calc %>">Подобрать оборудование</a>
+      <p class="mt-auto text-base max-w-[473px] w-full pt-5 text-twtheme-white border-t border-primary-strokketr"><span class="span-color-brand span-800">Ю</span>термо - производитель пластинчатых теплообменников. <a class="" href="<%= ROUTES.about %>">Подробнее </a></p>
+    </div>
+  </header>
+      <div class="burtonnc__action-block burtonnc__action-block_page_btp">
+        <a class="bg-maincolor flex p-4 burtonnc__action-button" style="text-decoration: none; margin: 0; margin-right: 5px;" href="/blochnye-teplovye-punkty/schemes/">Схемы БТП</a>
+        <a class="burtonnc__action-button p-[--bem-padding-buttons] text-twtheme hover:text-maincolor ml-7 bem__link_newwindow mobile:pl-16 mobile:mt-5" href="/blochnye-teplovye-punkty/proektirovshchikam/">Проектировщикам</a>
+      </div>
+      <section class="uwrapper relative mt-20 container-4" >
+        <h2 class="upsubtitle absolute top-0 left-0">Что из себя представляет блочный тепловой пункт?</h2>
+        <p class="h3 indent-[25%] col-span-4"><span class="span-alt-color-brand span-700" style="letter-spacing: .025em;">Тепловой пункт</span> — один из главных элементов системы централизованного теплоснабжения
+          зданий. Он представляет собой узлы подключения потребителей тепловой энергии к тепловым сетям и предназначен
+          для подготовки теплоносителя, регулирования его параметров перед подачей в местные системы, а также для учета
+          потребления тепла.</p>
+        <p class="text1 text1_page_btp col-start-2 text-primary-white">Согласно СП 41<span class="span-no-auto-link">&ndash;</span>101<span class="span-no-auto-link">&ndash;</span>95 «Проектирование тепловых пунктов» п 2.19 оборудование тепловых
+          пунктов рекомендуется применять в блочном исполнении. Это значительно упрощает процесс проектирования,
+          комплектации и монтажа тепловых пунктов. Блочные тепловые пункты (БТП) изготавливаются в заводских условиях и поставляются
+          на объект строительства в виде готовых блоков (узлов).</p>
+        <p class="text1 text1_page_btp col-start-2 text-primary-white">Основу БТП составляют теплообменники собственного производства. Помимо этого,
+          тепловой узел включает в себя насосное оборудование, трубы, фильтры, фланцы, запорную арматуру различной конструкции и назначения,
+          расширительные баки, краны, счетчики и расходомеры, датчики, а также приборы для контроля, управления, автоматизации.
+        </p>
+        <h3 class="h5 text-primary-white col-start-2">Вы можете ознакомиться подробнее</h3>
+        <ul class="col-start-2">
+          <li><a class="link-beauty text1 text1_page_btp text-twtheme-lightgray underline" href="/blochnye-teplovye-punkty/proektirovshchikam/">Что мы выдаем проектировщикам?</a></li>
+          <li><a class="link-beauty text1 text1_page_btp text-twtheme-lightgray underline" href="/blochnye-teplovye-punkty/schemes/">Принципиальные схемы тепловых пунктов</a></li>
+        </ul>
+      </section>
+      <section class="lp-btp-schemes content my-32">
+        <h2 class="h3 text-maincolor-equival">Комплектация блочных тепловых пунктов</h2>
+        <p class="section-subtitle" style="max-width: 600px;">Блочные тепловые пункты традиционного исполнения состоят из следующих компонентов:
+        </p>
+        <div class="dg">
+          <ul class="lp-btp-schemes__grid dg__list">
+            <li class="dg__list-item" data-scheme="vvoda">
+              <h3 class="dg__title h4">Узел ввода и учета</h3>
+              <p class="dg__description">Узел для учета фактического расхода теплоносителя и теплоты. Осуществляет регулировку расхода теплового носителя в соответствии с заданным графиком температуры.</p>
+            </li>
+            <li class="dg__list-item" data-scheme="so-zav">
+              <h3 class="dg__title h4">Узел отопления зависимая схема</h3>
+              <p class="dg__description">Этот элемент отвечает за расход тепловой энергии с учетом погодных условий, времени суток и других условий. Схема без теплообменника.</p>
+            </li>
+            <li class="dg__list-item" data-scheme="so-nezav">
+              <h3 class="dg__title h4">Узел отопления независимая схема</h3>
+              <p class="dg__description">Этот элемент отвечает за расход тепловой энергии с учетом погодных условий, времени суток и других условий. Схема с теплообменником.</p>
+            </li>
+            <li class="dg__list-item"  data-scheme="gvs-one-step">
+              <h3 class="dg__title h4">Узел ГВС одноступенчатая схема</h3>
+              <p class="dg__description">Поддержание температуры горячей воды 55-65 и доставка ее до потребителя. Схема без использования тепла от системы отопления.</p>
+            </li>
+            <li class="dg__list-item"  data-scheme="gvs-two-step">
+              <h3 class="dg__title h4">Узел ГВС двухступенчатая схема</h3>
+              <p class="dg__description">Поддержание температуры горячей воды 55-65 и доставка ее до потребителя. Схема с использованием тепла от системы отопления.</p>
+            </li>
+            <li class="dg__list-item" data-scheme="gvs-reserve-pto">
+              <h3 class="dg__title h4">Узел ГВС с резервными теплообменниками</h3>
+              <p class="dg__description">Блочный тепловой узел для системы горячего водоснабжения под определенные требования заказчика.</p>
+            </li>
+          </ul>
+          <div class="dg__popup">
+            <div class="dg__popup-content">
+              <button class="dg__popup-close-button">х</button>
+              <div class="dg__popup-image-slider">
+                <img class="dg__popup-image" src="<%= ROUTES.imgEnptySrc %>" alt="Одна из схем блочного теплового узла в виде 3D модели">
+              </div>
+              <div class="dg__popup-info">
+                <h4 class="dg__popup-info-title h3 section-title_underline_right">Схема блочного теплового пункта</h4>
+                <p class="dg__popup-info-text">
+                  Каждый тепловой узел имеет свое назначение, недостатки и преимущества:
+                </p>
+                <ul class="bem__list dg__popup-list">
+                  <li class="bem__list-item">Ввод трубопроводов системы теплоснабжения в здание или сооружение;</li>
+                  <li class="bem__list-item">Очистка теплоносителя;</li>
+                  <li class="bem__list-item">Учёт поступающей тепловой энергии;</li>
+                  <li class="bem__list-item">Регулировка расхода в соответствии с заданным графиком температуры.</li>
+                  <li class="bem__list-item">Поддержание температур в системах гвс и отопления</li>
+                </ul>
+                <ul class="dg__popup-links bem__list">
+                  <li style="margin-bottom: 1em;"><a class="dg__popup-link link-beauty dg__popup-link_more bem__link bem__link_newwindow" href="#">Подробнее про схему</a></li>
+                  <li><a class="dg__popup-link bem__link bem__link_download" href="/documents/oprosnyy-list-dlya-btp-teplovogo-punkta.docx" download>Опросный лист на тепловой пункт</a></li>
+                  <li><a class="dg__popup-link bem__link bem__link_download" href="/documents/katalog-blochnyh-teplovyh-punktov.pdf" download>Каталог тепловых пунктов</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--
+          <a class="bem__link bem__link_arrowup" href="/blochnye-teplovye-punkty/schemes/vvoda.html">УВИУУТЭ</a>
+          <a class="bem__link bem__link_arrowup" href="/blochnye-teplovye-punkty/schemes/so-nezav.html">СО независимая</a>
+          <a class="bem__link bem__link_arrowup" href="/blochnye-teplovye-punkty/schemes/so-zav.html">СО зависимая</a>
+          <a class="bem__link bem__link_arrowup" href="/blochnye-teplovye-punkty/schemes/gvs-odn.html">ГВС одноступенчатая</a>
+          <a class="bem__link bem__link_arrowup" href="/blochnye-teplovye-punkty/schemes/gvs-two-step.html">ГВС двухступенчатая</a>
+          <a class="bem__link bem__link_arrowup" href="/blochnye-teplovye-punkty/schemes/gvs-reserve.html">ГВС с резервными</a>
+          <button class="bem__button test-dg-button">Открыть Popup в динамическом элементе</button>
+        -->
+      </section>
+
+      <section class="apps">
+        <div class="content">
+          <h2 class="h3 text-maincolor-equival">Наши объекты</h2>
+          <p class="section-subtitle"  style="max-width: 600px;">Мы изготавливаем тепловые пункты и поставляем их по всей России от Калининграда до
+            Камчатки, также в страны СНГ.</p>
+           <!--<a class="" href="/contacts.html">Смотреть на карте</a>-->
+        </div>
+        <div class=""><!--bg-twtheme-bgdarker-->
+          <div class="content apps__dynamic-section apps__dynamic-section_btp">
+
+            <% testArrayFromServer.forEach(function(item) { %>
+              <div class="apps__card card card_withlinkwrapper">
+                <div class="card__linkwrapper"  target="_blank">
+                  <div class="card__image-container">
+                    <img class="card__image" src="<%= item.poster %>">
+                  </div>
+                  <h2 class="card__title"><%-item.equipment%></h2>
+                  <p class="card__description my-4"><%-item.title%></p>
+                </div>
+              </div>
+            <% }); %>
+            <!--Здесь рендерятся области применения
+            <div class="apps__card card card_withlinkwrapper">
+              <a class="card__linkwrapper" href="/">
+                <div class="card__image-container">
+                  <img class="card__image" src="/src/images/elabuga.png" alt="">
+                </div>
+                <span class="span-geo">Республика Татарстан</span>
+                <div class="apps__desc-n-button">
+                  <h3 class="card__title apps__object-title">Автоматизированный машиностроительный комплекс аконит-урал (оэз
+                    алабуга)</h3>
+                  <span class="bem__link bem__link_bgright bem__link_arrowup">Подробнее</span>
+                </div>
+              </a>
+            </div>
+            -->
+          </div>
+        </div>
+        <div class="content">
+        <button class="bem__button apps__more-button apps__more-button_new">Показать еще</button>
+        </div>
+      </section>
+
+
+      <section class="py-20">
+        <h2 class="h3 text-twtheme-gray section-title_underline_leftw pl-[var(--aside-width)]" style="max-width: 1257px;">Производство блочных тепловых пунктов</h2>
+        <p class="bem__paragraph bem__paragraph_readable uwrapper__section-pl" style="margin: 30px 0;">
+          Каждый блочный тепловой пункт подбирается индивидуально согласно данных, предоставленных проектировщиком или
+          заказчиком.Разрабатывается принципиальная тепловая схема теплового пункта, подбирается оборудование, показывается
+          размещение блоков на плане помещения.Конструкторами создаётся 3D модели блоков БТП, исходя из размеров помещения и дверных
+          проёмов. По этим моделям на производстве изготавливаются готовые блоки. Каждый БТП комплектуется шкафами управления.
+        </p>
+        <div class="ubtpgrid content">
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/tbtp1.png" alt="Блочный тепловой пункт ду 300">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/tbtp2.png" alt="Блочные тепловые пункты готовые к отгрузке">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/tbtp3.png" alt="Блочные тепловые пункты с контуром гвс из нержавеющей стали">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/tbtp4.png" alt="Производство теплового пункта">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/svarka-btp.jpg" alt="Сварочные реботы при производстве теплового пункта">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/uproizvodstvennii2.png" alt="Производство теплового пункта">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/test4btp/2.jpg" alt="Блочные тепловые пункты с контуром гвс из нержавеющей стали">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/btp4.jpg" alt="Сварочные реботы при производстве теплового пункта">
+          </figure>
+          <figure class="ubtpgrid__item popup-image-item">
+            <img class="ubtpgrid__image" src="/src/images/test4btp/collector.jpg" alt="Сварочные реботы при производстве теплового пункта">
+          </figure>
+        </div>
+        <div class="content">
+          <h2 class="h3 text-maincolor mb-30">Часто задаваемые вопросы</h2>
+          <% faqsItems.map((f)=> { %>
+            <div class="faq-item mb-10 rounded-lg p-6 border border-gray-800 transition-colors">
+              <!-- Вопрос -->
+              <h3 class="text-maincolor-equival text-psize font-semibold mb-4 flex items-start">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mr-3 text-blue-400 flex-shrink-0">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                </svg>
+                <%= f.question %>
+              </h3>
+
+              <!-- Ответ -->
+              <div class="pl-9 ml-2 border-l-2 border-blue-200">
+                <p class="text-twtheme-white text-psize flex max-w-5xl" style="margin: 5px 0 20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mr-3 text-yellow-400 flex-shrink-0">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                  </svg>
+                  <%= f.answer %>
+                </p>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+          <!--
+          <h3 class="mb-4 font-play text-maincolor-equival h3">Как долго осуществляется производство тепловых узлов?</h3>
+          <p class="bem__paragraph bem__paragraph_readable uwrapper__section-pl" style="margin: 5px 0 20px;">Изготовление тепловых узлов занимает от 4 до 6 недель в зависимости от количества блоков в теплопункте. В нашем арсенале выполнение уникальных, сложных тепловых пунктов, поэтому с уверенностью можем сказать, что мы рады даже сложной задаче! </p>
+          <h3 class="mb-4 font-play text-maincolor-equival h3">Гарантии на изготовленный блочный тепловой пункт?</h3>
+          <p class="bem__paragraph bem__paragraph_readable uwrapper__section-pl" style="margin: 5px 0 20px;">
+            На каждый тепловой узел выдается гарантия 1 год с момента ввода теплового пункта в эксплуатацию, но не более 1,5 лет с момента отгрузки БТП. В некоторых случаях может рассматриваться расширенная гарантия.
+          </p>
+          <h3 class="mb-4 font-play text-maincolor-equival h3">В какие регионы России осуществляется доставка?</h3>
+          <p class="bem__paragraph bem__paragraph_readable uwrapper__section-pl" style="margin: 5px 0 20px;">
+            Мы изготавливаем и отправляем наши блочные тепловые пункты во все регионы России. Тепловые пункты выпускаются под маркой <span class="span-color-brand span-800">Ютермо</span>.
+          </p>
+          -->
+      </section>
+      <section class="content">
+        <span class="upsubtitle block">Подбор тепловых пунктов</span>
+        <h2 class="h3 mb-10 text-primary-white ">Заполните опросный лист, и мы подберём Вам тепловой пункт с учётом всех требований. Или изучите каталог
+          тепловых пунктов, в нём вы найдете географию нашей работы, подобранные решение и много интересного о нашей команде.
+        </h2>
+        <div class="grid grid-cols-2 laptop:grid-cols-1"  id="animated-images-container">
+          <a class="flex h5 text-twtheme-white" href="/documents/oprosnyy-list-dlya-btp-teplovogo-punkta.docx" download>
+            <figure id="need-animation" class="overflow-hidden min-w-0 basis-80 h-60 mobile:h-50">
+              <img class="min-w-0 w-full animate-scroll-image" src="/src/images/mini-opros-btp.png"  alt="Опросный лист для подбора тепловых пунктов">
+            </figure>
+            <span class="ml-5 mr-20">
+              Скачать опросный лист для подбора теплового пункта
+            </span>
+          </a>
+          <a class="flex h5 text-twtheme-white" href="/documents/katalog-blochnyh-teplovyh-punktov.pdf" download>
+            <figure id="need-animation"  class="overflow-hidden min-w-0 basis-80 h-60 mobile:h-50">
+              <img class="min-w-0 w-full animate-scroll-image" src="/src/images/mini-catalog-u.png" alt="Каталог блочных тепловых пунктов Ютермо">
+            </figure>
+            <span class="ml-5 mr-20">
+              Скачать каталог блочных тепловых пунктов
+            </span>
+          </a>
+        </div>
+      </section>
+
+
+      <section class="recomendations uwrapper" style="margin-top: 20px;">
+        <h2 class="h3 text-primary-white">Подробнее про блочные тепловые пункты</h2>
+        <ul class="recomendations__list">
+          <li class="recomendations__list-item recomendation recomendation_type_link">
+            <a class="recomendation__link-wrapper" href="/info/teplovoy-punkt-goryachego-vodosnabzheniya-gvs.html">
+              <h3 class="recomendation__title">Тепловые пункты системы горячего водоснабжения гвс</h3>
+              <p class="recomendation__predesc">Одноступенчатая и двухступенчатая схемы в тепловом пункте для гвс</p>
+              <span class="bem__link bem__link_newwindow recomendation__link recomendation__link_type_span">Читать подробнее</span>
+            </a>
+          </li>
+          <li class="recomendations__list-item recomendation recomendation_type_link">
+            <a class="recomendation__link-wrapper" href="/info/teplovoy-punkt-sistemy-otopleniya.html">
+              <h3 class="recomendation__title">Тепловые пункты системы отопления</h3>
+              <p class="recomendation__predesc">Блочный тепловой пункт отполения (независимая и зависимая схемы)</p>
+              <span class="bem__link bem__link_newwindow recomendation__link recomendation__link_type_span">Читать подробнее</span>
+            </a>
+          </li>
+          <li class="recomendations__list-item recomendation recomendation_type_link">
+            <a class="recomendation__link-wrapper" href="/info/teplovoy-punkt-v-mnogokvartirnom-dome.html">
+              <h3 class="recomendation__title">Блочный тепловой пункт в многоквартирном доме</h3>
+              <p class="recomendation__predesc">Где установлен тепловой пункт в жилом доме? Как осуществляется обслуживание БТП?. Производство блочных модульных тепловых пунктов для отопления и гвс. Примеры тепловых пунктов на основе реальных объктов.</p>
+              <span class="bem__link bem__link_newwindow recomendation__readmore">Читать подробнее</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+    <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+    <!-- Модалка с объектом с теплообменником и БТП-->
+    <div class="popup popup_darked popup-pto-obj">
+      <div class="popup__newcontainer relative z-10 max-w-3xl w-full bg-[#171717] h-[80vh] p-8 overflow-y-auto mobile:p-5 laptop:w-full laptop:h-screen ">
+          <button class="popup__button-close w-9 h-9 top-4 right-4 absolute link-beauty laptop:right-0 laptop:sticky laptop:block laptop:ml-auto" type="button"></button>
+          <img class="-z-10 popup-pto-obj-poster absolute top-4 right-4 opacity-40" alt="картинка под загрузку" src="/src/articles/pto/pto-kamelya-gk/aside-images/poster.png">
+          <span class="popup-pto-obj-region span-geo span-geo_popup">Московская область</span>
+          <h2 class="popup-pto-obj-title max-w-sm text-2xl font-semibold text-gray-50 my-6 mobile:text-xl">Многоквартирный жилой дом от ООО "Дом с Камелиями"</h2>
+          <span class="popup-pto-obj-location text-sm text-[#a4a4a4] block max-w-xs">город Пушкино</span>
+          <ul class="flex flex-col mt-28 mobile:mt-12">
+            <li class="basis-[138px]">
+              <h3 class="text-[#939393] font-medium text-xl mb-2 mobile:text-base">Установлено <span class="text-[#ec2022]">></span></h3>
+              <p class="popup-pto-obj-subtitle text-xl text-gray-100 font-medium mobile:text-base">Теплообменник UT 21-101</p>
+            </li>
+            <li class="basis-[175px]">
+              <h3 class="text-[#939393] font-medium text-xl mb-2 mobile:text-base">Подробнее про оборудование <span class="text-[#ec2022]">></span></h3>
+              <p class="popup-pto-obj-equip text-xl text-gray-100 font-medium mobile:text-base">Пластинчатый теплообменник UT 21-101 мощностью 476,34 кВт</p>
+            </li>
+            <li class="">
+              <h3 class="text-[#939393] font-medium text-xl mb-2 mobile:text-base">Краткая справка об объекте <span class="text-[#ec2022]">></span></h3>
+              <p class="popup-pto-obj-desc text-base text-gray-100 mobile:text-sm">В рамках государственной программы Московской области "Переселение граждан из аварийного жилищного фонда в Мовсковской области на 2019-2025 годы" был заключён контракт на проектирование и строитекльство данного дома.</p>
+            </li>
+          </ul>
+          <a class="popup__static-page-link bem__link_newwindow parent-sect" target="_blank" href="#">Читать подробнее</a>
+      </div>
+    </div>
+    <template id="btpobject-item-template">
+      <div class="apps__card card card_withlinkwrapper">
+        <a class="card__linkwrapper" href="/">
+          <div class="card__image-container">
+            <img class="card__image" src="/src/images/elabuga.png" alt="">
+          </div>
+          <span class="span-geo">Республика Татарстан</span>
+          <div class="apps__desc-n-button">
+            <h3 class="card__title card__title_place_row apps__object-title">Автоматизированный машиностроительный комплекс аконит-урал (оэз
+              алабуга)</h3>
+              <!--<span class="bem__link bem__link_bgright bem__link_arrowup card__onhover">Подробнее</span>-->
+          </div>
+        </a>
+      </div>
+    </template>
+    <template id="dg-list-item-template">
+      <li class="bem__list-item dg-popup__list-item"><span class="list-it"></span></li>
+    </template>
+    <%= include('./insets/popup-with-img.html',{ROUTES: ROUTES}) %>
+</body>
+</html>

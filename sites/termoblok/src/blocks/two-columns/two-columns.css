@@ -1,11 +1,11 @@
-@import url(./__brief/two-columns__brief.css);
-@import url(./__main-text/two-columns__main-text.css);
-@import url(./__paragraph/two-columns__paragraph.css);
-@import url(./__span-accent/two-columns__span-accent.css);
-@import url(./__image/two-columns__image.css);
+@import "./__brief/two-columns__brief.css";
+@import "./__main-text/two-columns__main-text.css";
+@import "./__paragraph/two-columns__paragraph.css";
+@import "./__span-accent/two-columns__span-accent.css";
+@import "./__image/two-columns__image.css";
 
-@import url(./__brief/_page_service/two-columns__brief_page_service.css);
-@import url(./__brief/_flexed/two-columns__brief_flexed.css);
+@import "./__brief/_page_service/two-columns__brief_page_service.css";
+@import "./__brief/_flexed/two-columns__brief_flexed.css";
 
 .two-columns {
     width: 80%;

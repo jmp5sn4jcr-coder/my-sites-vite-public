@@ -1,0 +1,37 @@
+:root {
+  --rec-padding-x : 39px;
+  --rec-padding-y : 28px;
+
+  --rec-thin-padding-x : 23px;
+  --rec-thin-padding-y : 18px;
+}
+
+.recomendation {
+  padding: var(--rec-padding-y) var(--rec-padding-x);
+}
+
+.recomendation_thin {
+  padding: var(--rec-thin-padding-y) var(--rec-thin-padding-x);
+}
+
+.recomendation_type_link {
+  padding: 0;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.recomendation_pto {
+  display: flex;
+}
+
+.recomendation_pto:hover .recomendation__leftimage {
+  transform: scale(1.05) skewY(15deg);
+}
+
+@media screen and (max-width: 1025px) {
+  :root {
+    --rec-padding-x : 18px;
+    --rec-padding-y : 18px;
+  }
+
+}

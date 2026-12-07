@@ -1,0 +1,31 @@
+.product-mcard {
+  @apply max-w-[464px] shrink-0 mr-6 basis-[464px] h-[584px] w-full p-10 transition-all bg-white flex flex-col items-center rounded-3xl ;
+}
+
+.product-mcard_full {
+  @apply max-w-full;
+}
+
+.product-mcard__title {
+  @apply text-center font-medium text-2xl text-[--text-primary-color] mb-4 olpc:text-xl;
+}
+
+.product-mcard__subtitle {
+  @apply text-center text-lg mb-3 leading-snug;
+}
+
+.product-mcard__img-container {
+  @apply max-w-[350px] flex mb-2 mt-auto basis-full;
+}
+
+.product-mcard__img {
+  @apply w-full object-contain object-center;
+}
+
+.product-mcard__tag {
+  @apply py-[6px] px-2 mr-2 mb-2 border border-[--blue100-color] rounded-sm text-[--blueacc-color] text-sm uppercase;
+}
+
+.product-mcard_review {
+  @apply bg-mary-blueaccopacity;
+}

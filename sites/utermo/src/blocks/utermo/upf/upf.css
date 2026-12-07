@@ -1,0 +1,26 @@
+.upf {
+  padding: 96px 0;
+  background-color: #323232;
+  
+
+  padding: 96px  var(--aside-width) 96px var(--aside-width);
+  box-sizing: border-box;
+  border-bottom: 2px solid var(--bg-darker-color);
+  border-top: 2px solid var(--bg-darker-color);
+  max-width: calc(100% - var(--aside-width));
+  max-width: 100%;
+}
+
+@media screen and (max-width: 1024px) {
+  .upf {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .upf {
+    flex-direction: column;
+    padding: 65px var(--aside-width) 45px var(--aside-width);
+    /*max-width: calc(100% - var(--aside-width));*/
+  }
+}

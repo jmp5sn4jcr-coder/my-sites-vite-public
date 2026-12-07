@@ -1,0 +1,15 @@
+.raschet-form__select {
+  background: none;
+  border: none;
+  outline: none;
+  color: #f1f1f1;
+  padding: 0;
+  min-width: auto;
+  width: auto;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.raschet-form__select option {
+  color: #f2f2f2;
+}

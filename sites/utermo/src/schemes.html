@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/" rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+    <main >
+      <section class="burton burton_nolp" style="height: 45vh;">
+        <div class="burton__content content" style="height: 100%;">
+          <div class="burton__info">
+            <div class="burton__breadcrumbs">
+              <a class="burton__breadcrumbs-link" href="/">Главная</a>
+              <a class="burton__breadcrumbs-link" href="/blochnye-teplovye-punkty/">Блочные тепловые пункты</a>
+              <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+            </div>
+
+            <h1 class="burton__title burton__title_nolp burton__title_sm section-title"><%= page.heading %></h1>
+            <p class="burton__subtitle"><%= page.intro %></p>
+          </div>
+        </div>
+      </section>
+      <section class="content" style="padding-top: 60px;">
+        <p class="bem__paragraph bem__paragraph_readable">
+          Блочный тепловой пункт (БТП) предназначен для снабжения промышленных, общественных и жилых зданий тепловой энергией.
+          Он состоит из узлов (блоков) отопления, вентиляции, горячего водоснабжения (ГВС) и теплопотребления. Тепловой пункт
+          предназначен для обеспечения горячей водой систем горячего водоснабжения, отопления и вентиляции. Ниже мы представили модели схем узлов тепловых пунтов и их описание.
+        </p>
+        <h2 class="recomendations__heading ">Какие схемы тепловых пунктов представлены у нас на производстве?</h2>
+        <ul class="bem__list" style="margin: 30px 0;">
+          <li class="bem__list-item"><a class="bem__link link-beauty" href="/blochnye-teplovye-punkty/schemes/vvoda.html">Схема узла ввода и учета тепловой энергии (УУТЭ)</a></li>
+          <li class="bem__list-item"><a class="bem__link link-beauty" href="/blochnye-teplovye-punkty/schemes/so-nezav.html">Схема независимой системы отопления (с теплообменником)</a></li>
+          <li class="bem__list-item"><a class="bem__link link-beauty" href="/blochnye-teplovye-punkty/schemes/so-zav.html">Схема зависимой системы отопления (без теплообменника)</a></li>
+          <li class="bem__list-item"><a class="bem__link link-beauty" href="/blochnye-teplovye-punkty/schemes/gvs-odn.html">Схема ГВС одноступенчатая</a></li>
+          <li class="bem__list-item"><a class="bem__link link-beauty" href="/blochnye-teplovye-punkty/schemes/gvs-two-step.html">Схема ГВС двухступенчатая</a></li>
+          <li class="bem__list-item"><a class="bem__link link-beauty" href="/blochnye-teplovye-punkty/schemes/gvs-reserve.html">Схема ГВС с резервными теплообменниками</a></li>
+        </ul>
+        <p class="bem__paragraph bem__paragraph_readable">
+          Блочные тепловые узлы изготавливаются в соответствии с принципиальными схемами. Внесение
+          индивидуальных дополнений в схему теплового пункта допускается. Расскажем подробнее что из себя представляют БТП в
+          зависимости от схемы изготовления.
+        </p>
+        <ul class="bem__list" >
+          <li class="schemeitem">
+            <div class="schemeitem__imgs">
+              <img class="schemeitem__img" alt="схема теплового узла ввода и учета тепловой энергии вид сбоку" src="/src/images/schemes_btp/3d/vvoda-sboku.png" style="max-width: 100%;">
+              <img class="schemeitem__img" alt="схема теплового узла ввода и учета тепловой энергии" src="/src/images/schemes_btp/3d/vvoda.png" style="max-width: 100%;">
+              <a class="schemeitem__link schemeitem__link_mobile link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/vvoda.html">Перейти</a>
+            </div>
+            <div class="schemeitem__desc">
+              <h3 class="section-title section-title_underline_left">Узел ввода и учета</h3>
+                <p class="bem__paragraph bem__paragraph_readable schemeitem__paragraph">
+                  Производство узлов ввода и учета, тепловых пунктов для систем отопления и
+                  горячего водоснабжение.
+                </p>
+                <ul class="bem__list schemeitem__paragraph">
+                  <li class="bem__list-item">Ввод трубопроводов системы теплоснабжения в здание или сооружение;</li>
+                  <li class="bem__list-item">Очистка теплоносителя;</li>
+                  <li class="bem__list-item">Учёт поступающей тепловой энергии;</li>
+                  <li class="bem__list-item">Регулировка расхода в соответствии с заданным графиком температуры.</li>
+                </ul>
+                <a class="schemeitem__link link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/vvoda.html">Перейти</a>
+              </div>
+          </li>
+          <li class="schemeitem">
+            <div class="schemeitem__imgs">
+              <img class="schemeitem__img" alt="схема теплового узла отопления зависимое вид сбоку" src="/src/images/schemes_btp/3d/so-zav-sboku.png">
+              <img class="schemeitem__img" alt="схема теплового узла отопления зависимое" src="/src/images/schemes_btp/3d/so-zav.png">
+              <a class="schemeitem__link schemeitem__link_mobile link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/so-zav.html">Перейти</a>
+            </div>
+            <div class="schemeitem__desc">
+              <h3 class="section-title section-title_underline_left">Узел отоления зависимая схема</h3>
+              <p class="bem__paragraph bem__paragraph_readable schemeitem__paragraph">
+                Зависимая схема системы отопления подразумевает подключение системы без теплообменника. Другими словами, система не
+                разделяется на два назасисимых контура. Температурные графики и управление насосом осуществляется с помощью
+                автоматики.
+              </p>
+              <ul class="bem__list">
+                <li class="bem__list-item">Экономный вариант решения для теплового узла отопления</li>
+                <li class="bem__list-item">Не разрешается использование такой схемы в новых проектах жилых домов</li>
+              </ul>
+              <a class="schemeitem__link link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/so-zav.html">Перейти</a>
+           </div>
+
+          </li>
+          <li class="schemeitem">
+            <div class="schemeitem__imgs">
+              <img class="schemeitem__img" alt="схема теплового узла отопления независимое вид сбоку" src="/src/images/schemes_btp/3d/so-nezav-sboku.png">
+              <img class="schemeitem__img" alt="схема теплового узла отопления независимое" src="/src/images/schemes_btp/3d/so-nezav.png">
+              <a class="schemeitem__link schemeitem__link_mobile link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/so-nezav.html">Перейти</a>
+            </div>
+            <div class="schemeitem__desc">
+              <h3 class="section-title section-title_underline_left">Узел отоления независимая схема</h3>
+              <p class="bem__paragraph bem__paragraph_readable schemeitem__paragraph">
+                Присоединение системы отопления через теплообменник является предпочтительным, так как в этом случае осуществляется
+                гидравлическое разделение внутренней системы здания и тепловой сети, улучшается процесс регулирования отпуска тепла,
+                тем самым обеспечивается наивысшая надежность системы теплоснабжения. Кроме того, это позволяет сэкономить
+                потребляемые ресурсы примерно на 10-40%.
+              </p>
+              <a class="schemeitem__link link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/so-nezav.html">Перейти</a>
+            </div>
+          </li>
+          <li class="schemeitem" >
+            <div class="schemeitem__imgs">
+              <img class="schemeitem__img" alt="схема теплового узла гвс" src="/src/images/schemes_btp/3d/gvs-one-step-sboku.png">
+              <img class="schemeitem__img" alt="схема теплового узла гвс"src="/src/images/schemes_btp/3d/gvs-one-step.png">
+              <a class="schemeitem__link schemeitem__link_mobile link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/gvs-odn.html">Перейти</a>
+            </div>
+            <div class="schemeitem__desc">
+            <h3 class="section-title section-title_underline_left">Узел ГВС одноступенчатая схема</h3>
+            <p class="bem__paragraph bem__paragraph_readable schemeitem__paragraph">
+              Наиболее простой и распространённой является схема с одноступенчатым присоединением подогревателей горячего водоснабжения.
+            </p>
+            <a class="schemeitem__link link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/gvs-odn.html">Перейти</a>
+          </div>
+          </li>
+          <li class="schemeitem">
+            <div class="schemeitem__imgs">
+              <img  class="schemeitem__img" alt="схема теплового узла гвс" src="/src/images/schemes_btp/3d/gvs-two-step-sboku.png">
+              <img  class="schemeitem__img" alt="схема теплового узла гвс" src="/src/images/schemes_btp/3d/gvs-two-step.png">
+              <a class="schemeitem__link schemeitem__link_mobile link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/gvs-two-step.html">Перейти</a>
+            </div>
+            <div class="schemeitem__desc">
+            <h3 class="section-title section-title_underline_left">Узел ГВС двухступенчатая схема</h3>
+            <p class="bem__paragraph bem__paragraph_readable schemeitem__paragraph">
+              Блочные тепловые пункты разработаны для присоединения системы ГВС к тепловой сети через двухступенчатый
+              водоподогреватель. Двухступенчатый теплообменник - это либо 2 отдельный теплообменных аппарата, тибо моноблок. В летний
+              период времени подогрев воды происходит по одноступенчатой схеме.
+            </p>
+            <ul class="bem__list">
+              <li class="bem__list-item">Более затратная схема к реализации <span class="span-color-brand">для застройщика</span></li>
+              <li class="bem__list-item">Более экономичная схема <span class="span-color-brand">для потребителя</span> нежели одноступенчатая</li>
+            </ul>
+            <a class="schemeitem__link link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/gvs-two-step.html">Перейти</a>
+            </div>
+          </li>
+          <li class="schemeitem">
+            <div class="schemeitem__imgs">
+              <img class="schemeitem__img" alt="схема теплового узла гвс" src="/src/images/schemes_btp/3d/gvs-reserve-pto-sboku.png">
+              <img class="schemeitem__img" alt="схема теплового узла гвс" src="/src/images/schemes_btp/3d/gvs-reserve-pto.png">
+              <a class="schemeitem__link schemeitem__link_mobile link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/gvs-reserve.html">Перейти</a>
+            </div>
+            <div class="schemeitem__desc">
+              <h3 class="section-title section-title_underline_left">Узел ГВС с резервными теплообменниками</h3>
+              <p class="bem__paragraph bem__paragraph_readable schemeitem__paragraph">
+                Узлы с резервными теплообменниками необходимы не всем, а лишь некоторым категориям потребителей.
+              </p>
+              <ul class="bem__list schemeitem__paragraph">
+                <li class="bem__list-item">Первая категория – это потребители, не допускающие перерывов в подаче расчётного количества теплоты и снижения температуры воздуха в помещениях ниже предусмотренных ГОСТ 30494.</li>
+                <li class="bem__list-item">Вторая категория – это потребители, допускающие снижение температуры в отапливаемых помещениях на период ликвидации аварии, но не более 54 часов.</li>
+                <li class="bem__list-item">Третья категория – это все иные потребители.</li>
+              </ul>
+              <a class="schemeitem__link link-beauty bem__link bem__link_newwindow" href="/blochnye-teplovye-punkty/schemes/gvs-reserve.html">Перейти</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="recomendations uwrapper">
+        <h2 class="recomendations__heading">Cмотрите также про схемы тепловых узлов</h2>
+        <ul class="recomendations__list">
+          <li class="recomendations__list-item recomendation recomendation_type_link">
+            <a class="recomendation__link-wrapper" href="/info/odnostupenchataya-ili-dvuhstupenchataya-skhema-gvs.html">
+              <h3 class="recomendation__title">Одноступенчатая или двухступенчатая схема гвс (горячего водоснабжения)</h3>
+              <p class="recomendation__predesc">Какая схема подключения горячего водоснабжения предпочительнее? Одноступенчатая или двухступенчатая. </p>
+              <span class="bem__link bem__link_newwindow recomendation__readmore">Читать подробнее</span>
+            </a>
+          </li>
+          <li class="recomendations__list-item recomendation recomendation_type_link">
+            <a class="recomendation__link-wrapper" href="/info/monoblok-gvs-ili-dva-teploobmennika-v-dvuhstupenchatoy-skheme.html">
+              <h3 class="recomendation__title">Двухступенчатая схема: моноблок гвс или два теплообменника</h3>
+              <p class="recomendation__predesc"></p>
+              <span class="bem__link bem__link_newwindow recomendation__link recomendation__link_type_span">Читать подробнее</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+     <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </div>
+</body>
+</html>

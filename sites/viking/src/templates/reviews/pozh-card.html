@@ -1,0 +1,53 @@
+<!--
+   {
+        "acronymRu": "РГС",
+        "acronym_exp": "резервуар горизонтальный стальной",
+        "categoryTextId": "gorizontalnye-rezervuary-rgs",
+        "category_in_price_id": "101",
+        "category_main_image_fileName": "rgsn-25-m3.png",
+        "category_main_img_id": 36,
+        "category_razrez_image_fileName": "sechenie-rgsn-25-m3.png",
+        "category_razrez_img_id": 43,
+        "category_textId": "gorizontalnye-rezervuary-rgs",
+        "drawingsGalleryIds": "[27,32,34]",
+        "h1": "Резервуар РГС-10 горизонтальный наземный",
+        "h1_sm": "Резервуар РГС-10",
+        "id": 1,
+        "imagesGalleryIds": "[27]",
+        "isPublished": true,
+        "linkPath": "gorizontalnye-rezervuary/rgs",
+        "main_image_fileName": null,
+        "main_img_id": null,
+        "posterGalleryId": null,
+        "price": {},
+        "product_corrosion_temp": "0,1",
+        "product_diameter": 2200,
+        "product_height": 2400,
+        "product_massa": 1450,
+        "product_medium_density": null,
+        "product_steel": "\"09Г2С\", \"Ст3сп4\"",
+        "product_width": 3000,
+        "razrez_image_fileName": null,
+        "razrez_img_id": null,
+        "sizeNum": 10,
+        "sizeUtf": "10",
+        "textId": "rezervuar-rgs-10-m3",
+        "thinAll": "от 4",
+        "title_my": "Резервуар РГС-10 емкость объемом 10 кубов"
+      }
+-->
+
+
+<li id="<%= obj.textId %>" class="popup-pozh-card cursor-pointer p-7 relative flex justify-between border-t-blue-600  hover:bg-mary-lightred  bg-[#0139B01A]  rounded-md transition-all  duration-300 group">
+  <div class="basis-1/3">
+    <img class="w-2/3 min-w-0 object-contain object-right-top" src="	https://www.rezervuar22.ru/<%= obj.resized_path_mini %>" alt="<%= obj.acronym_exp %> пожарный <%= obj.sizeNum %> кубов" >
+  </div>
+  <div class="basis-2/3">
+    <h3 class="card-title font-medium font-fr max-w-[680px] text-3xl mvpc:text-3xl text-[#0054D1] laptop:text-lg">Пожарный резервуар стальной <%= obj.acronymRu %>-<%= obj.sizeNum %></h3>
+    <p class="mt-3 card-desc text-base text-gray-600"><%= obj.acronym_exp %> пожаный</p>
+    <p class="mt-6">Цена: <%= obj.price %> ₽</p>
+    <a class="block opacity-75 mt-5 underline" href="/catalog/<%= obj.linkPath %>/<%= obj.textId %>.html">
+      Подробнее о резервуаре <%= obj.acronymRu %>-<%= obj.sizeNum %>
+    </a>
+  </div>
+</li>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+  <main>
+
+    <section class="burton burton_nolp">
+      <div class="burton__breadcrumbs content">
+        <a class="burton__breadcrumbs-link" href="/">Главная</a>
+        <a class="burton__breadcrumbs-link" href="/info/">Информационный раздел</a>
+        <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+      </div>
+      <h1 class="h2 text-white content z-[4] relative mobile:text-4xl"><%= page.heading %></h1>
+      <p class="burton__subtitle content mt-4"><%= intro %></p>
+    </section>
+    <div class="content docspage docspage_raschet">
+      <div class="docspage__content">
+        <%= include('./articles-spec/'+ nameId + '.html') %>
+      </div>
+      <div class="docspage__aside docspage__aside_equip">
+        <ul class="listchoices listchoices_column" style="position: sticky; top:10px;">
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_active listchoices__list-item_column">
+            <a class="listchoices__link" href="/documents/oprosnyy-list-dlya-btp-teplovogo-punkta.docx" download>Скачать опросный лист</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+</main>
+  <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+  <!--Менюшка и други вспл окна-->
+ <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+
+</body>
+</html>

@@ -1,6 +1,0 @@
-/* Колонка со сдвигом вниз на планшете */
-@media (max-width: 1025px) {
-  .capabilities__col_shifted {
-    padding-top: 6rem;
-  }
-}

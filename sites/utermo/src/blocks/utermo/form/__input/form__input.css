@@ -1,0 +1,48 @@
+/*.form__input {
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--theme-white-color);
+
+  border: none;
+  outline: none;
+
+
+  min-width: 300px;
+  padding: 25px var(--padding-input-x);
+
+  box-sizing: border-box;
+  background-color: #1f1f1f;
+}*/
+@tailwind base;
+@layer base {
+
+  .form__input {
+    @apply p-4 text-lg text-twtheme-white bg-transparent leading-none min-w-[300px] rounded border border-twtheme-white mvpc:text-base;
+  }
+
+
+  .form__input_select {
+    @apply bg-transparent text-twtheme-white;
+  }
+
+
+  .form__label-title {
+    @apply block text-base text-twtheme-white font-semibold mb-3;
+  }
+
+}
+@media screen and (max-width: 1281px) {
+  .form__input {
+    font-size: var(--p-size);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .form__input {
+    padding: 15px var(--padding-input-x);
+
+    min-width: 100px;
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,17 @@
+.raschet-form__subst-selection-block {
+  display: flex;
+  align-items: center;
+}
+
+@media screen and (max-width: 768px) {
+  .raschet-form__subst-selection-block {
+    flex-direction: column;
+  }
+  .raschet-form__subst-selection-block .ufooter__razd-title::after {
+    content: '';
+  }
+  .raschet-form__subst-selection-block:nth-last-child(1) {
+    align-items: flex-end;
+  }
+}
+

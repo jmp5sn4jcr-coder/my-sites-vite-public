@@ -1,0 +1,5 @@
+.section-subtitle {
+  @apply text-xl max-w-[856px];
+  letter-spacing: -0.02;
+  line-height: 1.3;
+}

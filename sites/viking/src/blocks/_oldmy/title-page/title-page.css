@@ -1,0 +1,7 @@
+.title-page {
+  @apply text-[80px] mvpc:text-6xl font-fr font-medium mt-8 mb-16 text-primary-prblue mvpc:text-[52px] mobile:text-3xl mobilesm:text-3xl;
+}
+
+.title-page_main {
+  @apply text-[84px] font-semibold leading-[.9] text-mary-primary mvpc:text-6xl mobile:text-3xl;
+}

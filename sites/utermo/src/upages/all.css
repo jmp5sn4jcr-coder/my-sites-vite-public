@@ -1,0 +1,22 @@
+@reference "@site-tailwind";
+
+@import "../blocks/utermo/menudropdown/menudropdown.css";
+@import "../blocks/quiz/quiz.css";
+
+@import "../blocks/utermo/popup/popup.css";
+@import "../blocks/utermo/popup/__container/popup__container.css";
+@import "../blocks/utermo/popup/__button-close/popup__button-close.css";
+@import "../blocks/utermo/popup/__static-page-link/popup__static-page-link.css";
+@import "../blocks/utermo/popup/__title/popup__title.css";
+@import "../blocks/utermo/popup/__input/popup__input.css";
+@import "../blocks/utermo/popup/__button-save/popup__button-save.css";
+@import "../blocks/utermo/popup/__button-save/_disabled/popup__button-save_disabled.css";
+@import "../blocks/utermo/popup/__image-view/popup__image-view.css";
+@import "../blocks/utermo/popup/__image/popup__image.css";
+@import "../blocks/utermo/popup/__image-description/popup__image-description.css";
+@import "../blocks/utermo/popup/_opened/popup_opened.css";
+@import "../blocks/utermo/popup/_darked/popup_darked.css";
+
+@import "../blocks/2026/cardm/cardm.css";
+@import "../blocks/utermo/burton/__breadcrumbs/burton__breadcrumbs.css";
+@import "../blocks/utermo/burton/__breadcrumbs-link/burton__breadcrumbs-link.css";

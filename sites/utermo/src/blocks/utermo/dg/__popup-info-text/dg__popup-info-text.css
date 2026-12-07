@@ -1,0 +1,6 @@
+.dg__popup-info-text {
+  color: var(--theme-white-color);
+  font-size: var(--p-size);
+  max-width: 700px;
+  margin: 1em 0;
+}

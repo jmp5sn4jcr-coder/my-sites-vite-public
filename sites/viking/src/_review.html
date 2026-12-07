@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+    <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+    <main class="relative content mb-10">
+      <div class="breadcrumbs mt-32">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.uslugi %>">Услуги</a>
+      </div>
+      <h1 class="title-page"><%= review.h1 %></h1>
+      <p class="text-xl text-primary-black leading-snug mvpc:text-lg mobile:text-sm text-primary-black"><%= review.desc_page %></p>
+      <% review.collections.map((c)=> { %>
+        <h2 class="title-section title-section_sm"><%= c.desc_ru %></h2>
+        <ul class="grid grid-cols-2 laptop:grid-cols-1 gap-4">
+          <% c.items.map((item)=> { %>
+            <%= include('./templates/reviews/pozh-card.html',{obj: item, isDevServer}) %>
+          <% }) %>
+        </ul>
+      <% }) %>
+    </main>
+
+    <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+    <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    <%= include('./insets/collections-popups/popup-pozh.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

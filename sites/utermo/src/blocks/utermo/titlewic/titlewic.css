@@ -1,0 +1,40 @@
+.titlewic {
+  position: relative;
+}
+
+.titlewic_page_main {
+  position: relative;
+  text-indent: 3em;
+  @apply max-w-[1291px];
+}
+
+.titlewic_page_main::before {
+  position: absolute;
+  top: 0.1em;
+  left: 0.5em;
+  content: '';
+  width: 100%;
+  height: .78em;
+  background-image: url(../../../images/1mary/svg/mainpage-title-ic.svg);
+  background-position: left;
+  background-repeat: no-repeat;
+  background-size: contain
+}
+
+.titlewic_page_about {
+  @apply relative;
+}
+
+.titlewic_page_about::before {
+  position: absolute;
+  top: 0.15em;
+  left: 0.1em;
+  content: '';
+  width: 100%;
+  height: .58em;
+  background-size: contain;
+  background-image: url(../../../images/1mary/svg/aboutpage-title-ic.svg);
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+

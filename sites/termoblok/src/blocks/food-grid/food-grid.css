@@ -1,8 +1,8 @@
-@import url(./__heading/food-grid__heading.css);
-@import url(./__comment/food-grid__comment.css);
-@import url(./__description/food-grid__description.css);
-@import url(./__item/food-grid__item.css);
-@import url(./__image/food-grid__image.css);
+@import "./__heading/food-grid__heading.css";
+@import "./__comment/food-grid__comment.css";
+@import "./__description/food-grid__description.css";
+@import "./__item/food-grid__item.css";
+@import "./__image/food-grid__image.css";
 
 .food-grid {
 

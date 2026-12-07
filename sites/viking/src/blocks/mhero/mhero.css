@@ -1,0 +1,48 @@
+.mhero {
+  background-image: url(../../images/rgs-main.jpg);
+  background-position: -254px -558px;
+  min-height: 1080px;
+  position: relative;
+}
+
+.mhero::after {
+  content: '';
+  height: 184px;
+  background: linear-gradient(to top, rgba(255,255,255,1), rgba(255,255,255,0));
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+}
+
+
+.mhero__title {
+  @apply mb-3 mt-[74px] text-[84px] font-semibold text-[--text-primary-color] max-w-[1132px] mvpc:text-[64px];
+  line-height: 0.9;
+  letter-spacing: -0.02;
+}
+
+.mhero__subtitle {
+  @apply text-xl text-[--text-primary-color] leading-snug max-w-[574px];
+  letter-spacing:  -0.02;
+}
+
+@media screen and (max-width: 1480px) {
+  .mhero__title {
+    max-width: 852px;
+  }
+}
+
+@media screen and (max-width: 652px) {
+  .mhero {
+    min-height: 700px;
+    background-size: 140%;
+    background-repeat: no-repeat;
+    background-image: url(../../images/rgs-mobile-mhero.jpg);
+    background-position: right -100px bottom -50px;
+  }
+  .mhero__title {
+    font-size: 42px;
+  }
+}

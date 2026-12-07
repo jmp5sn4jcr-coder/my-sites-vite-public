@@ -1,0 +1,29 @@
+.header {
+  @apply grid grid-cols-12 border-primary-gray laptop:grid-cols-1 laptop:*:col-span-1;
+}
+
+.header__logo {
+  @apply col-span-4 p-5 olpc:flex laptop:border-none laptop:p-[var(--aside-width)]; /*grid grid-cols-6*/
+}
+
+.header__logo-link {
+  /*@apply max-w-60 col-span-2 h-full w-full pl-[var(--aside-width)] py-7 laptop:hidden;*/
+  @apply flex mobile:max-w-[400px];
+
+}
+
+.header__link-img-part {
+  @apply relative basis-[130px] mr-5
+}
+
+.header__link-text-part {
+  @apply relative mt-4 mvpc:mt-2 basis-[400px]
+}
+
+.header__cta-top {
+  @apply mobile:hidden;
+}
+
+.header__nav-button {
+  @apply mobile:mt-2
+}

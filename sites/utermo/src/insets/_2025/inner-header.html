@@ -1,0 +1,60 @@
+<div class="content w-full my-8 z-[4] relative grid grid-cols-12 gap-5 items-stretch mobile:flex mobile:justify-between">
+  <div class="max-w-[242px] mobile:max-w-[129px] col-span-3">
+    <a class="" href="/">
+        <img class="w-full mb-[13px] <%= typeof additional!=='undefined' ? additional.isDevServer ? 'opacity-0' :'':'' %>"  src="/src/images/svg-elems/u-flogo-mono.svg" alt="Лого Ютермо">
+    </a>
+    <ul class="flex text-twtheme-white text-sm mobile:hidden">
+      <li class="mr-2"><a class=" <%= typeof additional!=='undefined' ? additional.isDevServer ? 'opacity-0' :'':'' %> text-sm" href="mailto:info@utermo.ru">info@utermo.ru</a></li>
+      <li><a class="text-sm" href="tel:+79054067576">+7 (905) 406-75-76</a></li>
+    </ul>
+  </div>
+  <div class="my-1 col-span-9 flex justify-between border-b border-primary-strokketr mobile:hidden">
+    <nav>
+      <ul class="nav__menu-list">
+        <!--<li class="nav__menu-list-item"><a class="nav__link" href="/">Главная</a></li>-->
+        <li class="nav__menu-list-item">
+          <span class="nav__link bem__link_arrowdown">О компании</span>
+          <ul class="nav__submenu-list">
+            <li class="nav__submenu-list-item">
+              <a class="nav__sub-link " href="/about/">
+                <h3 class="nav__submenu-title">О компании</h3>
+                <p class="nav__submenu-desc">О нас, нашем производстве и людях.</p>
+              </a>
+            </li>
+            <li class="nav__submenu-list-item">
+              <a class="nav__sub-link" href="/info/" >
+                <h3 class="nav__submenu-title">Полезная информация</h3>
+                <p class="nav__submenu-desc">Все полезные статьи и примеры в одном месте.</p>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav__menu-list-item">
+          <span class="nav__link bem__link bem__link_arrowdown">Оборудование</span>
+          <ul class="nav__submenu-list">
+            <li class="nav__submenu-list-item"><a class="nav__sub-link " href="/plastinchatye-teploobmenniki/">Теплообменники</a></li>
+            <li class="nav__submenu-list-item"><a class="nav__sub-link" href="/blochnye-teplovye-punkty/">Блочные тепловые пункты</a></li>
+          </ul>
+        </li>
+        <li class="nav__menu-list-item"><a class="nav__link" href="/blochnye-teplovye-punkty/proektirovshchikam/">Проектировщикам</a></li>
+        <li class="nav__menu-list-item">
+          <span class="nav__link bem__link bem__link_arrowdown">Документация</span>
+          <ul class="nav__submenu-list">
+            <li class="nav__submenu-list-item"><a class="nav__sub-link " href="/oprosnye-listy-teploobmennogo-oborudovaniya.html">Опросные листы</a></li>
+            <li class="nav__submenu-list-item"><a class="nav__sub-link" href="/catalogs.html">Каталог оборудования</a></li>
+            <li class="nav__submenu-list-item"><a class="nav__sub-link" href="/produkciya-sertificirovana.html">Сертификаты</a></li>
+          </ul>
+        </li>
+        <li class="nav__menu-list-item"><a class="nav__link" href="/contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="popup-podbor-button ui-button ui-button_size_m whitespace-nowrap">Подобрать оборудование</button>
+  </div>
+  <button class="nav-mobile-icon hidden mobile:flex mobile:col-span-6 mobile:justify-end">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.33301 11.666H31.6663" stroke="#F2F2F2" stroke-linecap="round"/>
+      <path d="M8.33301 20H24.9997" stroke="#F2F2F2" stroke-linecap="round"/>
+      <path d="M8.33301 28.334H18.333" stroke="#F2F2F2" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>

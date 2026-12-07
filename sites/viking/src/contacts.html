@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/contacts/"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+        <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+        <div class="content relative mt-10">
+          <div class="breadcrumbs">
+            <a class="breadcrumbs__link" href="/">Главная</a>
+            <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.contacts %>">Контакты</a>
+          </div>
+          <h1 class="title-page font-fr">Контакты</h1>
+          <ul class="container-2 gap-y-10 gap-x-0 mb-40 laptop:flex laptop:flex-col-reverse">
+            <li class="row-span-2 pr-10">
+              <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A075d81cc45750954606352bc7aa55eceecd60ec1902890b933fcfcbf036097ad&amp;width=100%25&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+            </li>
+            <li >
+              <ul class="container-2">
+                <li>
+                  <h3 class="contacts-sect_subhead font-fr">Адрес производства</h3>
+                  <h4 class="text-4xl uppercase font-fr text-primary-black font-bold mt-5 mb-10">ООО «Викинг»</h4>
+                  <p class="text-3xl max-w-sm font-fr">Россия, г. Барнаул, ул. Кулагина 28</p>
+                </li>
+                <li>
+                  <h3 class="contacts-sect_subhead mb-4 font-fr">Отдел продаж</h3>
+                  <a class="text-4xl font-fr block" href="<%= contactsData.mob.contact_url %>"><%= contactsData.mob.contact_text %></a>
+                  <!--<a class="text-4xl font-fr block mt-3" href="<%= contactsData.gorod.contact_url %>"><%= contactsData.gorod.contact_text %></a>-->
+                </li>
+                <li>
+                  <h3 class="contacts-sect_subhead mb-4 font-fr">Email</h3>
+                  <a class="text-4xl font-fr"  href="<%= contactsData.email.contact_url %>"><%= contactsData.email.contact_text %></a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+    </div>
+  </div>
+  <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

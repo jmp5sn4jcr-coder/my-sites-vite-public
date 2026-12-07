@@ -1,0 +1,100 @@
+<!--Всплывающее меню-->
+<div class="popup popup-menu bg-twtheme-bgdark/40">
+  <div class="popup-menu-container w-full max-w-[400px] ml-auto self-stretch p-10 translate-x-20 transition-all duration-200 bg-twtheme-bgdarker flex flex-col">
+    <div class="w-full flex justify-between items-center">
+      <img class="max-w-[129px] w-full"  src="/src/images/svg-elems/u-flogo-mono.svg" alt="Лого Ютермо">
+      <button class="popup-button-close">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 10L10 30" stroke="#F2F2F2" stroke-linecap="square" stroke-linejoin="round"/>
+          <path d="M10 10L30 30" stroke="#F2F2F2" stroke-linecap="square" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="font-play text-white flex flex-col mt-8">
+      <a class="" href="/">Главная</a>
+      <div class="menudropdown">
+        <input type="checkbox" class="menudropdown__checkbox" id="menu-checkbox">
+        <label class="menudropdown__label" for="menu-checkbox">Оборудование</label>
+        <ul class="menudropdown__list">
+          <li class=""><a class="" href="/plastinchatye-teploobmenniki/">Теплообменники</a></li>
+          <li class=""><a class="" href="/blochnye-teplovye-punkty/">Тепловые пункты</a></li>
+        </ul>
+      </div>
+      <a class="" href="/info/">Полезная информация</a>
+      <a class="" href="/about/">О компании</a>
+      <div class="menudropdown ">
+        <input type="checkbox" class="menudropdown__checkbox" id="menu-checkbox-1">
+        <label class="menudropdown__label" for="menu-checkbox-1">Документация</label>
+        <ul class="menudropdown__list">
+          <li class=""><a class="" href="/oprosnye-listy-teploobmennogo-oborudovaniya.html">Опросные листы</a></li>
+          <li class=""><a class="" href="/catalogs.html">Каталог оборудования</a></li>
+          <li class=""><a class="" href="/produkciya-sertificirovana.html">Сертификаты</a></li>
+        </ul>
+      </div>
+      <a class="" href="/contacts.html">Контакты</a>
+    </nav>
+    <div class="flex flex-col text-white mt-auto">
+      <a class="" href="/raschet-i-podbor-teploobmennika/">Подобрать теплообменник</a>
+      <a class="" href="/raschet-teplovogo-punkta/">Подобрать тепловой пункт</a>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Quiz-->
+<div class="popup popup_darked popup-quiz">
+  <button class="popup-button-close absolute top-10 right-10 w-6 h-6">
+    <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 stroke-maincolor-equival">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </svg>
+  </button>
+  <div class="popup-container relative flex flex-col z-10 max-w-3xl w-full bg-[#171717] h-[75vh] p-8 overflow-y-auto mobile:p-5 laptop:w-full laptop:h-screen ">
+    <div class="flex-1" id="quiz-popup-container">
+      <div class="quiz-preloader border-[6px] border-opacity-80 border-maincolor rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-500 mx-auto"></div>
+    </div>
+    <div class="flex">
+      <button id="prev-popup-btn" class="nav-button quiz__nav-button mr-2" hidden>Назад</button>
+      <button id="next-popup-btn" class="nav-button quiz__nav-button" hidden>Далее</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Radio Item -->
+  <template id="radio-item-template">
+    <label class="relative cursor-pointer mb-3 block">
+      <input class="absolute top-0 left-0 peer invisible" type="checkbox" value="">
+      <div class="flex  border border-transparent bg-twtheme-bgdark rounded peer-checked:border-maincolor-equival peer-checked:border-opacity-70 peer-checked:bg-blacktheme peer-focus:ring-2 peer-focus:ring-orange-200 peer-checked:[&_svg]:opacity-100 peer-checked:[&_svg]:scale-100 peer-checked:bg-twtheme-bgdarker">
+        <!-- SVG галочка (скрыта по умолчанию) -->
+        <svg class="w-5 h-5 absolute top-2 right-2 fill-maincolor-equival stroke-white opacity-0 scale-90 transition-opacity duration-200" viewBox="0 0 20 20">
+          <circle class="fill-maincolor-equiva" cx="10" cy="10" r="9"  stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <img class="radio-image min-w-10 h-auto max-h-24 object-contain object-center mr-2 basis-36"  alt="">
+        <div class="p-2">
+          <h5 class="radio-item-title mb-2"></h5>
+          <p class="radio-item-desc"></p>
+        </div>
+      </div>
+    </label>
+</template>
+
+<!-- Radio Group -->
+<template id="radio-template">
+  <div class="field-group"></div>
+</template>
+
+<!-- Text Field -->
+<template id="text-template">
+  <label class="text-field flex flex-col mb-4">
+    <span class="text-field-title mb-3 block"></span>
+    <input type="text" class="quiz__text-field text-field-input">
+  </label>
+</template>
+
+<!-- Info Field -->
+<template id="info-template">
+  <div class="quiz__info-text info-text"></div>
+</template>
+
+<!-- Checkbox Group -->
+<template id="checkbox-template">
+  <div class="checkbox-group"></div>
+</template>

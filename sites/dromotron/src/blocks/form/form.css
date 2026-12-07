@@ -1,0 +1,58 @@
+.form__field {
+    @apply  rounded-sm relative mobile:mr-0 mobile:mb-4;
+}
+
+.form__field:last-child {
+
+}
+
+.form__field_type_textarea {
+    @apply flex flex-col h-48 mr-0;
+}
+
+.form__label-title {
+    @apply px-5 py-1 text-base text-primary-black;
+}
+
+.form__input {
+    @apply w-full px-0 py-5 text-lg bg-[#D7E6F2] text-primary-black outline-none mobile:text-base mobile:p-3;
+}
+
+
+
+.form__input::placeholder {
+    @apply text-primary-gray;
+}
+
+.form__input_type_textarea {
+    @apply block basis-full py-5;
+}
+
+.form__submit-button {
+    @apply  transition-all duration-300 lowercase text-white mt-8;
+}
+
+.form__input_up {
+    @apply bg-transparent p-3 rounded border border-primary-gray;
+}
+
+.form__submit-button_disabled {
+    @apply bg-gray-700 hover:bg-gray-700 cursor-not-allowed border-none hover:text-primary-white;
+}
+
+.form__input-error {
+    font-size: 10px;
+    letter-spacing: .04em;
+    /*color: var(--theme-main-color);*/
+    opacity: 0;
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    /*transition: 0.3s;*/
+    width: 100%;
+  }
+
+  .form__input-error_visible {
+    opacity: 1;
+  }
+

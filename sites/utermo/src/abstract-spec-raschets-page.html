@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+  <main>
+    <section class="burton burton_nolp"  style="height: 45vh; min-height: 200px;">
+      <div class="burton__content content h-full">
+        <div class="burton__info h-full">
+          <div class="burton__breadcrumbs">
+            <a class="burton__breadcrumbs-link" href="/">Главная</a>
+            <a class="burton__breadcrumbs-link" href="/plastinchatye-teploobmenniki/raschets/">Примеры расчётов пластинчатых теплообменников</a>
+            <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+          </div>
+
+          <h1 class="burton__title burton__title_nolp section-title"><%= page.heading %></h1>
+          <p class="burton__subtitle"><%= intro %></p>
+        </div>
+      </div>
+    </section>
+    <div class="content docspage">
+      <div class="docspage__content">
+        <section class="recomendations" style="padding-top: 0;">
+          <ul class="recomendations__list">
+            <!--
+            <li class="recomendations__list-item recomendations__list-item_wlink">
+              <a class="recomendation recomendation_type_link recomendation_pto" href="#">
+              <img class="recomendation__leftimage" src="/src/images/test/ports.png">
+              <div class="recomendation__text-content">
+                <h3 class="recomendation__title recomendation__title_small">Теплообменник для гвс  127 кВт</h3>
+                <p class="recomendation__predesc">Телпообменник пластинчатый 127 кВт для отопления (вода - вода)</p>
+                <span class="bem__link bem__link_newwindow recomendation__link-span">Читать подробнее</span>
+              </div>
+              </a>
+            </li>
+            <li class="recomendations__list-item recomendations__list-item_wlink">
+              <a class="recomendation recomendation_type_link recomendation_pto" href="#">
+                <img class="recomendation__leftimage" src="/src/images/test/ports.png">
+                <div class="recomendation__text-content">
+                  <h3 class="recomendation__title recomendation__title_small">Теплообменник для гвс  127 кВт</h3>
+                  <p class="recomendation__predesc">Телпообменник пластинчатый 127 кВт для отопления (вода - вода)</p>
+                  <span class="bem__link bem__link_newwindow recomendation__link-span">Читать подробнее</span>
+                </div>
+              </a>
+            </li>
+            <li class="recomendations__list-item recomendations__list-item_wlink">
+              <a class="recomendation recomendation_type_link recomendation_pto" href="#">
+                <img class="recomendation__leftimage" src="/src/images/test/ports.png">
+                <div class="recomendation__text-content">
+                  <h3 class="recomendation__title recomendation__title_small">Теплообменник для гвс  127 кВт</h3>
+                  <p class="recomendation__predesc">Телпообменник пластинчатый 127 кВт для отопления (вода - вода)</p>
+                  <span class="bem__link bem__link_newwindow recomendation__link-span">Читать подробнее</span>
+                </div>
+              </a>
+            </li>
+            -->
+          </ul>
+        </section>
+        <% if (typeof comment!=='undefined' && comment) { %>
+          <section class="recomendations recomendations_thin" style="margin-bottom: 40px;">
+            <h2 class="recomendations__heading"> <%= typeof commentHead!=='undefined' ? commentHead : 'Как рассчитывается теплообменники' %></h2>
+            <p class="bem__paragraph bem__paragraph_end">
+              <%= typeof comment!=='undefined' ? comment : '' %>
+            </p>
+          </section>
+        <% } %>
+      </div>
+      <div class="docspage__aside">
+        <h2 class="recomendations__heading">Смотрите также</h2>
+        <ul class="listchoices listchoices_column" style="position: sticky; top:10px; margin-bottom: 20px;">
+
+          <% relevance.forEach(function(article) { %>
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_column">
+            <a class="listchoices__link" href="/<%-article.linkPath%>"><%-article.name%></a>
+          </li>
+          <% }); %>
+
+        </ul>
+      </div>
+    </div>
+</main>
+
+<script id="jsraschets" type="application/json">
+  <%= JSON.stringify(raschetsExamples) %>
+</script>
+
+<template id="item-raschet-page-type">
+  <li class="recomendations__list-item recomendations__list-item_wlink recomendation recomendation_type_link">
+    <a class="recomendation__link-wrapper recomendation__link-wrapper_pto recomendation_pto" href="#">
+      <img class="recomendation__leftimage" src="/src/images/test/ports.png">
+      <div class="recomendation__text-content">
+        <h3 class="recomendation__title recomendation__title_small">Теплообменник для гвс  127 кВт</h3>
+        <p class="recomendation__predesc">Телпообменник пластинчатый 127 кВт для отопления (вода - вода)</p>
+        <span class="bem__link bem__link_newwindow recomendation__link-span">Читать подробнее</span>
+      </div>
+    </a>
+  </li>
+</template>
+
+  <!--FOOTER-->
+  <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+ <!--Менюшка и други вспл окна-->
+ <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+
+</body>
+</html>

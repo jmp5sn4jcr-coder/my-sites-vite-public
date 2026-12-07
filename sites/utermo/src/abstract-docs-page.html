@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+  <main>
+    <section class="burton burton_nolp" style="height: 45vh;">
+      <div class="burton__content content" style="height: 100%;">
+        <div class="burton__info">
+          <div class="burton__breadcrumbs">
+            <a class="burton__breadcrumbs-link" href="/">Главная</a>
+            <!--<a class="burton__breadcrumbs-link" href="/docs/">Документы</a>-->
+            <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+          </div>
+          <h1 class="burton__title burton__title_nolp section-title"><%= page.heading %></h1>
+          <p class="burton__subtitle"><%= intro %></p>
+        </div>
+      </div>
+    </section>
+    <div class="content docspage">
+      <div class="docspage__content ">
+        <%= include('./insets/docs/'+ nameId+ '.html') %>
+      </div>
+      <div class="docspage__aside mobile:mb-12">
+        <ul class="listchoices listchoices_column">
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_column <%= (nameId==='opros') ? 'listchoices__list-item_active' : '' %>"><a class="listchoices__link" href="/oprosnye-listy-teploobmennogo-oborudovaniya.html">Опросные листы</a></li>
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_column <%= (nameId==='catalogs') ? 'listchoices__list-item_active' : '' %>"><a class="listchoices__link" href="/catalogs.html">Каталоги оборудования</a></li>
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_column <%= (nameId==='sert') ? 'listchoices__list-item_active' : '' %>"><a class="listchoices__link" href="/produkciya-sertificirovana.html">Сертификаты</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+  <!--FOOTER-->
+  <%= include('./insets/popup-with-img.html',{ROUTES: ROUTES}) %>
+ <!--Менюшка и други вспл окна-->
+ <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+</body>
+</html>

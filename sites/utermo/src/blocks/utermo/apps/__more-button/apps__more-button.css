@@ -1,0 +1,27 @@
+.apps__more-button {
+  display: block;
+  background-color: var(--bg-color);
+  color: var(--theme-white-color);
+  width: calc(100% - var(--aside-width)*2);
+  margin: 0 auto;
+ /* border: 1px solid #2a2a2a;*/
+  box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.25);
+}
+
+.apps__more-button_new {
+  width: 33%;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 500;
+  @apply rounded border-solid border border-primary-strokketr;
+}
+
+.apps__more-button_hidden {
+  display: none;
+}
+
+@media screen and (max-width: 1024px) {
+  .apps__more-button {
+    width: 100%;
+  }
+}

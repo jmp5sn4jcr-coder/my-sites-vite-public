@@ -1,0 +1,86 @@
+<section class="py-[130px] content grid grid-cols-[1fr_3fr] relative <%= __.bg && __.bg==='dark' ? 'bg-twtheme-bgdark' : '' %> mobile:block gap-5">
+    <div>
+        <h3 class="upsubtitle after:content-[''] before:content-[''] pb-5 border-b border-primary-strokketr mobile:pb-[10px]">Наш адрес</h3>
+        <p class="mt-5 mb-14 text-base mobile:text-sm text-primary-gray mobile:mt-[10px]">г. Краснодар, ул. Зиповская 8, офис 302</p>
+        <% if (__.isForm) { %>
+          <h3 class="upsubtitle after:content-[''] before:content-[''] pb-5 border-b border-primary-strokketr mobile:pb-[10px]">Наш адрес</h3>
+          <p class="mt-5 text-base mobile:text-sm text-primary-gray mobile:mt-[10px]">г. Краснодар, ул. Зиповская 8, офис 302</p>
+        <% } %>
+    </div>
+    <div class="mobile:mt-[32px]">
+        <h3 class="upsubtitle after:content-[''] before:content-[''] pb-5 border-b border-primary-strokketr  mobile:pb-[10px]">заказать расчет оборудования</h3>
+        <% if (!__.isForm) { %>
+          <a class="block border-b text-primary-white border-primary-strokketr text-[74px] py-5 leading-[1.08] font-play uppercase hover:text-maincolor-equival transition-all mobile:text-[30px] mobile:py-[10px]" href="mailto:info@utermo.ru">
+            info@utermo.ru
+          </a>
+          <a class="block border-b text-primary-white border-primary-strokketr text-[74px] py-5 leading-[1.08] font-play uppercase hover:text-maincolor-equival transition-all mobile:text-[30px] mobile:py-[10px]" href="tel:+79054067576">
+            +7 (905) 406-75-76
+          </a>
+          <% } else { %>
+          <p class="h4 my-4 text-twtheme-gray">Напишите нам! Инженер по расчёту и подбору теплообменного оборудования ответит на любые Ваши вопросы.</p>
+          <form class="w-2/3 form-is-form" method="post" action="#" id="upFooterForm" name="upFooterForm" novalidate>
+            <!--R-->
+            <label class="form__field form__field_upfn">
+              <!--<span class="form__label-title">Как к Вам можно обращаться?</span>-->
+              <input data-alias="Имя или название компании" placeholder="Как к Вам обращаться?" type="text" name="nameof" id="name-free-input" class="form__input form__input_mary" required minlength="1">
+              <span class="form__input-error name-free-input-error"></span>
+            </label>
+            <label class="form__field form__field_upfn">
+              <!--<span class="form__label-title">Контактный телефон</span>-->
+              <input data-alias="Телефон" placeholder="Телефон" type="tel" name="telof" id="tel-free-input" class="form__input form__input_mary" required minlength="1">
+              <span class="form__input-error tel-free-input-error"></span>
+            </label>
+            <label class="form__field form__field_upfn">
+              <!--<span class="form__label-title">Электронная почта</span>-->
+              <input data-alias="Почта" placeholder="Электронная почта" type="email" name="emailof" id="email-free-input" class="form__input form__input_mary" required>
+              <span class="form__input-error email-free-input-error"></span>
+            </label>
+            <label class="form__field">
+            <!--<span class="form__label-title">Опишите Вашу задачу</span>-->
+              <textarea style="flex-basis: 160px;" data-alias="Текст заявки" placeholder="Опишите Вашу задачу" name="comment-free" id="comment-free-input"  class="form__input form__input_mary form__field_upfn" required minlength="1"></textarea>
+              <span class="form__input-error comment-free-input-error"></span>
+            </label>
+            <button class="ui-button form__submit-button" type="submit">Отправить</button>
+          </form>
+        <% } %>
+        <ul class="grid grid-cols-5 mt-5 mobile:grid-cols-2">
+
+            <!--Оборудование-->
+            <li class="">
+              <h3 class="text-primary-white text-base mb-3">Оборудование</h3>
+              <ul class="">
+                  <li><a class="text-primary-gray text-base link-beauty" href="<%= ROUTES.about %>">О компании</a></li>
+                  <li><a class="text-primary-gray text-base link-beauty mt-2" href="/produkciya-sertificirovana.html">Сертификаты</a></li>
+                  <li><a class="text-primary-gray text-base link-beauty mt-2" href="/catalogs.html">Каталоги</a></li>
+              </ul>
+            </li>
+
+            <!--Документация-->
+            <li class="">
+              <h3 class="text-primary-white text-base mb-3">Документы</h3>
+              <ul class="">
+                  <li><a class="text-primary-gray text-base link-beauty" href="<%= ROUTES.btpSchemes %>">Схемы тепловых узлов</a></li>
+                  <li><a class="text-primary-gray text-base link-beauty mt-2" href="<%= ROUTES.btpPro %>">Проектировщикам</a></li>
+                  <li><a class="text-primary-gray text-base link-beauty mt-2" href="<%= ROUTES.sonsent %>">Соглашение об обработке персональных данных</a></li>
+                  <li><a class="text-primary-gray text-base link-beauty mt-2" href="<%= ROUTES.policy %>">Политика в отношении обработки персональных данных</a></li>
+              </ul>
+            </li>
+
+             <!--Оборудование-->
+            <li class="">
+              <h3 class="text-primary-white text-base mb-3">Подбор оборудования</h3>
+              <ul class="">
+                  <li><a class="text-primary-gray text-base link-beauty" href="/raschet-teplovogo-punkta/">Тепловые пункты</a></li>
+                  <li><a class="text-primary-gray text-base link-beauty mt-2" href="/raschet-i-podbor-teploobmennika/">Теплообменники</a></li>
+              </ul>
+            </li>
+
+          </ul>
+    </div>
+    <% if (__.isAbout) { %>
+      <figure class="relative col-span-2 mt-10">
+        <img class="w-auto mb-[13px] absolute top-0 left-0"  src="../../images/svg-elems/u-flogo-mono.svg" alt="Лого Ютермо">
+        <span class="text-3xl w-1/2 text-twtheme-gray uppercase block indent-[50%] leading-relaxed">Производитель блочных тепловых пунктов и пластинчатых теплообменников</span>
+      </figure>
+    <% } %>
+    </section>

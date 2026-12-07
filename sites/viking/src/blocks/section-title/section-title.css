@@ -1,0 +1,43 @@
+
+.section-title {
+  @apply mb-4 text-[54px] text-[--text-primary-color] font-medium max-w-[1490px] ;
+  letter-spacing: -0.04;
+  line-height: 1.1;
+}
+
+
+.section-title_mw870 {
+  @apply max-w-[970px];
+}
+
+
+@media screen and (max-width: 1480px) {
+  .section-title {
+    @apply text-[44px];
+
+  }
+}
+
+
+
+/* mainpage */
+
+.section-title_mainpage {
+  font-size: 60px;
+}
+
+@media screen and (max-width: 1480px) {
+  .section-title_mainpage  {
+    font-size: 48px;
+  }
+}
+
+
+@media screen and (max-width: 652px) {
+  .section-title_mainpage {
+    font-size: 32px;
+  }
+  .section-title {
+    font-size: 30px;
+  }
+}

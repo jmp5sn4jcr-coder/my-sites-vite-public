@@ -1,0 +1,13 @@
+.recomendation__link-wrapper {
+  text-decoration: none;
+  padding: var(--rec-padding-y) var(--rec-padding-x);
+  display: block;
+}
+
+.recomendation__link-wrapper_thin {
+  padding: var(--rec-thin-padding-y) var(--rec-thin-padding-x);
+}
+
+.recomendation__link-wrapper_pto {
+  display: flex;
+}

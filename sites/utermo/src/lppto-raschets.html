@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+    <main>
+      <section class="burton burton_nolp" style="height: 45vh;">
+        <div class="burton__content content" style="height: 100%;">
+          <div class="burton__info">
+            <div class="burton__breadcrumbs">
+              <a class="burton__breadcrumbs-link" href="/">Главная</a>
+              <a class="burton__breadcrumbs-link" href="/plastinchatye-teploobmenniki/">Пластинчатые теплообменники</a>
+              <a class="burton__breadcrumbs-link burton__breadcrumbs-link_type_here" href="/<%= page.filename %>"><%= page.heading %></a>
+            </div>
+
+            <h1 class="burton__title burton__title_nolp burton__title_sm section-title"><%= page.heading %></h1>
+            <p class="burton__subtitle"><%= intro %></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content py-12">
+        <h2 class="h5 text-twtheme-white" style="margin: 2em 0 .5em;">Теплообменники разных сфер применения</h2>
+        <p class="bem__paragraph bem__paragraph bem__paragraph_readable" style="max-width: 800px;">
+          Области применения пластинчатых теплообменников достаточно обширна. Теплообменники могут различаться по мощности,
+          типам сред, учавствующих в теплообмене. Наиболее распространенной сферой применения является жилично-коммунальное
+          хозяйство и пищевая промышленность.
+        </p>
+        <p class="bem__paragraph bem__paragraph bem__paragraph_readable" style="max-width: 800px;">
+          В данном разделе мы собрали примеры пластинчатых разборных теплообменников (всего <%= raschetsExamples.length %>
+            примеров теплообменников) разной мощности (от <span class="span-no-wrap span-alt-color-brand span-500">
+              <%= Math.min(...razbegPoMoshnosti) %> кВт
+            </span> до <span class="span-no-wrap span-alt-color-brand span-500">
+              <%= Math.max(...razbegPoMoshnosti) %> кВт
+            </span>) и областей применения. В примере
+            расчёта вы найдете особенности конструкции теплообменного аппарата, его мощность, количество пластин, температурные
+            графики (на охлаждение или нагрев работает теплообменник), а также показатели массовых расходов теплообменных сред.
+        </p>
+      </section>
+      <section class="uwrapper uwrapper_type_pl scroll-point">
+        <div class="uwrapper__section-pl">
+        <h3 class="recomendations__heading" style="margin: 2em 0 .5em;">Вы можете ознакомиться подробнее разборными пластинчатыми теплообменниками</h3>
+        <ul class="bem__list" >
+          <li class="bem__list-item"><a class="link-beauty bem__link" href="/plastinchatye-teploobmenniki/raschets/voda-voda/">Пластинчатые теплообменники вода-вода</a></li>
+          <li class="bem__list-item"><a class="link-beauty bem__link" href="/plastinchatye-teploobmenniki/raschets/dlya-moloka/">Пластинчатые теплообменники для молока</a></li>
+          <li class="bem__list-item"><a class="link-beauty bem__link" href="/plastinchatye-teploobmenniki/raschets/par-vodyanoy-voda/">Пластинчатые теплообменники пароводяные</a></li>
+        </ul>
+        </div>
+        <!--
+        <ul class="bem__list recomendations" style="display: flex;">
+          <li style="display: flex; box-sizing: border-box; margin-right: 10px;"><a class="bem__link recomendation recomendation_type_link" style="background-color: var(--bg-darker-color);" href="/plastinchatye-teploobmenniki/raschets/voda-voda/">Пластинчатые теплообменники вода-вода</a></li>
+          <li style="display: flex; box-sizing: border-box;"><a class="bem__link recomendation recomendation_type_link" style="background-color: var(--bg-darker-color);" href="/plastinchatye-teploobmenniki/raschets/dlya-moloka/">Пластинчатые теплообменники для молока</a></li>
+         <li style="display: flex; box-sizing: border-box;"><a class="bem__link recomendation recomendation_type_link" style="background-color: var(--bg-darker-color);" href="/plastinchatye-teploobmenniki/raschets/par-vodyanoy-voda/">Пластинчатые теплообменники пароводяные</a></li>
+
+        </ul>-->
+        <span class=""></span>
+        <div style="position: relative;">
+          <div class="uwrapper__section-pl" style="background-color: var(--bg-darker-color); position: relative; z-index: 4; padding-top: 20px ; padding-bottom: 20px; margin: 30px 0 20px; display: flex; flex-wrap:wrap; ">
+            <h3 class="recomendations__heading" style="margin: 2em 2em .5em 0; color: var(--theme-main-color);">Или найти теплообменник по мощности ></h3>
+            <form class="form-search" name="searchdataform" style="max-width: 500px; ; display: flex; align-items: center;">
+              <div class="form-search__line">
+                <input placeholder="Введите мощность" class="form-search__input" style="background: none; padding: 0;" data-alias="Телефон" type="text" name="mosh-rasch" id="mosh-rasch-input"  required>
+                <!--<button class="form-search__button" type="submit">Поиск</button>-->
+                <label class="choice-form__label"  style="color: var(--theme-main-color); font-weight: 500; position: relative; padding: 17px 20px;">
+                  <input type="radio" value="kvt" name="meashure" disabled style="position: absolute; opacity: 0;">
+                  <span class="choice-form__heading">кВт</span>
+                </label>
+              </div>
+
+            </form>
+          </div>
+          <div class="uwrapper__section-pl" style="margin-bottom: 40px; padding-top: 100px;">
+            <ul class="bem__list ras-list">
+              <% raschetsExamples.forEach(function(ptoData) { %>
+                <li class="ras" data-moshnost="<%-ptoData.moshnostNumber%>"><a class="bem__link link-beauty" href="/plastinchatye-teploobmenniki/raschets/<%-ptoData.path%>.html">Теплообменник <%-ptoData.naznach %> <%-ptoData.sreda1%>-<%-ptoData.sreda2%> <span class="span-no-wrap">(<%-ptoData.moshnostNumber%> <%-ptoData.moshnostMeasure%>)</span></a></li>
+              <% }); %>
+            </ul>
+
+            <h3 class="recomendations__heading"  style="margin-top: 100px; ">Смотрите также</h3>
+            <a class="bem__link" href="/plastinchatye-teploobmenniki/catalog/" >Модельный ряд теплообменников в тепловых пунктах</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+    <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+</body>
+</html>

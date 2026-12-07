@@ -1,0 +1,35 @@
+:root {
+  --blog-grid-title-font-size : 24px;
+  --blog-grid-title-font-size-m: 20px;
+  --blog-grid-title-font-size-xl: 36px;
+
+  --blog-grid-desc-font-size: 16px;
+
+  --blog-grid-list-item-padding-y: 30px;
+  --blog-grid-list-item-padding-x: 22px;
+
+}
+
+@media screen and (max-width: 1025px) {
+  :root {
+    --blog-grid-title-font-size: 16px;
+    --blog-grid-title-font-size-m: 14px;
+    --blog-grid-title-font-size-xl: 20px;
+
+
+    --blog-grid-desc-font-size: 14px;
+
+    --blog-grid-list-item-padding-y: 20px;
+    --blog-grid-list-item-padding-x: 12px;
+  }
+}
+
+
+@media screen and (max-width: 1025px) {
+  :root {
+    --blog-grid-desc-font-size: 12px;
+  }
+}
+.blog-grid {
+
+}

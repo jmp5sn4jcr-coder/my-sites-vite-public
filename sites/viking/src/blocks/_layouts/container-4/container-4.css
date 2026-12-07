@@ -1,0 +1,3 @@
+.container-4 {
+  @apply grid grid-cols-4 gap-10 items-stretch mobile:grid-cols-1 mobile:*:col-start-1 mobile:*:col-span-1;
+}

@@ -41,9 +41,10 @@ export default defineConfig(async ({ command, isPreview }) => {
   const siteDir = path.join(ROOT, 'sites', site);
   const outDir = path.join(ROOT, 'dist', site);
   const isDev = command === 'serve' && !isPreview;
+  if (isDev) process.env.SITE_DEV = '1'; // аналог WEBPACK_SERVE для модулей сайта
 
   // Tailwind 4: CSS-настройки сайта (тема, @source) — tailwind/<site>.css
-  const siteTailwind = path.join(ROOT, 'tailwind', `${site}.css`);
+  const siteTailwind = path.join(siteDir, `tailwind`, `${site}.css`);
   if (!fs.existsSync(siteTailwind)) throw new Error(`Не найден ${path.relative(ROOT, siteTailwind)} (настройки Tailwind сайта)`);
 
   const base = {

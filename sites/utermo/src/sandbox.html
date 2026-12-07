@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+
+  <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, additional: additional, page: 'main'}) %>
+
+  <main class="content">
+    <h1 class="section-title section-title_page_scheme">Песочница</h1>
+
+    <h2 class="subtitle">А это JS Квиз</h2>
+    <div id="quiz-container">
+      <div class="quiz-preloader border-[6px] border-opacity-80 border-maincolor rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-500 mx-auto"></div>
+    </div>
+    <div class="flex">
+      <button id="prev-btn" class="nav-button quiz__nav-button mr-2" hidden>Назад</button>
+      <button id="next-btn" class="nav-button quiz__nav-button" hidden>Далее</button>
+    </div>
+  </main>
+
+   <!--Менюшка и други вспл окна-->
+   <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+
+<!--FOOTER-->
+
+
+<!--Менюшка и други вспл окна-->
+<%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+
+</body>
+</html>

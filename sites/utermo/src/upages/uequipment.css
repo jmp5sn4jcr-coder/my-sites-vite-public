@@ -1,0 +1,12 @@
+@reference "@site-tailwind";
+@import "../blocks/utermo/docspage/docspage.css";
+
+@import "../blocks/utermo/checkbox/checkbox.css";
+
+@import "../blocks/utermo/raschet-form/__textarea/raschet-form__textarea.css";
+@import "../blocks/utermo/raschet-form/__image-pto/raschet-form__image-pto.css";
+@import "../blocks/utermo/raschet-form/__subst-selection-block/raschet-form__subst-selection-block.css";
+@import "../blocks/utermo/raschet-form/__checkboxes/raschet-form__checkboxes.css";
+@import "../blocks/utermo/raschet-form/__select/raschet-form__select.css";
+
+@import "../blocks/utermo/form/__submit-button/_disabled/form__submit-button_disabled.css";

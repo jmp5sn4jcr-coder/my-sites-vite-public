@@ -1,0 +1,9 @@
+.info-section__links-block {
+
+}
+
+@media screen and (max-width: 768px) {
+  .info-section__links-block {
+    display: none;
+  }
+}

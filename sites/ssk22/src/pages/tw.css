@@ -1,5 +1,5 @@
 /* Tailwind 4: тема, брейкпоинты и источники сайта — в tailwind/ssk22.css */
-@import "../../../../tailwind/ssk22.css";
+@import "../../tailwind/ssk22.css";
 
 /* Как в v3: preflight → базовые стили → компоненты → утилиты → остальное, без каскадных слоёв
    (иначе normalize.css и блоки из index.css, будучи вне слоя, перебивают утилиты) */

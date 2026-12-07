@@ -1,5 +1,30 @@
 {
-    
+    "viking": {
+      "textId": "viking",
+      "gateway": "api.rezervuar22.ru",
+      "incident_gateway": "www.rezervuar22.ru/api",
+      "incident_api_postfix": ".json",
+      "canonicalSiteUrl": "https://www.rezervuar22.ru",
+      "companyName": "ООО «Викинг»",
+      "personalDataFields": "фамилия, имя, email, организация, город",
+      "companyInn": "2224181910",
+      "companyOgrn": "1162225088046",
+      "companySonsentEmail": "sales.oooviking@gmail.com",
+      "metrikaCounter": "98197862"
+    },
+    "utermo": {
+      "textId": "utermo",
+      "gateway": "api.utermo.ru",
+      "incident_gateway": "www.utermo.ru/api",
+      "incident_api_postfix": ".json",
+      "canonicalSiteUrl": "https://www.utermo.ru",
+      "companyName": "ООО «Ютермо»",
+      "personalDataFields": "фамилия, имя, email, организация, город",
+      "companyInn": "2308252572",
+      "companyOgrn": "1182375001951",
+      "companySonsentEmail": "info@utermo.ru",
+      "metrikaCounter": "84773554"
+    },
     "ssk22": {
       "textId": "ssk22",
       "gateway": "api.ssk22.ru",

@@ -1,6 +1,6 @@
-@import url(./__intro/bpou__intro.css);
-@import url(./__heading/bpou__heading.css);
-@import url(./__description/bpou__description.css);
+@import "./__intro/bpou__intro.css";
+@import "./__heading/bpou__heading.css";
+@import "./__description/bpou__description.css";
 
 .bpou {
   display: flex;

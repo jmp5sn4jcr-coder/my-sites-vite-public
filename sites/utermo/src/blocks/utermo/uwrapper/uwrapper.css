@@ -1,0 +1,27 @@
+.uwrapper {
+  max-width: calc(100% - var(--aside-width)*2);
+  max-width: 1840px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.uwrapper_type_pl {
+  box-sizing: border-box;
+  max-width: calc(100% - var(--aside-width) + 4px);
+  margin: 0;
+}
+
+.uwrapper__section-pl {
+  padding-left: var(--aside-width);
+  box-sizing: border-box;
+}
+
+.uwrapper_px {
+  padding: 0 var(--aside-width);
+  box-sizing: border-box;
+}
+
+.uwrapper_pl {
+  padding-left: var(--aside-width);
+  box-sizing: border-box;
+}

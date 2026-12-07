@@ -1,0 +1,50 @@
+.uplates {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.uplates__content {
+  display: flex;
+}
+
+.uplates__svg-container {
+  padding: 5% 1% 1% 0;
+  max-width: 1859px;
+  flex-basis: 1859px;
+
+  position: relative;
+  z-index: 5;
+}
+
+.uplates__svg-container_new {
+  padding: 1% 1% 1% 0;
+  max-width: 95%;
+  flex-basis: 95%;
+
+  position: relative;
+  z-index: 5;
+}
+
+
+.uplates__plast {
+  fill: #2f2f2f;
+  transition: all .2s ease-in;
+  cursor: pointer;
+}
+
+.uplates__plast:hover {
+  fill: #f2f2f246;
+}
+
+@media screen and (max-width: 1024px) {
+  .uplates__content {
+    flex-direction: column;
+  }
+  .uplates__svg-container {
+    flex-basis: auto;
+  }
+  .uplates__content .interactive-plates-list {
+
+
+  }
+}

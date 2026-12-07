@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/info/"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+    <main class="content uwrapper">
+      <h1 class="title-page mt-8 mb-8 font-['Play'] text-7xl mobile:text-3xl">Информационный раздел</h1>
+      <!--<p class="text-bbase mb-4">Выберете что Вам интересно</p>
+      <form class="filter-form flex mb-8" name="filterForm" id="filterForm" style="position: relative;">
+        <label>
+          <input class="filter-form__input" type="radio" name="filterbox" value="obj">
+          <span class="filter-form__input-span info-section__link info-section__link_checkbox">Наши объекты с описанием оборудования</span>
+        </label>
+        <label>
+          <input class="filter-form__input" type="radio" name="filterbox" value="article">
+          <span class="filter-form__input-span info-section__link info-section__link_checkbox">Полезная информация</span>
+        </label>
+      </form>-->
+      <section>
+        <div class="blog-grid info-section__grid">
+          <ul class="blog-grid__list">
+            <% blogcards.map((card) => { %>
+              <li class="blog-grid__list-item <%= getModifClassByCardSize(card.size_card_in_feed, card.isColorInverse).cardModif %>"> <!-- модификаторы blog-grid__list-item_xl    blog-grid__list-item_m    blog-grid__list-item_l    blog-grid__list-item_white-->
+                <a class="blog-grid__link" href="/<%= card.isStaticPage %>">  <!--         blog-grid__title_xl                                                            blog-grid__title_black-->
+                  <h3 class="blog-grid__title <%= getModifClassByCardSize(card.size_card_in_feed, card.isColorInverse).titleModif %>"><%= card.h1 %></h3>
+                  <p class="blog-grid__description"><%= card.description %>111</p>
+                </a>
+              </li>
+            <% }) %>
+          </ul>
+          <button class="blog-grid__more-button">Показать ещё</button>
+        </div>
+      </section>
+      <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+    </main>
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+    <template id="blog-card">
+      <li class="blog-grid__list-item"> <!-- модификаторы blog-grid__list-item_xl    blog-grid__list-item_m    blog-grid__list-item_l    blog-grid__list-item_white-->
+        <a class="blog-grid__link" href="/">  <!--         blog-grid__title_xl                                                            blog-grid__title_black-->
+          <h3 class="blog-grid__title">Преимущества пластинчатых теплообменников</h3>
+          <p class="blog-grid__description">Производство узлов ввода и учета, тепловых пунктов для систем отопления и горячего водоснабжение.</p>
+        </a>
+      </li>
+    </template>
+</body>
+</html>

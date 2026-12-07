@@ -1,0 +1,4 @@
+.paragraph-title {
+  @apply text-3xl font-medium text-[--text-primary-color];
+}
+

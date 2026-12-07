@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= htmlWebpackPlugin.options.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>"  rel="canonical" />
+</head>
+<body class="page bg-primary-lightgray">
+  <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+  <% if (isDevServer) { %>
+    <p class="text-4xl absolute top-0 left-0 text-red-600">Включен режим разработчика</p>
+  <% } %>
+  <header class="header bg-primary-black">
+    <div class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+    </div>
+    <div class="hero relative overflow-hidden content">
+      <h1 class="text-[185px] font-['YFF'] mt-20 mb-28 text-white max-w-[920px] uppercase leading-[90%] mobile:text-6xl">Производство пищевых теплообменников</h1>
+      <p class="mt-5 text-white mb-5 max-w-xs">И комплектующих к теплообменным аппаратам как пищевых, так и коммунального назначения</p>
+      <!--<a class="ui-button block mb-5 max-w-[400px] w-full text-center bg-primary-red" href="#products">Подробнее</a>-->
+      <img class="absolute right-0 -bottom-20 w-[572px] mobile:w-1/2 mobile:bottom-0" src="<%=require('@src/images/bg-hero.svg')%>" alt="пластина теплообменника схематично">
+    </div>
+  </header>
+  <main class="content">
+ <!-- Заголовок и вступление
+ <h2 class="up-title up-title_svg row-span-3">О компании</h2>-->
+    <section class="mb-12 mt-[60px] container-2">
+      <div class="flex flex-col h-full items-start justify-between">
+        <h2 class="up-title up-title_svg max-w-[585px]">Пищевое исполнение теплообменников — наша ключевая экспертиза</h2>
+        <img class="object-contain object-top mt-auto max-w-[505px] w-full" src="<%=require('@src/images/_dr/mo.png')%>" alt="Пищевые пластинчатые теплообменники">
+      </div>
+      <div class="container-2 mobile:*:col-span-1">
+        <p class="text-2xl col-span-2 text-primary-black font-medium leading-normal max-w-[1400px] mvpc:text-2xl laptop:text-xl">
+          <span class="block">Дромотрон — производитель комплектующих для пластинчатых теплообменников.</span>Мы изготавливаем и реализуем полный спектр <strong class="font-semibold text-primary">комплектующих</strong>, деталей для теплообменников <span class="whitespace-nowrap">марки «ТИ»</span>, для других марок изготавливаем индивидуально. Также основной специализацией являются <strong class="font-semibold text-primary">теплообменники пищевого исполнения</strong>: мы изготавливаем как комплектующие (облицовка из нержавеющей стали, вставки из нержавейки, рамы многосекционных теплообменных аппаратов и другое) так и рассчитываем и изготавливаем теплообменный аппарат под ключ.
+        </p>
+        <div  class="flex flex-col items-start">
+          <h2 class="text-2xl mvpc:text-2xl font-bold leading-none text-primary-black mb-5 tracking-tighter">Комплектующие</h2>
+          <ul class="space-y-3">
+              <li class="flex items-start">
+                  <svg class="h-6 w-6 text-prborder-primary-red flex-shrink-0 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Пластины для пластинчатых теплообменников</span>
+              </li>
+              <li class="flex items-start">
+                  <svg class="h-6 w-6 text-prborder-primary-red flex-shrink-0 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Уплотнения для теплообменников (ТИ, Sondex)</span>
+              </li>
+              <li class="flex items-start">
+                  <svg class="h-6 w-6 text-prborder-primary-red flex-shrink-0 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Плиты и станины для теплообменников под покраску</span>
+              </li>
+              <li class="flex items-start">
+                  <svg class="h-6 w-6 text-prborder-primary-red flex-shrink-0 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Специальные детали для пищевых теплообменников</span>
+              </li>
+          </ul>
+        </div>
+        <div class="">
+          <div>
+              <h3 class="text-xl font-semibold text-primary mb-4">Решаем ваши технологические задачи:</h3>
+              <ul class="space-y-3">
+                  <li class="flex items-start">
+                      <svg class="h-6 w-6 text-prborder-primary-red flex-shrink-0 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span><strong>Пластинчатые пастеризаторы и охладители</strong> для молочной отрасли, пивоварения, производства вин и прочего.</span>
+                  </li>
+                  <li class="flex items-start">
+                      <svg class="h-6 w-6 text-prborder-primary-red flex-shrink-0 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span><strong>Многоступенчатые теплообменники</strong> с секциями сепарации, гомогенизации и многое другое.</span>
+                  </li>
+              </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mt-[130px]" id="products">
+      <h2 class="up-title up-title_svg">Категории товаров</h2>
+      <ul class="container-2 olpc:grid-cols-1">
+        <li class="relative group bg-white p-[30px] container-2 items-stretch h-full mobile:flex">
+          <div class="flex flex-col">
+            <h3 class="text-4xl mvpc:text-3xl font-bold leading-none text-primary-red mb-5 tracking-tighter">Комплектующие для тепллобменников</h3>
+            <figure class="bg-primary-lightgray p-10 overflow-hidden hidden mobile:block my-3 group">
+              <img class="max-w-[calc(100%-120px)] mvpc:max-w-[calc(100%-80px)] m-auto transition-all duration-200 group-hover:scale-110" src="<%=require('@src/images/_dr/plita-mainpage.png')%>" alt="плита - комплектующая для теплообменника">
+            </figure>
+            <p class="text-xl font-medium text-primary-gray">Пластины, плиты, станины, уплотнения</p>
+            <a class="p-4  mt-auto  border rounded-lg border-primary-red text-center text-primary-red text-xl lowercase" href="<%= ROUTES.kompls %>">
+              <span class="inset0 z-10"></span>
+              Перейти
+            </a>
+          </div>
+          <figure class="bg-primary-lightgray p-10 overflow-hidden mobile:hidden group">
+            <img class="max-w-[calc(100%-120px)] mvpc:max-w-[calc(100%-80px)] m-auto transition-all duration-200 group-hover:scale-110" src="<%=require('@src/images/_dr/plita-mainpage.png')%>" alt="плита - комплектующая для теплообменника">
+          </figure>
+
+          <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+          <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+          <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+          <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+        </li>
+        <li class="relative group bg-white p-[30px] container-2 items-stretch h-full mobile:flex">
+          <div class="flex flex-col">
+            <h3 class="text-4xl  mvpc:text-3xl font-bold leading-none text-primary-red mb-5 tracking-tighter">Теплообменники для пищевых производств</h3>
+            <figure class="bg-primary-lightgray p-10 overflow-hidden hidden mobile:block my-3 group">
+              <img class="max-w-[calc(100%-120px)] m-auto transition-all duration-200 group-hover:scale-110" src="<%=require('@src/images/_dr/food-pto.png')%>" alt="плита - комплектующая для теплообменника">
+            </figure>
+
+            <p class="text-xl font-medium mb-auto text-primary-gray">Пастеризаторы, охладители, нагреватели</p>
+            <a class="p-4 mt-auto border rounded-lg border-primary-red text-center text-primary-red text-xl lowercase" href="<%= ROUTES.ptoFood %>">
+              <span class="inset0 z-10"></span>
+              Перейти
+            </a>
+          </div>
+
+          <figure class="bg-primary-lightgray p-10 overflow-hidden mobile:hidden group">
+            <img class="max-w-[calc(100%-120px)] m-auto transition-all duration-200 group-hover:scale-110" src="<%=require('@src/images/_dr/food-pto.png')%>" alt="плита - комплектующая для теплообменника">
+          </figure>
+          <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+          <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+          <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+          <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+        </li>
+      </ul>
+    </section>
+    <section class="mt-[130px] container-2">
+      <h2 class="up-title up-title_svg">Комплектующие</h2>
+      <ul class="">
+        <% mainpagecats.filter(c => c.block==='kompls').map((c)=> { %>
+          <li class="bg-primary-white rounded-sm shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div class="flex p-2 relative h-full">
+                <!-- Изображение -->
+                <div class="w-16 h-16 laptop:w-12 laptop:h-12 mobile:w-10 mobile:h-10 mobilesm:w-8 mobilesm:h-8 bg-primary-lightgray flex items-center justify-center p-2 rounded">
+                  <img
+                    src="https://www.dromotron.ru<%= c.poster %>"
+                    alt="Пластины для теплообменников"
+                    class="max-h-full max-w-full object-contain"
+                  >
+                </div>
+                <div class="pl-4 flex flex-col flex-grow">
+                  <h3 class="text-lg laptop:text-base mobile:text-base mobilesm:text-sm font-semibold text-primary-black mb-2 line-clamp-2">
+                    <%= c.title %>
+                  </h3>
+                  <p class="text-primary-gray text-sm laptop:text-xs mobile:text-xs mobilesm:text-xs mt-auto">
+                    <%= c.desc %>
+                  </p>
+                </div>
+                <% if (c.linkPage) { %>
+                  <a href="<%= c.linkPage %>" class="block h-full">
+                    <span class="inset0"></span>
+                  </a>
+                <% } %>
+              </div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+    <section class="mt-[130px] container-2">
+      <h2 class="up-title up-title_svg">Пищевые теплообменные аппараты</h2>
+      <ul class="">
+        <% mainpagecats.filter(c => c.block==='food').map((c)=> { %>
+          <li class="bg-primary-white rounded-sm shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div class="flex p-2 relative h-full">
+                <!-- Изображение -->
+                <div class="w-16 h-16 laptop:w-12 laptop:h-12 mobile:w-10 mobile:h-10 mobilesm:w-8 mobilesm:h-8 bg-primary-lightgray flex items-center justify-center p-2 rounded">
+                  <img
+                    src="https://www.dromotron.ru<%= c.poster %>"
+                    alt="Пластины для теплообменников"
+                    class="max-h-full max-w-full object-contain"
+                  >
+                </div>
+                <div class="pl-4 flex flex-col flex-grow">
+                  <h3 class="text-lg laptop:text-base mobile:text-base mobilesm:text-sm font-semibold text-primary-black mb-2 line-clamp-2">
+                    <%= c.title %>
+                  </h3>
+                  <p class="text-primary-gray text-sm laptop:text-xs mobile:text-xs mobilesm:text-xs mt-auto">
+                    <%= c.desc %>
+                  </p>
+                </div>
+                <% if (c.linkPage) { %>
+                  <a href="<%= c.linkPage %>" class="block h-full">
+                    <span class="inset0"></span>
+                  </a>
+                <% } %>
+              </div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+    <section class="my-[130px]">
+      <h2 class="up-title up-title_svg">Наше производство</h2>
+      <ul  class="grid grid-cols-4 items-start gap-10 olpc:grid-cols-2 olpc:gap-5 laptop:grid-cols-1">
+        <% refs.map((ref, i)=> { %>
+        <li class="group">
+            <div class="w-full py-12 relative bg-white flex items-center justify-center ">
+              <img class="w-2/3 transition-all duration-200 group-hover:scale-110" src="https://www.dromotron.ru/<%= ref.poster %>" alt="<%= ref.name %>">
+              <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+            </div>
+            <h3 class="text-xl font-semibold text-primary-black mt-5 mb-3"><%= ref.name %></h3>
+            <p class="text-primary-gray text-base"><%= ref.desc %></p>
+        </li>
+        <% }); %>
+      </ul>
+    </section>
+    <section class="container-2 my-[130px] relative">
+      <h2 class="up-title up-title_svg">Услуги</h2>
+      <img class="absolute left-0 bottom-0 w-[calc(50%-40px)] mobile:relative mobile:w-full" src="<%=require('@src/images/_dr/test-laser.png')%>" alt="лазерная и плазменная резка металла">
+      <ul class="list-uslugi ">
+        <% uslugiList.map((u)=> { %>
+        <li class="list-uslugi__item list-uslugi__link group ">
+            <%= u.name %>
+        </li>
+        <% }); %>
+        <li class="list-uslugi__item">
+          <a class="list-uslugi__link group " href="/uslugi/">
+            Подробнее про услуги
+            <svg class="shrink-0 transition-all duration-500 ease-out group-hover:fill-primary-red" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="35.5" y="0.5" width="35" height="35" rx="2.5" transform="rotate(90 35.5 0.5)" stroke="#CD2C2C"/>
+              <path class="fill-primary-red transition-all duration-500 ease-out origin-center group-hover:-rotate-45 group-hover:fill-primary-white" d="M20.206 12.7957C20.0955 12.6927 20.0068 12.5685 19.9453 12.4305C19.8838 12.2925 19.8508 12.1436 19.8481 11.9925C19.8454 11.8414 19.8732 11.6914 19.9298 11.5513C19.9864 11.4112 20.0706 11.284 20.1774 11.1772C20.2843 11.0703 20.4115 10.9861 20.5516 10.9295C20.6917 10.873 20.8417 10.8452 20.9928 10.8478C21.1438 10.8505 21.2928 10.8836 21.4308 10.945C21.5688 11.0065 21.693 11.0952 21.796 11.2057L27.796 17.2057C28.0067 17.4167 28.125 17.7026 28.125 18.0007C28.125 18.2988 28.0067 18.5848 27.796 18.7957L21.796 24.7957C21.693 24.9062 21.5688 24.9949 21.4308 25.0564C21.2928 25.1179 21.1438 25.1509 20.9928 25.1536C20.8417 25.1563 20.6917 25.1285 20.5516 25.0719C20.4115 25.0153 20.2843 24.9311 20.1774 24.8243C20.0706 24.7174 19.9864 24.5902 19.9298 24.4501C19.8732 24.31 19.8454 24.16 19.8481 24.0089C19.8508 23.8579 19.8838 23.7089 19.9453 23.5709C20.0068 23.4329 20.0955 23.3087 20.206 23.2057L24.286 19.1257L9.75099 19.1257C9.45262 19.1257 9.16647 19.0072 8.95549 18.7962C8.74452 18.5852 8.62599 18.2991 8.62599 18.0007C8.62599 17.7023 8.74452 17.4162 8.95549 17.2052C9.16647 16.9942 9.45262 16.8757 9.75099 16.8757L24.286 16.8757L20.206 12.7957Z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!--
+      <section class="container-2">
+        <div>
+          <h2 class="up-title up-title_svg">Наши преимущества</h2>
+          <p class="text-3xl font-bold max-w-[777px] h-full text-primary-black">Мы предлагаем Вам <span class="text-primary-red">широкий выбор</span> комплектующих для теплообменного оборудования по <span class="text-primary-red">доступным</span> ценам.</p>
+        </div>
+        <ul class="list-adv row-span-2">
+          <li class="list-adv__item">Полностью российское производство</li>
+          <li class="list-adv__item">Оптимизация конструкции под требования заказчика</li>
+          <li class="list-adv__item">Инженерная поддержка в течение всего цикла жизни теплообменника</li>
+          <li class="list-adv__item">Короткий срок выполнения заявок</li>
+        </ul>
+      </section>
+    -->
+    <%= include('@src/insets/form-section-test.html',{title: false}) %>
+  </main>
+  <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'main'}) %>
+  <% if (isDevServer) { %>
+    <div class="fixed top-10 right-10 bg-primary-gray rounded p-5">
+      <% sandboxlinks.map((i)=> { %>
+        <a class="block my-2" href="<%= i.link %>"><%= i.name %></a>
+      <% }) %>
+    </div>
+  <% } %>
+</body>
+</html>

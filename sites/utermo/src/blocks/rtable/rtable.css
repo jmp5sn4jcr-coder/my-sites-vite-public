@@ -1,0 +1,78 @@
+/* таблички в инфо статьях спецификации */
+.rtable {
+  font-size: 18px;
+  text-align: center;
+  margin: 10px 0;
+  border-collapse: collapse;
+  color: var(--theme-text-color);
+}
+
+.rtable caption {
+  font-weight: 200;
+  text-align: right;
+  padding: 10px 0;
+}
+
+.rtable__accent {
+  background: #5c5c5c;
+  font-size: 12px;
+}
+
+.rtable td {
+  padding: 8px 8px;
+  border: 2px solid #3b3b3b;
+}
+/*
+.rtable tr:first-child td:first-child {
+  background: #ff5e3a;
+  font-size: 12px;
+  letter-spacing: .05em;
+  font-weight: 600;
+  padding: 10px;
+}
+*/
+.rtable th {
+  background: #b0b0b0;
+  border: 2px solid var(--bg-darker-color);
+  color: #252525;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: .05em;
+
+  padding: 10px 20px;
+}
+
+@media screen and (max-width: 1025px) {
+  .rtable th {
+    font-weight: 600;
+    font-size: var(--p-size-small);
+    padding: 2px;
+  }
+}
+
+/*
+.rtable tr td:first-child {
+  background: #353535;
+  font-size: 12px;
+}
+*/
+/*
+.rtable tr:first-child {
+
+  background: #ff5e3a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px;
+}
+*/
+
+.rtable tr:nth-child(n+2n+1) {
+  background: #353535;
+  font-size: 12px;
+}
+
+@media screen and (max-width: 1280px) {
+  .rtable {
+    font-size: 12px;
+  }
+}

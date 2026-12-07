@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= productData.link_path %>"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+    <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+    <main class="">
+      <div class="all-sect grid grid-cols-2 laptop:grid-cols-1">
+        <div class="flex flex-col <%= !productData.drawingsGalleryIds ? 'grid-rows-2' : '' %> items-start grid-flow-col relative mt-0 mb-20">
+          <!--Блок 1-->
+          <div class="h-[50vh] border-r w-full  border-primary-gray px-[var(--aside-width)] pt-[var(--aside-width)] laptop:h-auto mobile:border-none">
+             <div class="breadcrumbs">
+              <a class="breadcrumbs__link" href="/">Главная</a>
+              <a class="breadcrumbs__link" href="/<%= productData.categoryPath %>/"><%= categoryInfo.categoryName %></a>
+              <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= productData.link_path %>"><%= productData.h1_sm %></a>
+            </div>
+            <h1 class="title-section text-5xl mb-5 font-semibold">
+              <%= productData.h1_sm %>
+            </h1>
+            <p class="text-lg max-w-3xl mobile:text-base">
+              <%= generateProductDesc(categoryInfo, productData) %>
+            </p>
+
+            <!--Картинка для мобильного-->
+            <% if (productData.resized_path_main_mini) {%>
+              <img class="hidden mobile:block w-full mx-auto" src="<%= canonicalURL %>/<%= productData.resized_path_main_mini%>" alt="<%= productData.h1 %>">
+            <% } %>
+
+            <!-- Кнопка заказа -->
+            <% if (productData.price) { %>
+              <div class="mt-12 flex pc:mt-10 mvpc:mt-8 olpc:mt-6 laptop:mt-8 mobile:mt-6">
+                <div class=" w-1/2 mr-4">
+                  <button class="cart-button ui-button">В корзину</button>
+                  <a class="cart-link text-primary-gray block" href="/cart/">Перейти в корзину</a>
+                </div>
+                <div class="cart-main-control">
+
+                </div>
+              </div>
+            <% } %>
+          </div>
+
+          <div class="hidden laptop:block border-b border-primary-gray items-center h-[50vh]">
+            <% if (productData.main_img_id  ) {%>
+              <img class="w-1/2 block mx-auto" src="<%= canonicalURL %>/<%= productData.resized_path_main_mini %>" alt="<%= productData.alt_main %>">
+            <% } %>
+          </div>
+
+          <!--Блок 2 ЧЕРТЕЖИ если есть-->
+          <% if (productData.drawingsGalleryIds) { %>
+            <div class="border-r border-t border-primary-gray bg-blue-100 mobile:border-none">
+              <h2 class="text-3xl laptop:text-2xl col-span-3 font-fr font-medium pl-[var(--aside-width)] py-6 self-start">Чертежи</h2>
+              <ul class="grid grid-cols-3 gap-0  pl-[var(--aside-width)] laptop:grid-cols-2 mobile:grid-cols-1">
+                <% productData.drawingsGalleryIds?.map((dId) => { %>
+                  <li class="p-3">
+                     <!-- <h3><%= drawings[dId].ruName %></h3>
+                     <h3 class="font-fr mb-2 mt-8">Заголовок чертежа</h3>-->
+                    <figure class="product-draw popup-image-item drawfig my-3">
+                      <img src="<%= isDevServer ? `${canonicalURL}` : ''%>/<%= drawings[dId].slugifyPngFile_watermark %>" class="w-full" alt="" data-pdf="<%= isDevServer ? `${canonicalURL}` : ''%>/<%= drawings[dId].slugifyPdfFile_watermark %>">
+                    </figure>
+                    <a class="flex gap-2 font-fr"  target="_blank" href="<%= isDevServer ? `${canonicalURL}` : ''%>/<%= drawings[dId].slugifyPdfFile_watermark %>">
+                      Скачать чертеж
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 stroke-blue-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                      </svg>
+                    </a>
+                  </li>
+                <% }) %>
+              </ul>
+            </div>
+          <% } %>
+          <div class="grid grid-cols-3 w-full border-t border-primary-gray">
+            <h2 class="text-3xl laptop:text-2xl col-span-3 font-fr font-medium pl-[var(--aside-width)] pb-6 pt-[calc(var(--aside-width)*2)] border-l border-r border-b self-start border-primary-gray laptop:border-r-0 laptop:border-b">Характеристики</h2>
+            <ul class="col-span-3 flex flex-col border-l border-r self-start border-primary-gray font-fr">
+              <%  charsSequence.map((i, index)=> { if (productData[i]) { %>
+                <li class="border-b grid grid-cols-3 border-primary-gray p-3 justify-between text-base">
+                  <span class="pl-[var(--aside-width)]">[ <%= index+1 %> ]</span>
+                  <h3 class="text-lg font-medium"><%= charsTitleDict[i] %></h3>
+                  <p class="basis-24 w-full text-center font-['Inter'] text-sm"><%= productData[i] %> <%= charsMeasureDict[i] || '' %></p>
+                </li>
+              <% }}) %>
+            </ul>
+          </div>
+        </div>
+        <div class="self-start h-screen mobile:hidden">
+          <div class="sticky-trigger ">
+            <div class="border-b border-primary-gray flex items-center h-[50vh]">
+              <% if (productData.resized_path_main_page  ) {%>
+                <img class="w-1/2 block mx-auto" src="<%= canonicalURL %>/<%= productData.resized_path_main_page %>" alt="<%= productData.alt_main %>">
+              <% } %>
+            </div>
+            <div class="h-[50vh] flex items-center">
+              <% if (productData.resized_path_razrez_page ) {%>
+                <img class="w-1/2 block mx-auto" src="<%= canonicalURL %>/<%= productData.resized_path_razrez_page %>" alt="<%= productData.alt_razrez %>">
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% if (gallery.filter(i => i.consumersIds.includes('gallery') && i.consumersIds.includes(productData.categoryTextId)).length ) { %>
+        <section class="py-16 px-[var(--aside-width)]"> <!--ВНИМАНИЕ КОСТЫЛЬ-->
+          <h2 class="text-4xl font-fr  mvpc:text-3xl laptop:text-2xl font-medium text-mary-primary mb-8">Фотографии изготовленных <%= categoryInfo.catRoditelniiPadezhName %></h2>
+          <div class="container-4 gap-5 gap-y-10">
+            <% gallery.filter(i => i.consumersIds.includes('gallery') && i.consumersIds.includes(productData.categoryTextId)).map((i)=> { %>
+              <div>
+                <figure class="aspect-[16/9] overflow-hidden rounded relative">
+                  <img class="h-full w-auto object-contain object-left" src="<%= i.fileName %>">
+                </figure>
+                <!-- <figcaption class="block mt-3 text-base text-primary-white uppercase"><%= i.title %></figcaption> -->
+              </div>
+            <% }) %>
+          </div>
+        </section>
+      <% } %>
+      <% if (productData.introai) { %>
+        <section class="content content-ai [&_p_strong]:block [&_p_strong]:mb-2  mb-10 py-16">
+          <h2 class="title-section title-section_sm"><%= productData.h1 %></h2>
+          <div class="text-base mt-8 max-w-[990px] text-primary-darkbg ">
+            <%=  markdown.toHTML(productData.introai) %>
+          </div>
+        </section>
+      <% } %>
+    </main>
+    <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+      </div>
+    </div>
+     <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    <div class="cursor cursor-large">
+      <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#003049"><path d="M446.67-278.67h66.66V-444h165.34v-66.67H513.33V-676h-66.66v165.33H281.33V-444h165.34v165.33ZM479.73-80Q397-80 324-111.5 251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480v318.67q0 33.55-23.89 57.44T798.67-80H479.73Zm.27-66.67q139.58 0 236.46-96.87 96.87-96.88 96.87-236.46t-96.87-236.46Q619.58-813.33 480-813.33t-236.46 96.87Q146.67-619.58 146.67-480t96.87 236.46q96.88 96.87 236.46 96.87Zm0-330.66Z"/></svg>
+    </div>
+    <div class="cursor cursor--small"></div>
+    <% if (productData.price) { %>
+      <script id="item-data" type="application/json">
+        <%= JSON.stringify(productData) %>
+      </script>
+    <% }%>
+    <template id="product-card-template">
+      <div class="product-card flex bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 pc:rounded-lg mvpc:rounded-md">
+          <div class="flex items-center gap-2 p-4">
+            <button class="cart-btn-minus w-8 h-8 bg-primary-lightgray rounded-md flex items-center justify-center
+                           hover:bg-gray-200 transition-colors pc:w-7 pc:h-7 mvpc:w-6 mvpc:h-6">
+              <span class="text-primary-black text-lg pc:text-base mvpc:text-sm">-</span>
+            </button>
+
+            <input type="text" class="cart-quantity w-12 h-8 border border-primary-lightgray rounded-md text-center
+                                      text-primary-black pc:w-10 pc:h-7 mvpc:w-8 mvpc:h-6 mvpc:text-sm" value="1">
+
+            <button class="cart-btn-plus w-8 h-8 bg-primary-lightgray rounded-md flex items-center justify-center
+                          hover:bg-gray-200 transition-colors pc:w-7 pc:h-7 mvpc:w-6 mvpc:h-6">
+              <span class="text-primary-black text-lg pc:text-base mvpc:text-sm">+</span>
+            </button>
+          </div>
+      </div>
+    </template>
+  </body>
+</html>

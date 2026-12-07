@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пластины теплообменника <%= name %> <%= steel_mark_array.map((p,i)=>` ${p}`) %> толщиной <%= thinkness_array.map(t=>` ${t} мм`) %></title>
+    <link rel="icon" href="https://www.dromotron.ru/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <div class="breadcrumbs">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link" href="<%= ROUTES.kompls %>">Комплектующие к теплообменникам</a>
+        <a class="breadcrumbs__link" href="<%= ROUTES.kompls_plates %>">Прайс на теплообменные пластины</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.kompls_plates %><%= categoryTextId %>/"><%= name %></a>
+      </div>
+      <h1 class="up-title up-title_svg up-title_h1 mb-10 mt-2">Пластины для теплообменников <%= name %></h1>
+
+      <div class="">
+        <h2 class="up-title mb-5 w-full up-title_svg">Исполнения пластин <%= name %></h2>
+        <ul class="grid grid-cols-5 gap-2">
+          <% images.map((i)=> { %>
+            <li class="flex flex-col p-6 bg-white relative group">
+              <img class="basis-96 min-h-0 object-contain object-center w-full mx-auto transition-all duration-500 group-hover:scale-150" src="<%= isDevServer ? 'https://www.dromotron.ru' : '' %>/api-images/plates/<%= i.filename %>" alt="Пластина <%= name %> <%= i.pattern %> <%= i.holes %>">
+              <h3 class="">Пластина <%= name %> <%= i.pattern %> <%= i.holes %></h3>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+      <section class="mb-10 mt-20">
+        <h2 class="up-title mb-5 w-full up-title_svg">Номенклатура теплообменных пластин  <%= name %></h2>
+        <div class="overflow-x-auto">
+          <%= include('@src/templates/table.html',{tableData: platesDataForSubcat, d:dictDataObj}) %>
+        </div>
+        <p class="my-4 text-lg">Прайс-лист на теплообменные пластины будет пополнятся. Запросить полный прайс сейчас можно по email: <a class="text-primary-red" href="mailto:info@dromotron.ru">info@dromotron.ru</a></p>
+      </section>
+      <%= include('@src/insets/form-section-test.html',{title: "Предоставим КП на пластины для теплообменников"}) %>
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

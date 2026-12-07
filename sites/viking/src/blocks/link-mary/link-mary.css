@@ -1,0 +1,36 @@
+.link-mary {
+  background: var(--blueaccopacity-color) url("../../images/svg-elems/bg-card-mp2.svg") right center no-repeat;
+  @apply relative transition-all bg-mary-blueaccopacity p-8  max-w-[444px] rounded-2xl;
+}
+
+.link-mary:hover {
+  @apply bg-mary-lightred;
+}
+
+.link-mary__text {
+  @apply relative block;
+}
+
+.link-mary__title {
+
+}
+.link-mary__desc {
+  @apply text-[--secondary-color] text-base;
+}
+/*
+.link-mary__text::after {
+  content: '';
+  opacity: 0;
+  transition: all .5s ease-in;
+  background-image: url(../../images/svg-elems/arrow-up-right.svg);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+.link-mary:hover .link-mary__text::after {
+  opacity: 1;
+}*/

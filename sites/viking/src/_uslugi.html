@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+    <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+    <main class="relative">
+      <div class="breadcrumbs ml-[var(--aside-width)] mt-32">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.uslugi %>">Услуги</a>
+      </div>
+      <h2 class="title-page content font-semibold mb-0 ">Услуги по металлообработке</h2>
+      <ul class="even:*:bg-blue-50">
+        <% uslugi.map((u, index)=> { %>
+          <li class="px-[var(--aside-width)] py-[calc(2*var(--aside-width))]">
+            <h2 class="title-section max-w-6xl"><%= index+1 %>. <%= u.name %></h2>
+            <div class="grid grid-cols-6 laptop:grid-cols-1 laptop:*:col-span-1">
+              <p></p>
+              <div class="col-span-2">
+                <figure class="figure figure_mate w-[calc(100%-40px)] ">
+                  <img class="object-cover w-full h-full object-center" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%>/api-images/uslugi/<%=u.images[0]%>" alt="<%= `${u.name}-фото-1` %>">
+                </figure>
+                <% if (u.images.length>2) { %>
+                <div class="grid grid-cols-3 mt-5">
+                  <% u.images.map((ui) => { %>
+                  <figure class="figure figure_mate w-[calc(100%-40px)] ">
+                    <img class="object-cover w-full h-full object-center" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%>/api-images/uslugi/<%=ui%>" alt="<%= `${u.name}-фото-1` %>">
+                  </figure>
+                  <% }) %>
+                </div>
+                <% } %>
+              </div>
+              <div class="col-span-2 [&_p]:mb-2 text-lg">
+                <% if (u.descMD) { %>
+                  <%= markdown.toHTML(u.descMD) %>
+                <% } %>
+              </div>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+      Предоставим предложение в максимально короткие сроки, а так же изготовим в короткие и реальные сроки. При необходимости окрасим изделие.
+
+      Производство находится в г. Барнаул (Алтайский край).
+
+      Свяжитесь с нами. Мы предоставим Вам коммерческое предложение с расчетом стоимости, сроками изготовления и условиями доставки.
+    </main>
+
+    <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+
+    <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

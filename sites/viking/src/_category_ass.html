@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= categoryData.linkPath %>/"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+    <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+    <main>
+      <div class="all-sect grid grid-cols-2 laptop:grid-cols-1">
+        <div class="flex flex-col items-start grid-flow-col relative mt-0">
+          <!--Блок 1-->
+          <div class="w-full  pl-[var(--aside-width)] pt-[calc(var(--aside-width))] laptop:h-auto laptop:pb-32">
+            <div class="breadcrumbs">
+              <a class="breadcrumbs__link" href="/">Главная</a>
+              <a class="breadcrumbs__link breadcrumbs__link_type_here" href="/<%= categoryData.linkPath %>/"><%= categoryData.categoryName %></a>
+            </div>
+            <h1 class="title-section font-semibold ">
+              Производство емкостей <br>для ассенизаторских машин
+            </h1>
+            <div class="">
+              <p class="text-xl mt-4">
+                Мы изготавливаем емкости для сбора, транспортировки и временного хранения жидких бытовых и промышленных отходов.
+                Оборудование разрабатывается индивидуально под конкретное шасси и условия эксплуатации.
+                Инженеры компании просчитывают геометрию, объем и толщину стенок, чтобы
+                добиться максимальной полезной вместительности без потери маневренности машины.
+              </p>
+
+              <h2 class="text-2xl font-medium font-fr text-mary-primary mb-2 mt-4">Стандартный модельный ряд по объему:</h2>
+
+              <ul class="flex flex-col gap-1 list list-disc list-inside">
+                <li>Для MAN / КАМАЗ - 18 м³, 20 м³, 22 м³ (трехосные исполнения).</li>
+                <li>Для ЗИЛ - 8 м³, 10 м³, 12 м³.</li>
+                <li>Для ГАЗель / Валдай - 3,6 м³, 4,0 м³, 5,0 м³ (также возможны варианты свыше 5 м³ по запросу).</li>
+              </ul>
+
+              <h2 class="text-2xl font-medium font-fr text-mary-primary mb-2 mt-4">Конструктивные параметры (выбор заказчика):</h2>
+              <ul class="flex flex-col gap-1 list list-disc list-inside">
+                <li>Толщина листового металла: 5, 6, 8 или 12 мм (зависит от плотности перевозимой среды).</li>
+                <li>Наличие конусных ног для устойчивой установки на площадке.</li>
+                <li>Волнорез - гасит динамические удары жидкости при движении, повышает устойчивость авто.</li>
+                <li>Парапеты под всасывающий шланг - упрощают подключение и фиксацию рукава.</li>
+                <li>Люк-лаз для проведения внутренней мойки и технического обслуживания.</li>
+                <li>Патрубок подачи (для слива/забора) - конфигурируется под вашу насосную группу.</li>
+                <li>Полнопроходной кран Ду100 (или другого диаметра по требованию).</li>
+                <li>Усилительные кольца жесткости (с указанием количества) - предотвращают деформацию корпуса при вакуумировании.</li>
+              </ul>
+
+              <h2 class="text-2xl font-medium font-fr text-mary-primary mb-2 mt-4">Рама и покраска:</h2>
+              <p>Ширина рамы рассчитывается индивидуально под посадочные места вашего автомобиля. Внешнее покрытие - грунт-эмаль по металлу (цвет выбирает заказчик), либо покрытие по умолчанию в заводском исполнении.</p>
+              <p>Все сварные соединения проходят контроль на герметичность. Емкость комплектуется заглушками, фланцами и крепежом. Срок изготовления обсуждается при согласовании чертежей. Свяжитесь с нами для заполнения опросного листа и точного расчета стоимости.</p>
+
+            </div>
+          </div>
+        </div>
+        <div class="flex">
+          <%  if (categoryData.resized_path_main_page) { %>
+            <img
+              class="main-category-img w-1/2 block mx-auto my-auto"
+              <%= categoryData.resized_path_razrez_page ? `data-hover="${canonicalURL}/${categoryData.resized_path_razrez_page}"` : '' %>
+              src="<%= canonicalURL %>/<%= categoryData.resized_path_main_page %>" alt="<%= categoryData.categoryName %>"
+            >
+          <% } %>
+        </div>
+      </div>
+
+      <% let filteredGall = galleryVikingSpecified.filter( i => i.collection_text_id === "assenizatory") %>
+      <% let filteredGallModif = galleryVikingSpecified.filter( i => i.collection_text_id === "assenizayoryRenders") %>
+      <% let assenizayory12m = galleryVikingSpecified.filter( i => i.collection_text_id === "assenizayory12m") %>
+      <% let assenizayoryOtkid = galleryVikingSpecified.filter( i => i.collection_text_id === "assenizayoryOtkid") %>
+
+      <% let partCount = Math.floor( filteredGall.length / 4 ) %>
+
+      <section>
+        <h2 class="text-4xl mt-16 content font-semibold mb-5 text-primary-prblue font-fr">Каталог цистерн для ассенизаторов</h2>
+        <ul class="content grid grid-cols-3 gap-10 my-8">
+          <li>
+            <div>
+              <h3 class="text-2xl font-semibold text-primary-prblue">MAN / Камаз</h3>
+              <ul class="text-xl gap-5">
+                <li>18 м³</li>
+                <li>20 м³</li>
+                <li>22 м³</li>
+              </ul>
+
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 class="text-2xl font-semibold text-primary-prblue">Газель / Валдай</h3>
+              <ul class="text-xl gap-5">
+                <li>3,6 м³</li>
+                <li>4 м³</li>
+                <li>5 м³</li>
+                <li>более 5 м³</li>
+              </ul>
+
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 class="text-2xl font-semibold text-primary-prblue">Зил</h3>
+              <ul class="text-xl gap-5">
+                <li>8 м³</li>
+                <li>10 м³</li>
+                <li>12 м³</li>
+              </ul>
+
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="my-20">
+        <h2 class="text-4xl mt-16 content font-semibold mb-5 text-primary-prblue font-fr">Модификации цистерн</h2>
+        <ul class="content grid grid-cols-5 olpc:grid-cols-3 laptop:grid-cols-2 mobile:grid-cols-1 gap-x-5 gap-y-8">
+          <% filteredGallModif.map((i)=> { %>
+            <li class="cisterna-card">
+              <img class="w-full" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" alt="<%= i.title %>">
+              <p><%= i.title %> </p>
+            </li>
+          <% }) %>
+        </ul>
+        <ul class="content mt-10 grid grid-cols-5 olpc:grid-cols-3 laptop:grid-cols-2 mobile:grid-cols-1 gap-x-5 gap-y-8">
+          <% assenizayory12m.map((i)=> { %>
+            <li class="cisterna-card">
+              <img class="w-full" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" alt="<%= i.title %>">
+              <p><%= i.title %> </p>
+            </li>
+          <% }) %>
+        </ul>
+        <ul class="content mt-10 grid grid-cols-5 olpc:grid-cols-3 laptop:grid-cols-2 mobile:grid-cols-1 gap-x-5 gap-y-8">
+          <% assenizayoryOtkid.map((i)=> { %>
+            <li class="cisterna-card">
+              <img class="w-full" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" alt="<%= i.title %>">
+              <p><%= i.title %> </p>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+
+      <section class="content py-16 mb-8"> <!--ВНИМАНИЕ КОСТЫЛЬ-->
+        <h2 class="text-4xl font-semibold mb-5 text-primary-prblue font-fr">Фото изготовленных цистерн</h2>
+        <div class="grid grid-cols-4 gap-5 olpc:grid-cols-3 laptop:grid-cols-2 mobile:grid-cols-1">
+          <div class="flex flex-col gap-5">
+            <% filteredGall.slice(0, partCount).map((i)=> { %>
+            <img class="rounded-2xl popup-image-item cursor-zoom-in hover:opacity-75" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" data-src="https://www.rezervuar22.ru/<%= i.original_path %>" alt="<%= i.title %>">
+            <% }) %>
+          </div>
+          <div class="flex flex-col gap-5 mobile:hidden">
+            <% filteredGall.slice(partCount, partCount*2).map((i)=> { %>
+              <img class="rounded-2xl popup-image-item cursor-zoom-in hover:opacity-75" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" data-src="https://www.rezervuar22.ru/<%= i.original_path %>" alt="<%= i.title %>">
+            <% }) %>
+          </div>
+          <div class="flex flex-col gap-5 laptop:hidden">
+            <% filteredGall.slice(partCount*2, partCount*3 + 2).map((i)=> { %>
+              <img class="rounded-2xl popup-image-item cursor-zoom-in hover:opacity-75" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" data-src="https://www.rezervuar22.ru/<%= i.original_path %>" alt="<%= i.title %>">
+            <% }) %>
+          </div>
+          <div class="flex flex-col gap-5 olpc:hidden">
+            <% filteredGall.slice(partCount*3 + 2, filteredGall.length).map((i)=> { %>
+              <img class="rounded-2xl popup-image-item cursor-zoom-in hover:opacity-75" src="https://www.rezervuar22.ru/<%= i.resized_path_mini %>" data-src="https://www.rezervuar22.ru/<%= i.original_path %>" alt="<%= i.title %>">
+            <% }) %>
+          </div>
+        </div>
+
+      </section>
+
+
+
+    </main>
+    <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+
+   </div>
+  </div>
+  <!--POPUPS-->
+  <%= include('./insets/popups/popup-image.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

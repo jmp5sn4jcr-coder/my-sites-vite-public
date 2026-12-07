@@ -1,0 +1,11 @@
+.title-section {
+  @apply text-6xl mvpc:text-5xl font-fr font-medium mt-8 mb-8 text-primary-prblue mvpc:text-[52px] mobile:text-3xl mobilesm:text-2xl;
+}
+
+.title-section_sm {
+  @apply text-4xl olpc:text-3xl laptop:text-2xl;
+}
+
+.title-section_white {
+  color: rgb(255, 255, 255);
+}

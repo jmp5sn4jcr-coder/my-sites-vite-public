@@ -1,0 +1,106 @@
+
+
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/root/root.css";
+@import "../styles/fonts.css";
+
+
+/*Спаны*/
+@import "../blocks/utermo/span/span.css";
+@import "../blocks/link-beauty/link-beauty.css";
+
+@import "./bem.css";
+
+@import "../blocks/utermo/header/header.css";
+@import "../blocks/utermo/header/__logo-link-container/header__logo-link-container.css";
+@import "../blocks/utermo/header/__logo-img/header__logo-img.css";
+@import "../blocks/utermo/header/__nav-side/header__nav-side.css";
+
+@import "../blocks/utermo/nav/nav.css";
+@import "../blocks/utermo/nav/__menu-list/nav__menu-list.css";
+@import "../blocks/utermo/nav/__menu-list-item/nav__menu-list-item.css";
+@import "../blocks/utermo/nav/__link/nav__link.css";
+
+@import "../blocks/utermo/section-title/section-title.css";
+@import "../blocks/utermo/section-title/_white/section-title_white.css";
+@import "../blocks/utermo/section-title/_gray/section-title_gray.css";
+@import "../blocks/utermo/section-subtitle/section-subtitle.css";
+
+@import "../blocks/utermo/docspage/docspage.css";
+
+@import "../blocks/utermo/nav/nav.css";
+@import "../blocks/utermo/burton/burton.css";
+
+@import "../blocks/utermo/burton/_nolp/burton_nolp.css"; /*фон + затемнение*/
+
+@import "../blocks/utermo/burton/__title/burton__title.css";
+@import "../blocks/utermo/burton/__tag/burton__tag.css";
+
+@import "../blocks/utermo/burton/__title/_nolp/burton__title_nolp.css"; /*оранжевый 50px*/
+@import "../blocks/utermo/burton/__title/_sm/burton__title_sm.css";
+@import "../blocks/utermo/burton/__subtitle/burton__subtitle.css";
+@import "../blocks/utermo/burton/__info/burton__info.css";
+
+
+@import "../blocks/utermo/burton/__breadcrumbs/burton__breadcrumbs.css";
+@import "../blocks/utermo/burton/__breadcrumbs-link/burton__breadcrumbs-link.css";
+
+
+
+@import "../blocks/utermo/aside/aside.css";
+
+@import "../blocks/utermo/uwrapper/uwrapper.css";
+
+@import "../blocks/utermo/withexamples/withexamples.css";
+@import "../blocks/utermo/listchoices/listchoices.css";
+@import "../blocks/rtable/rtable.css";
+@import "../blocks/utermo/form-search/form-search.css";
+
+
+/**/
+
+@import "./arecs.css";
+
+
+
+@import "../blocks/utermo/section-subtitle/section-subtitle.css";
+
+
+@import "../blocks/utermo/viewdoc-section/viewdoc-section.css";
+@import "../blocks/utermo/viewdoc/viewdoc.css";
+
+
+@import "../blocks/utermo/schemeitem/schemeitem.css";
+
+/*----------------------------------------------------------------------*/
+@import "../blocks/utermo/apps/apps.css";
+@import "../blocks/utermo/apps/__card/apps__card.css";
+@import "../blocks/utermo/apps/__dynamic-section/apps__dynamic-section.css";
+@import "../blocks/utermo/apps/__more-container/apps__more-container.css";
+@import "../blocks/utermo/apps/__more-button/apps__more-button.css";
+@import "../blocks/utermo/card/card.css";
+@import "../blocks/utermo/card/_type_row/card_type_row.css";
+@import "../blocks/utermo/card/_withlinkwrapper/card_withlinkwrapper.css";
+@import "../blocks/utermo/card/__title/card__title.css";
+@import "../blocks/utermo/card/__image-container/card__image-container.css";
+@import "../blocks/utermo/card/__image/card__image.css";
+@import "../blocks/utermo/card/__description/card__description.css";
+
+/*----------------------------------------------------------------------*/
+
+@import "../blocks/utermo/upf/upf.css";
+@import "../blocks/utermo/upf/__title/upf__title.css";
+@import "../blocks/utermo/upf/__slogan/upf__slogan.css";
+@import "../blocks/utermo/upf/__contact/upf__contact.css";
+@import "../blocks/utermo/upf/__form/upf__form.css";
+
+@import "../blocks/utermo/form/form.css";
+@import "../blocks/utermo/form/__input/form__input.css";
+@import "../blocks/utermo/form/__input-error/form__input-error.css";
+@import "../blocks/utermo/form/__field/form__field.css";
+@import "../blocks/utermo/form/__submit-button/form__submit-button.css";
+
+
+@import "../blocks/utermo/ufooter/ufooter.css";
+@import "../blocks/utermo/ufooter/__action-link/ufooter__action-link.css";
+

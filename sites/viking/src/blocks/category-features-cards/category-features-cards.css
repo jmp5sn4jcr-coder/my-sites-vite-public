@@ -1,0 +1,50 @@
+.category-features-cards {
+  @apply grid grid-cols-4 gap-5 laptop:grid-cols-2 mt-16;
+}
+
+.category-features-card {
+  @apply relative w-full bg-[--blueaccopacity-color] rounded-3xl overflow-hidden;
+}
+
+.category-features-card__wrapper {
+  padding-top: 100%;
+}
+
+.category-features-card__header {
+  @apply w-full absolute top-0 left-0 p-8 laptop:p-2;
+}
+
+.category-features-card__title {
+  @apply text-lg text-[--blueacc-color] uppercase font-medium mb-3 olpc:text-base;
+}
+
+.category-features-card__desc {
+  @apply text-lg leading-snug text-[--secondary-color] font-medium mb-3;
+}
+
+.category-features-card__img{
+  position: absolute;
+  width: 70%;
+  bottom: -10%;
+  right: -10%;
+}
+/*
+.category-features-card:nth-child(1) .category-features-card__img {
+  bottom: -65px;
+  right: -79px;
+}
+
+.category-features-card:nth-child(2) .category-features-card__img {
+  bottom: -64px;
+  right: -54px;
+}
+
+.category-features-card:nth-child(3) .category-features-card__img {
+  bottom: -10px;
+  right: -38px;
+}
+*/
+.category-features-card:nth-child(4) .category-features-card__img {
+  width: 65%;
+}
+

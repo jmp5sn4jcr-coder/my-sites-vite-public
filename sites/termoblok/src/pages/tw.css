@@ -1,5 +1,5 @@
 /* Tailwind 4: тема, брейкпоинты и источники сайта — в tailwind/termoblok.css */
-@import "../../../../tailwind/termoblok.css";
+@import "../../tailwind/termoblok.css";
 
 /* Как в v3: preflight → базовые стили → компоненты → утилиты → остальное, без каскадных слоёв
    (иначе CSS сайта вне слоя перебивает утилиты) */

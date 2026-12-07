@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <h1 class="up-title up-title_svg mb-10 bg-primary-lightgray">Опросные листы для подбора пищевого теплообменника</h1>
+
+      <ul class="container-4 gap-10 items-start mt-10 olpc:*:col-start-1">
+        <li class="col-span-3 relative">
+          <h3 class="up-title up-title_svg mb-10">Для молока</h3>
+          <img class="max-w-full" src="<%=require('@src/images/_dr/dr-food-mol.png')%>" alt="пластинчатые теплообменника для молока пищевые">
+          <div class="absolute top-20 right-0 w-1/4 mobile:relative mobile:top-0 mobile:w-full">
+            <h4 class="up-title up-title_svg text-2xl before:w-2 before:h-2">Скачайте опросные листы</h4>
+            <ul class="">
+              <% oprosFiles.filter(i=> i.sphere==="moloko").map((list)=> { %>
+                <li>
+                  <a class="block py-4 text-base border-b border-primary-black" href="/files/<%= list.fileName%>"><%= list.name %></a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+        </li>
+        <li class="col-span-3 relative">
+          <h3 class="up-title up-title_svg mb-10">Для пива и сусла</h3>
+          <img class="max-w-full" src="<%=require('@src/images/_dr/dr-food-piv.png')%>" alt="пластинчатые теплообменника для пива сусла дрожжевых напитков пищевые">
+          <div class="absolute top-20 right-0 w-1/4 mobile:relative mobile:top-0 mobile:w-full">
+            <h4 class="up-title up-title_svg text-2xl before:w-2 before:h-2">Скачайте опросные листы</h4>
+            <ul class="">
+              <% oprosFiles.filter(i=> i.sphere==="piv").map((list)=> { %>
+                <li>
+                  <a class="block py-4 text-base border-b border-primary-black" href="/files/<%= list.fileName%>"><%= list.name %></a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+        </li>
+        <li class="col-span-3 relative">
+          <h3 class="up-title up-title_svg mb-10">Для вина и соков</h3>
+          <img class="max-w-full" src="<%=require('@src/images/_dr/food_op_vin.png')%>" alt="пластинчатые теплообменника для вина и соков пищевые">
+          <div class="absolute top-20 right-0 w-1/4 mobile:relative mobile:top-0 mobile:w-full">
+            <h4 class="up-title up-title_svg text-2xl before:w-2 before:h-2">Скачайте опросные листы</h4>
+            <ul class="">
+              <% oprosFiles.filter(i=> i.sphere==="vino").map((list)=> { %>
+                <li>
+                  <a class="block py-4 text-base border-b border-primary-black" href="/files/<%= list.fileName%>"><%= list.name %></a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+        </li>
+
+      </ul>
+
+
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

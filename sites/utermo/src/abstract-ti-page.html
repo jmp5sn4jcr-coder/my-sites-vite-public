@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%=include('./inner-google.html')%>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link href="https://www.utermo.ru/<%= page.filename %>"  rel="canonical" />
+  </head>
+  <body class="page">
+    <%=include('./inner-metrika.html')%>
+    <header>
+      <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+    </header>
+    <main style="position: relative;">
+      <section class="" style="position: sticky; top: 0;">
+        <div class="container-4 content">
+          <div class="heatex__info col-span-3">
+            <h2 class="title-page text-maincolor"><%= heading%></h2>
+            <p class="text-lg text-primary-white mvpc:text-base max-w-5xl "><%= heading%> – подключения патрубков: <% du.forEach(du => {%>
+              ДУ<%-du%>
+              <%})%>
+              <%=description%>.
+            </p>
+             <!--<div style="display: flex; max-width:298px; visibility: hidden;">
+              <h3 class="mini-title-intro mini-title-intro_big"><span class="mini-title-intro__span mini-title-intro__span_big">3D</span> модели</h3>
+              <ul class="bem__list" style="padding: 5px 0;">
+                <li><a class="to-info-secret__3dlink bem__link bem__link_download-right bem__link_color_theme link-beauty" href="https://disk.yandex.ru/d/mtNAQpiGo9Wrew" target="_blank">IGES & DWG</a></li>
+                <li><a class="to-info-secret__3dlink bem__link bem__link_download-right link-beauty" style="visibility: hidden;" href="#">BIM</a></li>
+              </ul>
+             <img src="/src/images/svg-elems/buto_3d.svg" style="max-width: 298px;">
+            </div>-->
+          </div>
+          <figure>
+            <img class="heatex__image heatex__image" src="https://www.utermo.ru/<%=tialias%>" alt="Аппарат теплообменный пластинчатый разборный <%= heading%>">
+          </figure>
+        </div>
+      </section>
+
+      <section class="khan khan_page_heatex" style="z-index: 33; position: relative; background-color: #252525; overflow: hidden;">
+        <div class="content py-10">
+          <h2 class="h3 text-twtheme-gray mb-8">Чертеж пластинчатого теплообменника <%= heading%></h2>
+          <!--<p class="khan__quote khan__quote_page_heatex">
+            Чертеж пластинчатого теплообменника <%= heading%> поможет разобраться в типоразмерах нашего модельного ряда, который отличается от других производителей.
+            При необходимости в 3D моделях определенного формата, Вы всегда можете обратиться к нашим инженерам.
+            Также размеры теплообменника указываются в документе "Технические данные", который идет вместе с коммерческим предложением (расчётом теплообменного аппарата).
+          </p>-->
+          <div class="pto-draw">
+            <div class="khan__book-container khan__book-container_page_heatex pto-draw__drawimg" >
+              <img style="width: 100%" src="<%= '/src/images/drawings/'+ drawalias %>" class="khan__book-pic khan__book-pic_page_heatex" alt="Чертеж пластинчатого теплообменника <%= heading%>"/>
+            </div>
+            <div class="pto-draw__links">
+              <a class="bem__link bem__link_download bem__link_bgright" href="/documents/oprosnyy-list-dlya-podbora-teploobmennika.doc" download>Скачать опросный лист</a>
+              <a class="bem__link bem__link_download bem__link_bgright" style="margin-top:10px;" href="/documents/utermo-catalog-to.pdf" download>Скачать каталог</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false, bg: 'dark'}, page: 'main'}) %>
+    </main>
+    <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </body>
+</html>

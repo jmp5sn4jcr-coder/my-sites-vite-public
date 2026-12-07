@@ -1,0 +1,14 @@
+.raschet-form__textarea {
+  background: #1f1f1f;
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+  flex-basis: 100%;
+  justify-content: space-between;
+}
+
+@media screen and (max-width: 768px) {
+  .raschet-form__textarea {
+    margin-left: 0;
+  }
+}

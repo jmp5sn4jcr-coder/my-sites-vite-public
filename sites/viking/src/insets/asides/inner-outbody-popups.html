@@ -1,0 +1,107 @@
+
+<!--Всплывающее меню-->
+<div class="popup popup-menu bg-blue-50">
+  <div class="popup__container flex flex-col justify-between w-full p-[var(--aside-width)] relative">
+    <button class="popup-button-close absolute top-10 right-10 w-6 h-6">
+      <svg class="stroke-primary-prred" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <img class="w-1/2 mt-3" src="../../images/text-logo.svg" alt="Производитель резервуаров Викинг">
+    <nav class="flex flex-col w-full border-t border-r border-l border-primary-gray *:border-b *:border-primary-gray">
+      <a class="popup__navlink" href="/">Главная</a>
+      <div class="dropdown popup__navlink">
+        <input type="checkbox" class="dropdown__checkbox" id="menu-checkbox">
+        <label class="dropdown__label" for="menu-checkbox">Продукция</label>
+        <ul class="dropdown__list">
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.rgs %>">Резервуары РГС</a></li>
+          <!--
+            <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.rgsp %>">Горизонтальные РГСП подземные</a></li>
+            <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.rgsd %>">Горизонтальные РГСД двустенные</a></li>
+          -->
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.rvs %>">Резервуары вертикальные</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.ep_i_epp %>">Емкости ЕП и ЕПП</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.shablony %>">Шаблоны</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.ciklony %>">Циклоны</a></li>
+          <li class="dropdown__list-item"><a class="popup__navlink popup__navlink_sub" href="<%= ROUTES.ilososy %>">Цистерны для ассенизатора</a></li>
+        </ul>
+      </div>
+      <a class="popup__navlink" href="<%= ROUTES.uslugi %>">Услуги</a>
+      <a class="popup__navlink" href="/nashi-otgruzki/">Галерея</a>
+      <a class="popup__navlink" href="<%= ROUTES.about %>">О компании</a>
+      <a class="popup__navlink" href="<%= ROUTES.contacts %>">Контакты</a>
+    </nav>
+    <!--
+    <div class="popup__menu">
+      <a class="popup__navlink popup__navlink_dop" href="/equipment-selection">Рассчитать теплообменник</a>
+      <a class="popup__navlink popup__navlink_dop" href="/catalog">Каталог</a>
+    </div>
+    -->
+  </div>
+</div>
+
+
+<!--Product Popup-->
+<div class="popup popup-product bg-blue-50">
+  <div class="popup-container w-full flex justify-center overflow-y-auto relative">
+    <button class="popup-button-close absolute top-10 right-10 w-8 h-8 transition-all hover:rotate-90">
+      <svg class="stroke-primary-prred" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="h-full py-10">
+        <img class="popup-image" alt="картинка под загрузку" src="../../images/text-logo-big.svg">
+        <p class="popup-image-description"></p>
+        <a class="popup-docpdf-link uppercase font-fr text-3xl my-6 link-beauty flex" href="#">Смотреть документ PDF</a>
+    </div>
+  </div>
+</div>
+
+<!--MainPopupWithForm-->
+<div class="popup popup-with-form">
+  <div class="popup-container bg-white ml-auto w-1/2 border-l border-primary-lightgray box-content overflow-y-auto relative">
+
+    <div class="h-full py-10">
+      <div class="flex w-full justify-between px-[var(--aside-width)] mb-4">
+        <h3 class="popup-heading title-section title-section_sm my-0">Отправить заявку на расчёт</h3>
+        <button class="popup-button-close w-8 h-8 transition-all hover:rotate-90">
+          <svg class="stroke-primary-prred" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-mary-secondary px-[var(--aside-width)]">Заполните форму и ожидайте звонка в течение 5 минут</p>
+        <form class="form-in-popup flex flex-col p-[var(--aside-width)]" novalidate>
+        <div class="flex flex-col justify-between mt-[10vh]">
+                <label class="form__field basis-full mb-4">
+                <h4 class="form__label-title">Как к Вам обращаться?</h4>
+                <input class="form__input form__input_up raschet-bem__input_type_flex" placeholder="Ваше имя или организация" type="text" name="name" id="name-input" required minlength="1">
+                <span class="form__input-error name-input-error"></span>
+                </label>
+                <label class="form__field basis-full  mb-4">
+                <!--<span class="form__label-title block mobile:hidden">Ваш телефон</span>
+                <span class="form__label-title hidden mobile:block">Телефон</span>-->
+                <h4 class="form__label-title">Ваш телефон?</h4>
+                <input placeholder="Телефон" type="tel" name="tel" id="tel-input" class="form__input form__input_up raschet-bem__input_type_flex" required minlength="1">
+                <span class="form__input-error tel-input-error"></span>
+                </label>
+                <label class="form__field basis-full mb-4">
+                <!--<span class="form__label-title block mobile:hidden">Email, куда отправить расчёт</span>
+                <span class="form__label-title hidden mobile:block">Email</span>-->
+                <h4 class="form__label-title">Email, куда отправить расчёт?</h4>
+                <input  placeholder="E-mail" type="email" name="email" id="email-input" class="form__input form__input_up raschet-bem__input_type_flex" required minlength="1">
+                <span class="form__input-error email-input-error"></span>
+                </label>
+            </div>
+            <div class="mt-8 w-full flex-1 flex flex-col">
+                <label class="form__field form__field_type_textarea flex-1">
+                  <h4 class="form__label-title">Расскажите подробнее про вашу задачу</h4>
+                  <textarea class="popup-textarea-input form__input form__input_up form__input_type_textarea " placeholder="Опишите Вашу задачу" name="comment" id="comment-pto-free-input"></textarea>
+                  <span class="form__input-error comment-pto-free-input-error"></span>
+                </label>
+                <button class="ui-button form__submit-button" type="submit">Отправить</button>
+            </div>
+          </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,242 @@
+.burtonnc {
+  position: relative;
+  height: 70vh;
+  max-width: calc(100% - var(--aside-width));
+  overflow: hidden;
+  display: flex;
+
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.burtonnc_page_index {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: flex-start;
+  height: 85vh;
+}
+
+.burtonnc::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(../../../images/1mary/bg-header.png);
+  background-size: cover;
+  animation: pulse 5s ease-in-out infinite alternate;
+
+  z-index: 1;
+}
+
+@media screen and (max-width: 1025px) {
+  .burtonnc::before {
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+.burtonnc::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2f2f2f;
+  opacity: .5;
+
+  z-index: 2;
+}
+
+.burtonnc_pto {
+
+}
+
+.burtonnc__pto-fig-bg {
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  z-index: 3;
+  margin: 0;
+  display: flex;
+}
+
+@media screen and (max-width: 1281px) {
+  .burtonnc__pto-fig-bg {
+    left: -25%;
+    width: 150%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .burtonnc__pto-fig-bg {
+    left: -20%;
+    width: 250%;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+.burtonnc__content {
+  padding: 45px 0 0 var(--aside-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 4;
+}
+
+
+
+@media screen and (max-width: 768px) {
+  .burtonnc__content {
+    padding: 45px 0 0 0;
+    max-width: calc(100% - var(--aside-width));
+    margin: 0 auto;
+  }
+}
+
+.burtonnc__content_page_pto {
+  flex-direction: row;
+}
+.burtonnc__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.burtonnc__info_pto {
+  flex-basis: 980px;
+}
+
+@media screen and (max-width: 1621px) {
+  .burtonnc__info_pto {
+    flex-basis: 821px;
+  }
+}
+
+@media screen and (max-width: 1441px) {
+  .burtonnc__info_pto {
+    flex-basis: 701px;
+  }
+}
+
+.burtonnc__title {
+  font-size: 64px;
+  position: relative;
+  color: var(--theme-text-color);
+  font-weight: 600;
+}
+
+.burtonnc__title_page_main {
+  font-size: 56px;
+}
+
+@media screen and (max-width: 1441px) {
+  .burtonnc__title {
+    font-size: 52px;
+  }
+}
+
+.burtonnc__action-block {
+  position: relative;
+}
+
+.burtonnc__action-block_page_btp {
+  padding: 15px 10px 10px 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.burtonnc__action-block_page_btp::before {
+  content: '';
+
+  background-color: var(--bg-color);
+  height: 100%;
+  position: absolute;
+  transform: skewX(45deg);
+  right: -80px;
+  bottom: -2px;
+  width: calc(100% + 3*var(--aside-width));
+  z-index: -1;
+}
+
+@media screen and (max-width: 1281px) {
+  .burtonnc__action-block_page_btp::before {
+    width: calc(100% + 190px);
+  }
+}
+/*
+.burtonnc__action-block_page_btp::after {
+  content: '';
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  right: calc(2px - var(--aside-width));
+  position: absolute;
+  width: var(--aside-width);
+  height: calc(100% + 1px);
+  background-image: url(../../../images/ut/btp-burton.svg);
+  background-position: bottom;
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+*/
+.burtonnc__action-button {
+  display: inline-flex;
+}
+
+.burtonnc__action-button_type_link {
+  text-decoration: none;
+
+}
+
+.burtonnc__image-container {
+  flex-basis: 800px;
+  position: relative;
+  display: flex;
+  flex-shrink: 2;
+  margin-right: 20px;
+}
+
+
+@media screen and (max-width: 768px) {
+  .burtonnc__image-container {
+    display: none;
+  }
+}
+
+.burtonnc__image {
+  max-width: 262px;
+  margin: auto;
+  width: 100%;
+  z-index: 1;
+}
+
+@media screen and (max-width: 1025px) {
+  .burtonnc {
+    max-width: 100%;
+  }
+
+  .burtonnc__info_pto {
+    flex-basis: 586px;
+  }
+  .burtonnc__title {
+    font-size: 32px;
+  }
+}

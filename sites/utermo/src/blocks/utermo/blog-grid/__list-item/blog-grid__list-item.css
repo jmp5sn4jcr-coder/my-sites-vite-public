@@ -1,0 +1,56 @@
+.blog-grid__list-item {
+  background-color: #323232;
+  border: 2px solid var(--bg-darker-color);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: all .3s ease-in;
+}
+
+.blog-grid__list-item_m {
+  grid-column: span 1;
+}
+
+.blog-grid__list-item_l {
+  grid-column: span 2;
+}
+
+.blog-grid__list-item_xl {
+  grid-column: span 3;
+}
+
+.blog-grid__list-item_white {
+  background-color: #e8e8e8;
+}
+
+
+
+/* HOVERS */
+/* Фон */
+.blog-grid__list-item:hover {
+  background-color: #3232329d;
+  background-color: var(--main-equivalent-color);
+}
+
+.blog-grid__list-item_white:hover {
+  background-color: #e8e8e89d;
+}
+
+
+
+.blog-grid__list-item:hover .blog-grid__title {
+
+  /*color: var(--theme-main-color);*/
+}
+
+.blog-grid__list-item:hover .blog-grid__description {
+  /*color: var(--theme-main-color);*/
+}
+
+@media screen and (max-width: 768px) {
+  .blog-grid__list-item_xl {
+    grid-column: span 2;
+  }
+}

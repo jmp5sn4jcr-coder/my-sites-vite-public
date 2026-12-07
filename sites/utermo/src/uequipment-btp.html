@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <header>
+    <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  </header>
+  <!--<hr style="height: 1px;
+        border: 0; border-top: 1px solid var(--theme-dark-gray-color);
+        margin: 1em 0; padding: 0;">-->
+  <main>
+    <section class="content docspage docspage_equip">
+    <div class="docspage__content">
+    <h1 class="h3 text-maincolor">Расчёт блочного теплового пункта</h1>
+    <form class="pr-5 pb-5 mt-16 laptop:pr-0" method="post" action="#" id="formRaschetBtp" name="formRaschetStatic" novalidate>
+        <!--<div class="flex justify-between p-5 items-center laptop:items-stretch laptop:flex-col" >
+          <h3 class="h5 text-maincolor mt-10 mb-3">Потери давления в тепловом пункте</h3>
+        </div>-->
+        <div class="flex justify-between [&>*]:basis-[calc(50%-10px)] [&>*]:mb-3 laptop:flex-col [&>*]:laptop:basis-full">
+          <label class="form__field">
+            <span class="form__label-title block mobile:hidden">Потери в бар.</span>
+            <span class="form__label-title hidden mobile:block">Потери давления на входе</span>
+            <input data-alias="Потери давления" style="min-width: 270px; margin-right: 20px;" type="text"  name="temperature_of_the_heated_in" id="poteri-input" class="form__input raschet-bem__input_type_flex" minlength="1">
+            <span class="form__input-error poteri-input-error"></span>
+          </label>
+          <label class="form__field">
+            <span class="form__label-title block mobile:hidden">Мощность</span>
+            <span class="form__label-title hidden mobile:block">Мощность</span>
+            <input style="min-width: 270px; margin-right: 20px;" type="text" name="temperature_of_the_heated_in" id="moshnost-btp-input" class="form__input raschet-bem__input_type_flex" minlength="1">
+            <span class="form__input-error moshnost-btp-input-error"></span>
+          </label>
+        </div>
+        <h3 class="h5 text-twtheme-gray mt-10 mb-3">Какие тепловые узлы необходмы в составе теплового пункта?</h3>
+          <div class="raschet-form__checkboxes">
+            <label>
+              <input class="form__input checkbox__input" type="checkbox" name="uzel" id="is-uvuu-input" value="uvuu" data-aliasob="Узел ввода">
+              <span class="checkbox__span">Узел ввода</span>
+              <span class="form__input-error is-uvuu-input-error"></span>
+            </label>
+            <label>
+              <input class="form__input checkbox__input" type="checkbox" name="uzel" id="is-so-nez-input" value="so-nez" data-aliasob="Узел отопления независимый">
+              <span class="checkbox__span">СО независимая</span>
+              <span class="form__input-error is-so-nez-input-error"></span>
+            </label>
+            <label>
+              <input class="form__input checkbox__input" type="checkbox" name="uzel" id="is-so-zav-input" value="so-zav" data-aliasob="Узел отопления зависимый">
+              <span class="checkbox__span">СО зависимая</span>
+              <span class="form__input-error is-so-zav-input-error"></span>
+            </label>
+            <label>
+              <input class="form__input checkbox__input" type="checkbox" name="uzel" id="is-gvs-odn-input" value="gvs-odn" data-aliasob="Узел ГВС одноступенчатый">
+              <span class="checkbox__span">ГВС одноступенчатая</span>
+              <span class="form__input-error is-gvs-odn-input-error"></span>
+            </label>
+            <label>
+              <input class="form__input checkbox__input" type="checkbox" name="uzel" id="is-gvs-two-step-input" value="gvs-two-step" data-aliasob="Узел ГВС двухступенчатый">
+              <span class="checkbox__span">ГВС двухступенчатая</span>
+              <span class="form__input-error is-gvs-two-step-input-error"></span>
+            </label>
+        </div>
+        <div>
+          <h3 class="h5 text-maincolor mt-10 mb-3">Укажите Ваши данные</h3>
+          <div class="flex justify-between [&>*]:basis-[calc(50%-10px)] [&>*]:mb-3 mb-6 laptop:flex-col [&>*]:laptop:basis-full">
+            <label class="form__field">
+              <span class="form__label-title block mobile:hidden">Ваш Город</span>
+              <span class="form__label-title hidden mobile:block">Ваш Город</span>
+              <input style="min-width: 170px;" type="text" name="temperature_of_the_heated_in" id="gorod-btp-input" class="form__input raschet-bem__input_type_flex" minlength="1">
+              <span class="form__input-error gorod-btp-input-error"></span>
+            </label>
+            <label class="form__field">
+              <span class="form__label-title block mobile:hidden">Как к Вам можно обращаться?</span>
+              <span class="form__label-title hidden mobile:block">Ваше имя или организация</span>
+              <input type="text" name="nameof" id="name-input" class="form__input raschet-bem__input_type_flex" required minlength="1">
+              <span class="form__input-error name-input-error"></span>
+            </label>
+          </div>
+          <div class="flex justify-between [&>*]:basis-[calc(50%-10px)] [&>*]:mb-3 laptop:flex-col [&>*]:laptop:basis-full">
+            <label class="form__field">
+              <span class="form__label-title block mobile:hidden">Email, куда отправить расчёт</span>
+              <span class="form__label-title hidden mobile:block">Email</span>
+              <input type="email" name="emailof" id="email-input" class="form__input raschet-bem__input_type_flex" required minlength="1">
+              <span class="form__input-error email-input-error"></span>
+            </label>
+            <label class="form__field">
+              <span class="form__label-title block mobile:hidden">Ваш телефон</span>
+              <span class="form__label-title hidden mobile:block">Ваш телефон</span>
+              <input type="tel" name="telof" id="tel-input" class="form__input raschet-bem__input_type_flex" required minlength="1">
+              <span class="form__input-error tel-input-error"></span>
+            </label>
+          </div>
+          <div class="mt-3">
+            <label class="form__field">
+              <span class="form__label-title">Опишите Вашу задачу</span>
+              <textarea placeholder="Опишите Вашу задачу" name="comment-free" id="comment-btp-free-input"  class="form__input basis-[190px]" minlength="1"></textarea>
+              <span class="form__input-error comment-btp-free-input-error"></span>
+            </label>
+            <button class="form__submit-button ui-button mt-8" type="submit">Отправить</button>
+          </div>
+        </div>
+      </form>
+
+      </div>
+      <div class="docspage__aside docspage__aside_equip">
+        <h2 class="recomendations__heading">Также Вы можете</h2>
+        <ul class="listchoices listchoices_column" style="position: sticky; top:10px;">
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_active listchoices__list-item_column">
+            <a class="listchoices__link" href="/documents/oprosnyy-list-dlya-btp-teplovogo-punkta.docx">Скачать опросный лист для подбора БТП</a>
+          </li>
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_active listchoices__list-item_column">
+            <a class="listchoices__link " href="/blochnye-teplovye-punkty/proektirovshchikam/">Смотреть пример расчёта теплового пункта</a>
+          </li>
+          <li class="listchoices__list-item listchoices__list-item_type_link listchoices__list-item_active listchoices__list-item_column">
+            <a class="listchoices__link " href="/raschet-i-podbor-teploobmennika/">Рассчитать пластинчатый теплообменник</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="scheme-description">
+      <div class="content ">
+        <h2 class="h4 text-white max-w-[1100px]">Что из себя представляет готовый расчёт блочного тепплового пункта?</h2>
+        <p class="text-psize text-twtheme-white max-w-[1000px] my-10">
+          Подбор БТП «Ютермо» производится в соответствии с СП124.13330.2012 «Тепловые сети» и СП 41<span>-</span>101<span>-</span>95
+          «Проектирование тепловых пунктов».При подборе учитываются особые пожелания, например: изготовление БТП наружного применения (в контейнере); размещение в
+          ограниченном по площади помещении, используя нестандартное оборудование в блоках; изготовление БТП с использованием
+          трубопроводов только из нержавеющей стали и т.д.
+        </p>
+        <h3 class="bem__subtitle scheme-description__subtitle mt-2">Как быстро мы подберем Вам тепловой пункт?</h3>
+        <p class="text-psize text-twtheme-white max-w-[600px] my-8">В течение <span class="span-600 span-color-brand">1-2 дней</span> мы подберем тепловой пункт под Ваши требования. Используя в проекте наше решение, Вы экономите время, затраченное на проект.
+          Освободившееся время можете использовать с пользой для себя. Например, почитать книгу или обыграть коллегу в
+          настольный теннис ;)
+        </p>
+      </div>
+  </section>
+</main>
+<!--FOOTER-->
+<%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: false}, page: 'main'}) %>
+ <!--Менюшка и други вспл окна-->
+ <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+</body>
+</html>

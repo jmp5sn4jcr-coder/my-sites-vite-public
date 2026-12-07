@@ -1,0 +1,20 @@
+@reference "@site-tailwind";
+
+@import "../blocks/recomendations/recomendations.css";
+@import "../blocks/recomendations/__heading/recomendations__heading.css";
+@import "../blocks/recomendations/__list/recomendations__list.css";
+@import "../blocks/recomendations/__list-item/recomendations__list-item.css";
+
+@import "../blocks/recomendation/recomendation.css";
+@import "../blocks/recomendation/__link-wrapper/recomendation__link-wrapper.css";
+
+@import "../blocks/recomendation/__leftimage/recomendation__leftimage.css";
+@import "../blocks/recomendation/__img/recomendation__img.css";
+
+@import "../blocks/recomendation/__text-content/recomendation__text-content.css";
+
+@import "../blocks/recomendation/__title/recomendation__title.css";
+@import "../blocks/recomendation/__predesc/recomendation__predesc.css";
+@import "../blocks/recomendation/__readmore/recomendation__readmore.css";
+
+@import "../blocks/utermo/article/article.css";

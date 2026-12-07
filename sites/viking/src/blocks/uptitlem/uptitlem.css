@@ -1,0 +1,11 @@
+.uptitlem {
+  @apply self-start justify-self-start mb-8 inline-flex text-[--blueacc-color] text-base uppercase font-medium px-3 py-[7px] bg-[--blueaccopacity-color] rounded-[18px];
+}
+
+.uptitlem_white {
+  @apply bg-white;
+}
+
+.uptitlem_bg_no_opacity {
+  @apply bg-[#e5eefa];
+}

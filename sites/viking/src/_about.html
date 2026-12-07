@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-white">
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+    <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+    <main class="relative mt-10 mb-20">
+
+      <div class="mbreadcrumbs content">
+        <a class="mbreadcrumbs__link" href="/">Главная</a>
+        <a class="mbreadcrumbs__link mbreadcrumbs__link_type_here" href="<%= ROUTES.about %>">О компании</a>
+      </div>
+
+      <section class="pt-20 pb-10 rounded-[60px] bg-[--blueaccopacity-color]">
+        <div class="content">
+          <h2 class="uptitlem bg-white">Продукция</h2>
+          <p class="section-title">Мы не ограничиваемся стандартными решениями</p>
+          <p class="section-subtitle">Подберём материал и конструкцию под ваши задачи, будь то хранение агрессивных сред или питьевой воды</p>
+        </div>
+        <div class="content mt-16 grid grid-cols-3 gap-10 olpc:grid-cols-2 laptop:grid-cols-1">
+          <% aboutCats.map((c)=> { %>
+            <%= include('./templates/card-category.html',{obj: {...c, className: "product-mcard_full"}, isDevServer}) %>
+          <% }) %>
+        </div>
+
+      </section>
+      <section class="content my-36 bg-motiv rounded-[60px] p-20 py-24 grid grid-cols-2 mvpc:grid-cols-2 mobile:grid-cols-1 mobile:*:col-span-1">
+        <div>
+          <p class="paragraph-title text-white max-w-[664px]">
+            Почему клиенты выбирают ёмкости, произведённые в ООО «ВИКИНГ»?
+          </p>
+          <button class="ui-button ui-button_white mt-12 popup-callback-button" data-ctatext="Отправить заявку на расчёт резервуара">Запросить расчёт</button>
+        </div>
+        <div>
+          <ul class="text-white flex flex-col gap-5 text-3xl">
+            <li>Устойчивость к коррозии и химикатам</li>
+            <li>Абсолютная непроницаемость</li>
+            <li>Изготовлены из высококачественной углеродистой и низколегированной стали</li>
+            <li>Пластичность и устойчивость к механическим деформациям</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <section class="content container-3 items-stretch">
+        <div class="flex flex-col justify-between">
+          <h1 class="uptitlem">Этапы производства</h1>
+          <div class="small-cta">
+            <h2 class="small-cta__title">Остались вопросы?</h2>
+            <p class="small-cta__subtitle">Свяжитесь с нами — проконсультируем по чертежам, материалам и цене вашего заказа</p>
+            <button class="ui-button">Оставить заявку</button>
+          </div>
+        </div>
+
+        <div class="col-span-2">
+          <h2 class="section-title section-title_mw870">Прозрачный процесс производства от заявки до отгрузки</h2>
+          <p class="section-subtitle">Вы всегда понимаете, на каком этапе находится ваш заказ. Мы не тратим ваше время на лишние согласования и жёстко соблюдаем оговорённые сроки изготовления.</p>
+          <ul class="mt-16">
+            <% aboutItems.map((i)=> { %>
+              <li class="py-4 border-t border-[#d9d9d9]">
+                <h3 class="text-[--text-primary-color] text-4xl font-medium mb-4"><%= i.title %></h3>
+                <p class="text-[--secondary-color] text-lg"><%= i.subtitle %></p>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </section>
+
+
+
+
+    </main>
+    <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+    <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

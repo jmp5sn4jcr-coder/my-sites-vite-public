@@ -1,0 +1,122 @@
+@import "../../../../shared/vendor/styles/normalize.css";
+@import "../blocks/_root/root.css";
+@import "../styles/fonts.css";
+
+@import "../blocks/leftnav/leftnav.css";
+@import "../blocks/formquiz/formquiz.css";
+
+@import "../blocks/header/header.css";
+
+/* перенесенное из tw css */
+@import "../blocks/_oldmy/title-page/title-page.css";
+@import "../blocks/_oldmy/title-section/title-section.css";
+@import "../blocks/_oldmy/up-title/up-title.css";
+@import "../blocks/_oldmy/upsubtitle/upsubtitle.css";
+
+@import "../blocks/_layouts/content/content.css";
+@import "../blocks/_layouts/container-2/container-2.css";
+@import "../blocks/_layouts/container-4/container-4.css";
+@import "../blocks/_layouts/container-12/container-12.css";
+
+
+@import "../blocks/section-title/section-title.css";
+@import "../blocks/section-subtitle/section-subtitle.css";
+@import "../blocks/section-paragraph-title/section-paragraph-title.css";
+
+/*новое редизайн июнь 2026*/
+@import "../blocks/link-mary/link-mary.css";
+@import "../blocks/product-mcard/product-mcard.css";
+@import "../blocks/popular-card/popular-card.css";
+@import "../blocks/link-beauty/link-beauty.css";
+@import "../blocks/nav/nav.css";
+@import "../blocks/hero/hero.css";
+
+@import "../blocks/bg-motiv/bg-motiv.css";
+@import "../blocks/ui-button/ui-button.css";
+@import "../blocks/uptitlem/uptitlem.css";
+
+
+@import "../blocks/highliter/highliter.css";
+@import "../blocks/list-adv/list-adv.css";
+@import "../blocks/list-uslugi/list-uslugi.css";
+@import "../blocks/form/form.css";
+
+@import "../blocks/breadcrumbs/breadcrumbs.css";
+
+@import "../blocks/popupmenu/popupmenu.css";
+
+@import "../blocks/figure/figure.css";
+
+@import "../blocks/animatecss/_base.css";
+@import "../blocks/animatecss/_vars.css";
+@import "../blocks/animatecss/fading_entrances/fadeInRight.css";
+@import "../blocks/animatecss/fading_entrances/fadeInBottomLeft.css";
+@import "../blocks/animatecss/fading_entrances/fadeInBottomRight.css";
+@import "../blocks/animatecss/fading_entrances/fadeIn.css";
+
+.comparisonSection {
+  position: relative;
+  padding-bottom: 56.25%; /* to maintain aspect ratio (responsive!) */
+}
+
+@media screen and (max-width:768px) {
+  .comparisonSection {
+    padding-bottom: 150%;
+  }
+}
+.comparisonImage {
+  width: 100%;
+  height: 100%;
+}
+.afterImage {
+  position: absolute;
+  overflow: hidden;
+  top: 0;
+  transform: translate(100%, 0px);
+}
+.afterImage img {
+  transform: translate(-100%, 0px);
+}
+.comparisonImage img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+
+}
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+
+.animate-me {
+  perspective: 500px;
+}
+
+.container-spt {
+
+}
+
+/* 2 класса для бегущего наложения на абзац на главной*/
+.linemasc {
+  @apply bg-black origin-left;
+}
+
+.linex {
+  @apply whitespace-nowrap text-[--text-primary-color];
+}
+
+/* заголовок в описании товара отданный после перезаписывания */
+.content-ai p p strong {
+  @apply block mb-2;
+}
+
+
+
+
+.cisterna-card {
+  @apply p-4 bg-[--blueaccopacity-color] rounded-2xl;
+}

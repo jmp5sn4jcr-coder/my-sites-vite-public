@@ -1,0 +1,15 @@
+.popular-card2 {
+  @apply  relative flex bg-[--blueaccopacity-color] p-10 mb-6 rounded-3xl border border-[--blueacc-color]
+}
+
+.popular-card2__title {
+  @apply font-medium text-3xl mb-4 text-[--blueacc-color];
+}
+
+.popular-card2__subtitle {
+  @apply text-base text-[--secondary-color] mb-auto;
+}
+
+.popular-card2__link-button {
+  @apply rounded p-3 border border-[--blueacc-color] bg-white;
+}

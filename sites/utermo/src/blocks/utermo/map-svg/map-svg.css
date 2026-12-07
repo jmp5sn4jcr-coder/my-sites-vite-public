@@ -1,0 +1,18 @@
+.map-svg {
+
+}
+
+
+.mapelactive {
+  /*fill: var(--theme-main-color);*/
+  stroke: var(--theme-main-color);
+  transition: all .5s linear;
+  cursor: pointer;
+}
+
+.mapelactive:hover {
+  opacity: .9;
+  stroke: #c4c4c4;
+  stroke-width: 1px;
+
+}

@@ -1,0 +1,19 @@
+/*
+
+form__field - label, в котором заголовок, input и сообщение об ошибке
+
+*/
+
+:root {
+  --padding-input-x :22px;
+}
+
+
+@media screen and (max-width: 768px) {
+  :root {
+    --padding-input-x: 18px;
+  }
+}
+.form {
+
+}

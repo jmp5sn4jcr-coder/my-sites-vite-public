@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <%=include('./inner-google.html')%>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+</head>
+<body class="page">
+  <%=include('./inner-metrika.html')%>
+  <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
+  <main class="content">
+    <h1 class="section-title section-title_page_scheme">Контакты</h1>
+    <!--<div style="display: flex;">-->
+      <div style="max-width: 1420px;">
+        <div class="cnt" >
+          <div class="cnt__contact-block">
+            <h3 class="cnt-heading" style="background-color: var(--bg-color); position: relative; bottom: .5em;">Телефоны</h3>
+            <ul class="bem__list cnt__paragraph">
+              <li><a href="tel:88007000958" class="bem__link link-beauty">8 800 700-09-58</a></li>
+              <li><a href="tel:+79054067576" class="bem__link link-beauty">+7 (905) 406-75-76</a></li>
+            </ul>
+          </div>
+          <div  class="cnt__contact-block">
+            <h3 class="cnt-heading" style="background-color: var(--bg-color); position: relative; bottom: .5em;">E-mail</h3>
+            <a href="mailto:info@utermo.ru" class="bem__link cnt__paragraph link-beauty" style="font-size: var(--p-size);">info@utermo.ru</a>
+          </div>
+          <div  class="cnt__contact-block">
+            <h3 class="cnt-heading" style="background-color: var(--bg-color); position: relative; bottom: .5em;">Почтовый и юридический адрес</h3>
+            <p class="bem__paragraph cnt__paragraph"  style="max-width: 350px;">
+              г. Краснодар, ул. Зиповская 8, офис 302
+            </p>
+          </div>
+        </div>
+      </div>
+      <!--<div class="cnt" style="border: 1px solid #343434; padding-left: 20px; padding-bottom: 50px; display: inline-flex; flex-basis: 610px; margin-right: 15px;" >
+        <h3 class="cnt-heading" style="background-color: var(--bg-color); position: relative; bottom: .5em;">Реквизиты</h3>
+      </div>
+    </div>-->
+
+  </main>
+
+<!--FOOTER-->
+<%= include('./insets/_2025/inner-footer.html',{ROUTES: ROUTES, __:{isForm: true}, page: 'main'}) %>
+<!--Менюшка и други вспл окна-->
+<%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+
+</body>
+</html>

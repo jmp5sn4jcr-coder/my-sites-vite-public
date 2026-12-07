@@ -1,0 +1,10 @@
+.raschet-form__checkboxes {
+  display: flex;
+  margin: 1em 0;
+}
+
+@media screen and (max-width: 768px) {
+  .raschet-form__checkboxes {
+    flex-wrap: wrap;
+  }
+}

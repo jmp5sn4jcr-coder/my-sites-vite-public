@@ -1,0 +1,35 @@
+.info-section__link {
+  padding: 20px;
+  box-sizing: border-box;
+  font-size: var(--p-size-medium);
+}
+
+
+.info-section__link_bg {
+  background-color: var(--bg-color);
+}
+
+
+.info-section__link_checkbox {
+  border: 2px solid var(--bg-darker-color);
+  display: block;
+  font-size: var(--p-size);
+  background-color: #c4c4c4;
+  cursor: pointer;
+}
+
+.info-section__link_checkbox:hover {
+  color: var(--theme-main-color);
+}
+
+@media screen and (max-width: 1025px) {
+  .info-section__link {
+    font-size: var(--p-size-small);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .info-section__link_checkbox {
+    padding: 14px;
+  }
+}

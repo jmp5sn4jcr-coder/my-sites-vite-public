@@ -1,0 +1,10 @@
+.nav__mobile-icon {
+  background: #0054D11A;
+  align-self: start;
+  display: none;
+  border: none;
+  outline: none;
+
+  @apply pr-1 rounded-xl laptop:block;
+}
+

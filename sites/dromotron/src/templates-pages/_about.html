@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <%= require(`html-loader!@src/insets/counters/inner-google${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>"  rel="canonical" />
+  </head>
+  <body class="page bg-primary-lightgray">
+    <%= require(`html-loader!@src/insets/counters/inner-metrika${isDevServer ? '-dev-server' : ''}.html`).default %>
+    <header class="header__up py-8">
+        <%=include('@src/insets/asides/inner-header.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+    </header>
+    <main class="content relative mt-10 mb-20">
+      <div class="breadcrumbs">
+        <a class="breadcrumbs__link" href="/">Главная</a>
+        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="/<%= htmlWebpackPlugin.options.filename.split('index.html')[0] %>">О компании</a>
+      </div>
+      <h1 class="up-title up-title_svg up-title_h1 mt-2 bg-primary-lightgray">О производстве</h1>
+      <div class="container-2">
+        <div>
+          <h1 class="text-3xl font-bold mb-4">О компании "Дромотрон"</h1>
+          <p class="text-xl mb-8">
+            ООО "Дромотрон" — это производственная компания, специализирующаяся на изготовлении комплектующих для разборных пластинчатых теплообменников и пищевых пластинчатых теплообменников. Наш уникальный опыт и технологии позволяют нам обеспечивать высокое качество продукции и удовлетворять потребности самых требовательных клиентов.
+          </p>
+
+          <h2 class="text-2xl font-bold">Наши уникальные преимущества</h2>
+          <ul class="container-2 gap-5 text-lg leading-tight my-4">
+            <li>Большой и уникальный опыт сотрудников в производстве сложных деталей теплообменников и экспертном подборе теплообменных аппаратов.</li>
+            <li>Расположение производства на площадке, где можно обеспечить полный цикл производства теплообменников.</li>
+          </ul>
+
+          <h2 class="text-2xl font-bold my-4">Производим:</h2>
+          <ul class="gap-5 text-lg leading-tight list-inside list-disc max-w-[70%]">
+            <li>Комплектующие для теплообменников разборных пластинчатых (рамы, плиты, станины, облицовка из нержавеющей стали).</li>
+            <li>Пищевые пластинчатые теплообменники (одноступенчатые и многоступенчатые).</li>
+          </ul>
+
+        </div>
+
+        <div class="grid grid-cols-2 gap-5">
+          <img class="contrast-125" src="<%=require('@src/images/_dr/view1.png')%>" alt="фото цеха по производству коплектующих для теплообменников 1">
+          <img class="contrast-125" src="<%=require('@src/images/_dr/view2.png')%>" alt="фото цеха по производству коплектующих для теплообменников 2">
+          <img class="contrast-125" src="<%=require('@src/images/_dr/view3.png')%>" alt="фото цеха по производству коплектующих для теплообменников 3">
+          <img class="contrast-125" src="https://www.dromotron.ru/api-images/gallery/ai/page/gotovye-plity-dlya-teploobmennikov-pod-pokrasku.jpg" alt="фото цеха по производству коплектующих для теплообменников 4">
+        </div>
+      </div>
+      <h2 class="up-title up-title_svg mt-14 mb-10">Производство комплектующих для теплообменников</h2>
+      <ul class="container-4 items-start">
+        <% refs.filter(ref => ref.tags.includes('kompls')).map((ref)=> { %>
+          <li class="flex flex-col-reverse">
+            <h3 class="text-xl font-medium text-primary-black mt-5 mb-3"><%= ref.name %></h3>
+            <div class="w-full py-12 relative bg-white flex items-center justify-center ">
+              <img class="w-2/3 transition-all duration-200 group-hover:scale-110"  src="https://www.dromotron.ru/<%= ref.poster %>" alt="<%= ref.name %>">
+              <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+              <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+      <h2 class="up-title up-title_svg mb-10  mt-14">Производство пищевых пластинчатых теплообменников</h2>
+        <ul class="container-4 items-start">
+          <% refs.filter(ref => ref.tags.includes('pto')).map((ref)=> { %>
+            <li class="flex flex-col-reverse relative">
+              <h3 class="text-xl font-medium text-primary-black mt-5 mb-3"><%= ref.name %></h3>
+              <div class="w-full py-12 relative bg-white flex items-center justify-center ">
+                <img class="w-2/3 transition-all duration-200 group-hover:scale-110" src="https://www.dromotron.ru/<%= ref.poster %>" alt="<%= ref.name %>">
+                <figure class="highliter highliter_top-left"><div class="highliter__element"></div></figure>
+                <figure class="highliter highliter_bottom-right"><div class="highliter__element"></div></figure>
+                <figure class="highliter highliter_top-right"><div class="highliter__element"></div></figure>
+                <figure class="highliter highliter_bottom-left"><div class="highliter__element"></div></figure>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+    </main>
+    <%= include('@src/insets/asides/inner-footer.html',{ROUTES: ROUTES, page: 'notmain'}) %>
+  </body>
+</html>

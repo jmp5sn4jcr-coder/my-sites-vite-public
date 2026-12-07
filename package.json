@@ -17,6 +17,9 @@
     "dev:termoblok": "node scripts/site.mjs dev termoblok",
     "build:termoblok": "node scripts/site.mjs build termoblok",
     "preview:termoblok": "node scripts/site.mjs preview termoblok",
+    "dev:utermo": "node scripts/site.mjs dev utermo",
+    "build:utermo": "node scripts/site.mjs build utermo",
+    "preview:utermo": "node scripts/site.mjs preview utermo",
     "build:all": "node scripts/site.mjs build all"
   },
   "repository": {

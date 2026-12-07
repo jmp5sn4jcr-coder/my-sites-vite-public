@@ -1,0 +1,33 @@
+.mbreadcrumbs {
+  padding: 12px 0;
+  position: relative;
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mbreadcrumbs__link {
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.mbreadcrumbs__link::after {
+  content: '\00B7';
+  margin-left: 8px;
+  display: inline-flex;
+  text-decoration: none;
+  font-weight: 700;
+  color:  #0E1117;
+}
+
+.mbreadcrumbs__link_type_here {
+  color: #858FA3;
+}
+
+.mbreadcrumbs__link_type_here::after {
+  content: '';
+}

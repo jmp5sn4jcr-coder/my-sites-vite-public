@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page.title %></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
+  </head>
+  <body class="page">
+    <style>
+      .nav-button {
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .nav-button[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+      }
+
+      .nav-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    </style>
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
+    <header class="header header-up content">
+      <a href="/" class="header__logo"><img src="/src/images/header-logo-1.svg" class="header__logo-img" alt="Лого Ютермо"/></a>
+      <div class="header__right">
+        <%=include('./insets/asides/inner-header.html')%>
+      </div>
+    </header>
+    <main class="content">
+      <h1 class="title-page">Тестовая среда </h1>
+      <%= formHtml %>
+
+
+      <h2 class="subtitle">А это JS Квиз</h2>
+      <div id="quiz-container">
+        <div class="quiz-preloader border-[6px] border-opacity-80 border-orange rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-lighter mx-auto"></div>
+      </div>
+      <div class="flex">
+        <button id="prev-btn" class="nav-button quiz__nav-button mr-2" hidden>Назад</button>
+        <button id="next-btn" class="nav-button quiz__nav-button" hidden>Далее</button>
+      </div>
+    </main>
+
+    <!--Менюшка и други вспл окна-->
+    <%= include('./insets/_2025/inner-hidden-modals.html',{ROUTES: ROUTES, page: 'main'}) %>
+
+    <%=include('./insets/asides/inner-footer.html')%>
+
+    <!--Шаблон формы-->
+    <template class="form-big-template">
+      <%=include('./insets/big-form-template.html')%>
+    </template>
+  </body>
+</html>

@@ -79,7 +79,7 @@
 @import "../blocks/popup/_opened/popup_opened.css";
 @import "../blocks/popup/_darked/popup_darked.css";
 
-@import "../blocks/popup/__to-info/popup__to-info.css"; 
+@import "../blocks/popup/__to-info/popup__to-info.css";
 @import "../blocks/popup/__to-img/popup__to-img.css";
 @import "../blocks/popup/__to-baseurl/popup__to-baseurl.css";
 @import "../blocks/popup/__desc-container/popup__desc-container.css";
@@ -90,5 +90,9 @@
 
 
 
+@import "../blocks/mainmodels/mainmodels.css";
+@import "../blocks/timodels/timodels.css";
+
 @import "../blocks/raschet-bem/raschet-bem.css";
 @import "../blocks/sections/header-index/header-index.css";
+@import "../blocks/footer/footer.css";
