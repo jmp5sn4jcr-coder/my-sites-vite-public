@@ -1,0 +1,3 @@
+.fancy-card-active {
+    @apply border border-gray-300;
+}

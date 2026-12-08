@@ -1,6 +1,6 @@
 
 .section-title {
-  @apply mb-4 text-[54px] text-[--text-primary-color] font-medium max-w-[1490px] ;
+  @apply mb-4 text-[54px] text-(--text-primary-color) font-medium max-w-[1490px] ;
   letter-spacing: -0.04;
   line-height: 1.1;
 }

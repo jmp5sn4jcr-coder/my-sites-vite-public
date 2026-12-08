@@ -9,7 +9,7 @@
   <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
 </head>
 <body class="page">
-  <%=include('./inner-metrika.html')%>
+  <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
 
   <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, additional: additional, page: 'main'}) %>
 
@@ -18,7 +18,7 @@
 
     <h2 class="subtitle">А это JS Квиз</h2>
     <div id="quiz-container">
-      <div class="quiz-preloader border-[6px] border-opacity-80 border-maincolor rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-500 mx-auto"></div>
+      <div class="quiz-preloader border-[6px] border-maincolor/80 rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-500 mx-auto"></div>
     </div>
     <div class="flex">
       <button id="prev-btn" class="nav-button quiz__nav-button mr-2" hidden>Назад</button>

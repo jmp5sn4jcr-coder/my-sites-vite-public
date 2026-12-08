@@ -9,7 +9,7 @@
   <link href="<%= canonicalURL %>/<%= page.filename %>"  rel="canonical" />
 </head>
 <body class="page">
-  <%=include('./inner-metrika.html')%>
+  <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
   <header>
     <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
   </header>
@@ -35,10 +35,10 @@
         <ul class="list-none mt-6 grid grid-cols-4 gap-6 pt-2 pb-14 laptop:grid-cols-2 mobile:grid-cols-1">
         <% whatMoreItems.map((item) => { %>
             <li class="group relative">
-              <div class="relative h-60 w-full overflow-hidden rounded-sm bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+              <div class="relative h-60 w-full overflow-hidden rounded-sm bg-(--bg-darker-color) sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
                 <img src="/src/images/protktir_mini_imgs/<%= item.poster_img %>" alt="" class="h-full w-full object-contain object-center">
               </div>
-              <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base">
+              <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-(--theme-main-color) mvpc:text-base">
                 <a href="/<%= item.linkPath %>">
                   <span class="absolute inset-0"></span>
                   <%= item.title_card %>

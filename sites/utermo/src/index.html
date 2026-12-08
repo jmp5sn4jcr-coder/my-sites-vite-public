@@ -11,7 +11,7 @@
 <body class="page">
   <div id="smooth-wrapper">
     <div id="smooth-content">
-    <%=include('./inner-metrika.html')%>
+    <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
     <header class="burtonnc burtonnc_page_index">
       <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
       <div class="content basis-full pb-14 w-full flex flex-col mt-12 mobile:mt-[262px] z-[3] relative">

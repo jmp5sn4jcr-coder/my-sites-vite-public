@@ -1,7 +1,8 @@
+@reference "@site-tailwind";
 @import "../../../../shared/vendor/styles/normalize.css";
 @import "../blocks/_root/root.css";
 @import "../styles/fonts.css";
-
+@import "../blocks/mbreadcrumbs/mbreadcrumbs.css";
 @import "../blocks/leftnav/leftnav.css";
 @import "../blocks/formquiz/formquiz.css";
 
@@ -106,7 +107,7 @@
 }
 
 .linex {
-  @apply whitespace-nowrap text-[--text-primary-color];
+  @apply whitespace-nowrap text-(--text-primary-color);
 }
 
 /* заголовок в описании товара отданный после перезаписывания */
@@ -118,5 +119,5 @@
 
 
 .cisterna-card {
-  @apply p-4 bg-[--blueaccopacity-color] rounded-2xl;
+  @apply p-4 bg-(--blueaccopacity-color) rounded-2xl;
 }

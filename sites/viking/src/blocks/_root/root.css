@@ -1,3 +1,4 @@
+@reference "@site-tailwind";
 :root {
   --aside-width: 30px;
   --text-primary-color: #010A1B;

@@ -22,11 +22,11 @@ import {
   categoriesMapper, productsMapper, drawingsMapperAndReducer, objectsMapper,
   uslugiMapper, reviewsMapper, generateProductDesc, vikGalleryMapper,
 } from './utils.js';
-
+/*
 // генераторы страниц — статические и динамические
 import { generateStaticPages } from './pages-static.js';
 import { dynamicPagesGen } from './pages-dynamic.js';
-
+*/
 const { markdown } = markdownPkg;
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
@@ -62,7 +62,7 @@ async function loadData() {
   const resultSets = await Promise.all([
     fetchJson(`https://${API_URL}/custom/static-data${postfix}`),
 
-    fetchJson(`https://${API_URL}/gallery${postfix}`),                      // [1] - gallery
+    fetchJson(`https://api.rezervuar22.ru/gallery`),                            // [1] - gallery
     fetchJson(`https://${API_URL}/drawings${postfix}`),                     // [2] - drawings
     fetchJson(`https://${API_URL}/contacts${postfix}`),                     // [3] - contacts
 
@@ -102,6 +102,13 @@ function injectMeta(html, page) {
 }
 
 export default async function siteConfig({ siteData, isDev, GLOBAL_ROUTES }) {
+
+  const v = Date.now();
+  const [{ generateStaticPages }, { dynamicPagesGen }] = await Promise.all([
+    import(`./pages-static.js?t=${v}`),
+    import(`./pages-dynamic.js?t=${v}`),
+  ]);
+
   const apiData = await loadData();
   const params = {
     isDevServer: isDev,

@@ -1,5 +1,5 @@
 .small-cta {
-  @apply bg-[--blueaccopacity-color] rounded-3xl p-6 max-w-80;
+  @apply bg-(--blueaccopacity-color) rounded-3xl p-6 max-w-80;
 }
 
 .small-cta__title {
@@ -7,6 +7,6 @@
 }
 
 .small-cta__subtitle {
-  @apply text-lg leading-snug text-[--secondary-color] mb-14;
+  @apply text-lg leading-snug text-(--secondary-color) mb-14;
 }
 

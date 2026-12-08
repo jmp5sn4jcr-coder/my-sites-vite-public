@@ -1,9 +1,11 @@
+@reference "@site-tailwind";
+
 .category-features-cards {
   @apply grid grid-cols-4 gap-5 laptop:grid-cols-2 mt-16;
 }
 
 .category-features-card {
-  @apply relative w-full bg-[--blueaccopacity-color] rounded-3xl overflow-hidden;
+  @apply relative w-full bg-(--blueaccopacity-color) rounded-3xl overflow-hidden;
 }
 
 .category-features-card__wrapper {
@@ -15,11 +17,11 @@
 }
 
 .category-features-card__title {
-  @apply text-lg text-[--blueacc-color] uppercase font-medium mb-3 olpc:text-base;
+  @apply text-lg text-(--blueacc-color) uppercase font-medium mb-3 olpc:text-base;
 }
 
 .category-features-card__desc {
-  @apply text-lg leading-snug text-[--secondary-color] font-medium mb-3;
+  @apply text-lg leading-snug text-(--secondary-color) font-medium mb-3;
 }
 
 .category-features-card__img{

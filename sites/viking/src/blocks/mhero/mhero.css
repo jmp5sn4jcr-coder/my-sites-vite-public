@@ -18,13 +18,13 @@
 
 
 .mhero__title {
-  @apply mb-3 mt-[74px] text-[84px] font-semibold text-[--text-primary-color] max-w-[1132px] mvpc:text-[64px];
+  @apply mb-3 mt-[74px] text-[84px] font-semibold text-(--text-primary-color) max-w-[1132px] mvpc:text-[64px];
   line-height: 0.9;
   letter-spacing: -0.02;
 }
 
 .mhero__subtitle {
-  @apply text-xl text-[--text-primary-color] leading-snug max-w-[574px];
+  @apply text-xl text-(--text-primary-color) leading-snug max-w-[574px];
   letter-spacing:  -0.02;
 }
 

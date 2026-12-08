@@ -58,7 +58,7 @@
                 <% [].concat(gallery.filter(i => i.consumersIds.includes('main-slider'))).concat(gallery.filter(i => i.consumersIds.includes('main-slider'))).map((i, index)=> { %>
                   <figure class="relative mx-4 flex-shrink-0 group">
                     <img class="absolute -bottom-4 -left-4 w-full h-full opacity-0 z-20 transition-all duration-500 group-hover:opacity-70" src="https://www.rezervuar22.ru/<%= lettersArr[index % 6] %>" alt="викинг" >
-                    <img class="h-[300px] w-[250px] z-10 object-cover object-center" src="<%= i.fileName %>" alt="<%= i.title %>" />
+                    <img class="h-[300px] w-[250px] z-10 object-cover object-center" src="<%= canonicalURL %>/<%= i.fileName %>" alt="<%= i.title %>" />
                   </figure>
               <% }) %>
             </div>
@@ -158,7 +158,7 @@
                     <p class="popular-card__subtitle"><%= c.itemDesc %></p>
                     <span class="">
                       <img src="/src/images/svg-elems/arrow-up-right.svg" >
-                      <!-- <svg class="w-6 h-6 stroke-[--blueacc-color]" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> -->
+                      <!-- <svg class="w-6 h-6 stroke-(--blueacc-color)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> -->
                     </span>
                   </div>
                   <div class="popular-card__img-container">
@@ -203,10 +203,10 @@
             <button class="ui-button popup-callback-button" data-ctatext="Оcтавить заявку на расчёт резервуара">Написать</button>
           </div>
           <div class="comparisonImage beforeImage" >
-            <img class="object-contain object-center" src="<%= dModels[37].fileName %>" alt="before">
+            <img class="object-contain object-center" src="<%= canonicalURL %>/<%= dModels['32'].fileName %>" alt="before">
           </div>
           <div class="comparisonImage afterImage">
-            <img class="object-contain object-center" src="<%= dModels[38].fileName %>" alt="after">
+            <img class="object-contain object-center" src="<%= canonicalURL %>/<%= dModels['33'].fileName %>" alt="after">
           </div>
             <!-- Кнопки с tooltips -->
           <div class="absolute top-[30%] left-[20%] group">
@@ -265,7 +265,7 @@
             <% uslugiForMainPage.map((u)=> { %>
               <li class="bg-mary-blue100 transition-all hover:bg-mary-lightred relative p-8 rounded-md">
                 <img class="w-6 h-6 absolute top-8 left-8" src="<%= canonicalURL %>/api-images/uslugi/icons/<%= u.icon_svg %>" alt="услуга <%= u.name_sm %>">
-                <h3 class="up-title pl-10 pb-10 border-b border-mary-blueacc border-opacity-15"><%= u.name_sm %></h3>
+                <h3 class="up-title pl-10 pb-10 border-b border-mary-blueacc/15"><%= u.name_sm %></h3>
                 <p class="text-mary-secondary text-base leading-snug mt-36 mobile:mt-12"><%= u.desc_sm %></p>
               </li>
             <% }) %>
@@ -318,7 +318,7 @@
                 <fieldset class="mt-6 p-0" id="sizes-<%= f %>">
                   <h3 class="form__label-title">Какой объем Вам необходим?</h3>
                   <div class="flex">
-                    <select class="form__input w-full py-[13px] px-4 border border-mary-blue border-opacity-15 rounded" id="sizes-<%= f %>-id" name="sizes-<%= f %>">
+                    <select class="form__input w-full py-[13px] px-4 border border-mary-blue/15 rounded" id="sizes-<%= f %>-id" name="sizes-<%= f %>">
                       <% sizesArrForCats[f].map((size, i)=> { %>
                         <option <%= i===0 ? 'selected' : '' %> value="<%= size %>"><%= size %> м³</option>
                       <% }) %>
@@ -331,7 +331,7 @@
                 <fieldset class="mt-6 p-0" id="staff-<%= f %>">
                   <h2 class="form__label-title">Что будет храниться в ёмкости?</h2>
                   <div class="flex">
-                    <select  class="form__input w-full  py-[13px] px-4 border border-mary-blue border-opacity-15 rounded" id="staff-<%= f %>-id" name="staff-<%= f %>">
+                    <select  class="form__input w-full  py-[13px] px-4 border border-mary-blue/15 rounded" id="staff-<%= f %>-id" name="staff-<%= f %>">
                       <% staffArrForCats[f].map((staff, i)=> { %>
                         <option <%= i===0 ?'selected' : '' %> value="<%= staff %>"><%= staff %></option>
                       <% }) %>

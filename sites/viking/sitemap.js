@@ -1,8 +1,8 @@
-const { ROUTES, ROUTES_SITEMAP } = require("./constants");
+import { ROUTES, ROUTES_SITEMAP } from "./constants.js";
 //const { dataForSitemap } = require("./raschets");
 const dateNow = (new Date()).toString();
 
-module.exports.paths = [
+export const paths = [
     {
       path: '/',
       lastmod: dateNow,

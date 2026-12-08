@@ -9,7 +9,7 @@
   <link href="<%= canonicalURL %>/info/"  rel="canonical" />
 </head>
 <body class="page">
-  <%=include('./inner-metrika.html')%>
+  <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
 
     <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
     <main class="content uwrapper">

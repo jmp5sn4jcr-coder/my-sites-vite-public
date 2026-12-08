@@ -8,9 +8,9 @@
 
 .figure_mate::after {
   transition: all .2s linear;
-  @apply absolute content-[''] z-[2] w-full h-full top-0 left-0 bg-primary-prblue bg-opacity-20;
+  @apply absolute content-[''] z-[2] w-full h-full top-0 left-0 bg-primary-prblue/20;
 }
 
 .figure_mate:hover::after {
-  @apply bg-opacity-5;
+  @apply  bg-primary-prblue/5;
 }

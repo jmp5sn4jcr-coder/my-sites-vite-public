@@ -189,5 +189,5 @@
 
 
 .ui-button_disabled {
-  @apply bg-opacity-40 border-opacity-40 cursor-not-allowed hover:bg-primary-red hover:bg-opacity-40;
+  @apply cursor-not-allowed hover:bg-primary-red ;
 }

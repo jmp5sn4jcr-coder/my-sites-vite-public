@@ -1,0 +1,8 @@
+{
+  "tailwindCSS.experimental.configFile": {
+    "sites/ssk22/src/pages/tw.css": "sites/ssk22/**",
+    "sites/termoblok/src/pages/tw.css": "sites/termoblok/**",
+    "sites/sibtehmash/src/pages/tw.css": "sites/sibtehmash/**",
+     "sites/viking/src/pages/tw.css": "sites/viking/**",
+  }
+}

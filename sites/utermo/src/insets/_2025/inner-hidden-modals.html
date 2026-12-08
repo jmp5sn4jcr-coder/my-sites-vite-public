@@ -49,7 +49,7 @@
   </button>
   <div class="popup-container relative flex flex-col z-10 max-w-3xl w-full bg-[#171717] h-[75vh] p-8 overflow-y-auto mobile:p-5 laptop:w-full laptop:h-screen ">
     <div class="flex-1" id="quiz-popup-container">
-      <div class="quiz-preloader border-[6px] border-opacity-80 border-maincolor rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-500 mx-auto"></div>
+      <div class="quiz-preloader border-[6px] border-maincolor/80 rounded-full w-16 h-16 animate-spin border-t-[6px] border-t-orange-500 mx-auto"></div>
     </div>
     <div class="flex">
       <button id="prev-popup-btn" class="nav-button quiz__nav-button mr-2" hidden>Назад</button>
@@ -62,7 +62,7 @@
   <template id="radio-item-template">
     <label class="relative cursor-pointer mb-3 block">
       <input class="absolute top-0 left-0 peer invisible" type="checkbox" value="">
-      <div class="flex  border border-transparent bg-twtheme-bgdark rounded peer-checked:border-maincolor-equival peer-checked:border-opacity-70 peer-checked:bg-blacktheme peer-focus:ring-2 peer-focus:ring-orange-200 peer-checked:[&_svg]:opacity-100 peer-checked:[&_svg]:scale-100 peer-checked:bg-twtheme-bgdarker">
+      <div class="flex  border border-transparent bg-twtheme-bgdark rounded peer-checked:border-maincolor-equival/70 peer-checked:bg-blacktheme peer-focus:ring-2 peer-focus:ring-orange-200 peer-checked:[&_svg]:opacity-100 peer-checked:[&_svg]:scale-100 peer-checked:bg-twtheme-bgdarker">
         <!-- SVG галочка (скрыта по умолчанию) -->
         <svg class="w-5 h-5 absolute top-2 right-2 fill-maincolor-equival stroke-white opacity-0 scale-90 transition-opacity duration-200" viewBox="0 0 20 20">
           <circle class="fill-maincolor-equiva" cx="10" cy="10" r="9"  stroke="currentColor" stroke-width="2"/>

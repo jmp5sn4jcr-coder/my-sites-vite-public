@@ -9,7 +9,7 @@
   <link href="<%= canonicalURL %>/<%= page.filename.split('/index.html')[0] %>/"  rel="canonical" />
 </head>
 <body class="page">
-  <%=include('./inner-metrika.html')%>
+  <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
   <header>
     <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
   </header>
@@ -32,10 +32,10 @@
         <h2 class="section-title">Что мы выдаем проектировщикам?</h2>
         <ul class="list-none mt-6 grid grid-cols-3 gap-6 pt-14 pb-14 laptop:grid-cols-2 mobile:grid-cols-1" style="margin: 1em 0;">
           <li class="group relative">
-            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-(--bg-darker-color) sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
               <img src="/src/images/protktir_mini_imgs/1poyasnit.png" alt="" class="h-full w-full object-contain object-center">
             </div>
-            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base">
+            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-(--theme-main-color) mvpc:text-base">
               <a href="/blochnye-teplovye-punkty/proektirovshchikam/poyasnitelnaya-zapiska-k-proektu-teplovogo-punkta.html">
                 <span class="absolute inset-0"></span>
                 Краткую пояснительную записку проекта ИТП
@@ -43,10 +43,10 @@
             </h3>
           </li>
           <li class="group relative">
-            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-(--bg-darker-color) sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
               <img src="/src/images/protktir_mini_imgs/2scheme.png" alt="" class="h-full w-full object-contain object-center">
             </div>
-            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base">
+            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-(--theme-main-color) mvpc:text-base">
               <a href="/blochnye-teplovye-punkty/proektirovshchikam/principialnaya-skhema-teplovogo-punkta.html">
                 <span class="absolute inset-0"></span>
                 Принципиальную схему теплового пункта
@@ -54,10 +54,10 @@
             </h3>
           </li>
           <li class="group relative">
-            <div class="relative h-60 w-full overflow-hidden rounded-sm  bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+            <div class="relative h-60 w-full overflow-hidden rounded-sm  bg-(--bg-darker-color) sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
               <img src="/src/images/protktir_mini_imgs/3rasstanovka.png" alt="" class="h-full w-full object-contain object-center">
             </div>
-            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base ">
+            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-(--theme-main-color) mvpc:text-base ">
               <a href="/blochnye-teplovye-punkty/proektirovshchikam/rasstanovka-blokov-teplovogo-punkta.html">
                 <span class="absolute inset-0"></span>
                 Расстановку блоков на плане помещения и обвязка их трубопроводами
@@ -65,10 +65,10 @@
             </h3>
           </li>
           <li class="group relative">
-            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-(--bg-darker-color) sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
               <img src="/src/images/protktir_mini_imgs/4spec.png" alt="" class="h-full w-full object-contain object-center">
             </div>
-            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base">
+            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-(--theme-main-color) mvpc:text-base">
               <a href="/blochnye-teplovye-punkty/proektirovshchikam/specifikaciya-oborudovaniya-teplovogo-punkta.html">
                 <span class="absolute inset-0"></span>
                 Спецификацию оборудования, входящего в состав теплового пункта
@@ -76,10 +76,10 @@
             </h3>
           </li>
           <li class="group relative">
-            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-[--bg-darker-color] sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
+            <div class="relative h-60 w-full overflow-hidden rounded-sm bg-(--bg-darker-color) sm:aspect-h-1 sm:aspect-w-2 lg:aspect-h-1 lg:aspect-w-1 group-hover:opacity-75 sm:h-64">
               <img src="/src/images/protktir_mini_imgs/5pto.png" alt="" class="h-full w-full object-contain object-center">
             </div>
-            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-[--theme-main-color] mvpc:text-base">
+            <h3 class="mt-6 text-xl transition-all  duration-300 text-gray-100 group-hover:text-(--theme-main-color) mvpc:text-base">
               <a href="/blochnye-teplovye-punkty/proektirovshchikam/listy-podbora-teploobmennikov-i-nasosov.html">
                 <span class="absolute inset-0"></span>
                 Листы подбора теплообменников и насосов

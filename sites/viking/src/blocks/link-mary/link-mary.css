@@ -15,7 +15,7 @@
 
 }
 .link-mary__desc {
-  @apply text-[--secondary-color] text-base;
+  @apply text-(--secondary-color) text-base;
 }
 /*
 .link-mary__text::after {

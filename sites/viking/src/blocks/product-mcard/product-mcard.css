@@ -7,7 +7,7 @@
 }
 
 .product-mcard__title {
-  @apply text-center font-medium text-2xl text-[--text-primary-color] mb-4 olpc:text-xl;
+  @apply text-center font-medium text-2xl text-(--text-primary-color) mb-4 olpc:text-xl;
 }
 
 .product-mcard__subtitle {
@@ -23,7 +23,7 @@
 }
 
 .product-mcard__tag {
-  @apply py-[6px] px-2 mr-2 mb-2 border border-[--blue100-color] rounded-sm text-[--blueacc-color] text-sm uppercase;
+  @apply py-[6px] px-2 mr-2 mb-2 border border-(--blue100-color) rounded-sm text-(--blueacc-color) text-sm uppercase;
 }
 
 .product-mcard_review {

@@ -9,7 +9,7 @@
   <link href="https://www.utermo.ru/<%= page.filename %>"  rel="canonical" />
 </head>
 <body class="page">
-  <%=include('./inner-metrika.html')%>
+  <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
   <header>
     <%= include('./insets/_2025/inner-header.html',{ROUTES: ROUTES, page: 'main'}) %>
   </header>

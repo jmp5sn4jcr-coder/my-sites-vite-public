@@ -1,5 +1,5 @@
 .popular-card {
-  @apply  relative flex rounded-md bg-[--blueaccopacity-color] p-6 mb-5;
+  @apply  relative flex rounded-md bg-(--blueaccopacity-color) p-6 mb-5;
 }
 
 .popular-card__text-container {
@@ -11,13 +11,13 @@
 }
 
 .popular-card__title {
-  @apply font-medium text-2xl mb-4 text-[--blueacc-color];
+  @apply font-medium text-2xl mb-4 text-(--blueacc-color);
 }
 
 .popular-card__subtitle {
-  @apply text-base text-[--secondary-color] mb-auto max-w-2xl;
+  @apply text-base text-(--secondary-color) mb-auto max-w-2xl;
 }
 
 .popular-card__link-button {
-  @apply rounded p-3 border border-[--blueacc-color] bg-white;
+  @apply rounded p-3 border border-(--blueacc-color) bg-white;
 }

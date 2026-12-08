@@ -1,0 +1,5 @@
+.popup-shared__image-view {
+    flex-direction: column;
+    display: flex;
+    max-width: 100%;
+}

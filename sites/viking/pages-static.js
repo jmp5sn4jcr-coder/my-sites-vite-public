@@ -81,6 +81,7 @@ export function generateStaticPages(baseTemplateParameters, all_params) {
               ...baseTemplateParameters,
               uslugi,
               markdown,
+              gallery
             },
             title: "Услуги по металлообработке",
             meta: {
@@ -89,7 +90,7 @@ export function generateStaticPages(baseTemplateParameters, all_params) {
             },
             filename: `uslugi/index.html`,
             template: "./src/_uslugi.html", // путь к файлу index.html
-            chunks: ["all"],
+            chunks: ["all", "popupImage"],
           },
           {
             templateParameters: { 

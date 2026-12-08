@@ -18,7 +18,7 @@
         <a class="mbreadcrumbs__link mbreadcrumbs__link_type_here" href="<%= ROUTES.about %>">О компании</a>
       </div>
 
-      <section class="pt-20 pb-10 rounded-[60px] bg-[--blueaccopacity-color]">
+      <section class="pt-20 pb-10 rounded-[60px] bg-(--blueaccopacity-color)">
         <div class="content">
           <h2 class="uptitlem bg-white">Продукция</h2>
           <p class="section-title">Мы не ограничиваемся стандартными решениями</p>
@@ -65,8 +65,8 @@
           <ul class="mt-16">
             <% aboutItems.map((i)=> { %>
               <li class="py-4 border-t border-[#d9d9d9]">
-                <h3 class="text-[--text-primary-color] text-4xl font-medium mb-4"><%= i.title %></h3>
-                <p class="text-[--secondary-color] text-lg"><%= i.subtitle %></p>
+                <h3 class="text-(--text-primary-color) text-4xl font-medium mb-4"><%= i.title %></h3>
+                <p class="text-(--secondary-color) text-lg"><%= i.subtitle %></p>
               </li>
             <% }) %>
           </ul>

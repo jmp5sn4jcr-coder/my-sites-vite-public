@@ -1,4 +1,6 @@
 // Корневой конфиг Vite: выбор сайта (SITE=<site>), базовые настройки, слияние с sites/<site>/vite.<site>.config.js
+import legacy from '@vitejs/plugin-legacy';
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -34,6 +36,33 @@ function resolveSite() {
   }
   return site;
 }
+
+function restartOnChange(files) {
+  const targets = new Set(files.map((f) => path.resolve(f)));
+  return {
+    name: 'restart-on-change',
+    apply: 'serve',
+    configureServer(server) {
+      server.watcher.add([...targets]);
+      server.watcher.on('change', (file) => {
+        if (!targets.has(path.resolve(file))) return;
+        server.config.logger.info(`[restart] изменён ${path.basename(file)}`, { timestamp: true });
+        server.restart();
+      });
+    },
+  };
+}
+const strictLegacy = () => ({
+  name: 'tm:strict-legacy',
+  enforce: 'post',
+  generateBundle(_, bundle) {
+    for (const chunk of Object.values(bundle)) {
+      if (chunk.type === 'chunk' && /-legacy-/.test(chunk.fileName) && !/polyfills/.test(chunk.fileName)) {
+        chunk.code = '"use strict";' + chunk.code;
+      }
+    }
+  },
+});
 
 export default defineConfig(async ({ command, isPreview }) => {
   const site = resolveSite();
@@ -113,10 +142,20 @@ export default defineConfig(async ({ command, isPreview }) => {
   // preview отдаёт готовый dist — данные API и конфиг сайта не нужны
   if (isPreview) return mergeConfig(base, { appType: 'mpa' });
 
+  /* было
+    const siteConfigFile = path.join(siteDir, `vite.${site}.config.js`);
+    if (!fs.existsSync(siteConfigFile)) throw new Error(`Не найден конфиг сайта: ${path.relative(ROOT, siteConfigFile)}`);
+    const { default: siteConfigFn } = await import(pathToFileURL(siteConfigFile).href);
+    const siteConfig = await siteConfigFn({ site, siteData, isDev, command, GLOBAL_ROUTES, siteDir, rootDir: ROOT });
+  */
+
   const siteConfigFile = path.join(siteDir, `vite.${site}.config.js`);
   if (!fs.existsSync(siteConfigFile)) throw new Error(`Не найден конфиг сайта: ${path.relative(ROOT, siteConfigFile)}`);
-  const { default: siteConfigFn } = await import(pathToFileURL(siteConfigFile).href);
+  const { default: siteConfigFn } = await import(
+    `${pathToFileURL(siteConfigFile).href}?t=${Date.now()}`
+  );
   const siteConfig = await siteConfigFn({ site, siteData, isDev, command, GLOBAL_ROUTES, siteDir, rootDir: ROOT });
+
   // pagesOptions — доп. опции pagesPlugin от сайта (transformHtml, minify, ...)
   const { entries = {}, pages = [], pagesOptions = {}, vite: siteVite = {} } = siteConfig || {};
 
@@ -132,7 +171,14 @@ export default defineConfig(async ({ command, isPreview }) => {
           minify: !isDev,
           ...pagesOptions,
         }),
+        restartOnChange([
+          path.join(siteDir, 'pages-static.js'),
+          path.join(siteDir, 'pages-dynamic.js'),
+        ]),
+        !isDev && legacy({ renderModernChunks: false, targets: ['defaults'], polyfills: false }),
+        !isDev && strictLegacy(),
       ],
+     
     },
     siteVite,
   );

@@ -1,5 +1,5 @@
 .uptitlem {
-  @apply self-start justify-self-start mb-8 inline-flex text-[--blueacc-color] text-base uppercase font-medium px-3 py-[7px] bg-[--blueaccopacity-color] rounded-[18px];
+  @apply self-start justify-self-start mb-8 inline-flex text-(--blueacc-color) text-base uppercase font-medium px-3 py-[7px] bg-(--blueaccopacity-color) rounded-[18px];
 }
 
 .uptitlem_white {

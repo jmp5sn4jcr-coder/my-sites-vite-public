@@ -122,9 +122,9 @@ const aboutCats = [
 ]
 
 
-module.exports = {
-  ROUTES_SITEMAP: ROUTES_FOR_SITEMAP,
-  ROUTES: {...ROUTES},
+export  {
+  ROUTES_FOR_SITEMAP as ROUTES_SITEMAP,
+  ROUTES,
   lettersArr,
   standartClasses,
   charsSequence,

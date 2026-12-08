@@ -20,6 +20,7 @@ if (document.querySelector(popupImageSelector)) {
 
   // в сск у нас на всех страницах единый стандарт публикации картинок
   document.querySelectorAll('.popup-image-item').forEach((item) => {
+    console.log(item)
       item.addEventListener("mousedown", (evt) => {
 
         const block = evt.target.closest('.popup-image-item');

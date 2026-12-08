@@ -18,10 +18,11 @@
 @import "../blocks/popup/__form/popup__form.css";
 @import "../blocks/popup/__form/_theme_tm/popup__form_theme_tm.css";
 */
-@import "../../../../shared/blocks/popup-shared/__container/popup-shared__container.css";
-@import "../../../../shared/blocks/popup-shared/__image-view/popup-shared__image-view.css";
-@import "../../../../shared/blocks/popup-shared/__image/popup-shared__image.css";
-@import "../../../../shared/blocks/popup-shared/_opened/popup_opened.css";
+@reference "@site-tailwind";
+@import "@shared/blocks/popup-shared/__container/popup-shared__container.css";
+@import "@shared/blocks/popup-shared/__image-view/popup-shared__image-view.css";
+@import "@shared/blocks/popup-shared/__image/popup-shared__image.css";
+@import "@shared/blocks/popup-shared/_opened/popup_opened.css";
 
 
 .popup__container_viking {
@@ -33,5 +34,5 @@
 }
 
 .popup-shared__image-description {
- @apply  p-4  bg-[--blueacc-color] w-full rounded-b-2xl transition-all duration-300 text-base mobile:text-sm text-white;
+ @apply  p-4  bg-(--blueacc-color) w-full rounded-b-2xl transition-all duration-300 text-base mobile:text-sm text-white;
 }

@@ -56,7 +56,6 @@ function categoriesMapper(cats) {
   return galleryArr.map(item => ({
       ...item,
       tags: parseMaybeJson(item.tags),
-      fileName: `https://www.rezervuar22.ru/api-images/gallery/${item.fileName}`,
       consumersIds: parseMaybeJson(item.consumersIds)
   }))
 }
@@ -111,7 +110,7 @@ function categoriesMapper(cats) {
     }
   }
 
-  module.exports = {
+export {
     categoriesMapper,
     reviewsMapper,
     drawingsMapperAndReducer,

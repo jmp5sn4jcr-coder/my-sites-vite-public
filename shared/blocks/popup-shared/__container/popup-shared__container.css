@@ -1,0 +1,8 @@
+.popup-shared__container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    max-width: 80vw;
+    max-height: 80vh;
+}

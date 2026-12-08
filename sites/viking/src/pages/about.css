@@ -1,4 +1,4 @@
-
+@reference "@site-tailwind";
 @import "../blocks/mbreadcrumbs/mbreadcrumbs.css";
   @import "../blocks/_layouts/container-3/container-3.css";
 

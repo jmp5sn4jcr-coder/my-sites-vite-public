@@ -1,3 +1,4 @@
+@reference "@site-tailwind";
 @import "../../../../shared/vendor/styles/normalize.css";
 @import "../blocks/_root/root.css";
 @import "../styles/fonts.css";

@@ -3,7 +3,7 @@
 }
 
 .ui-button {
-  @apply text-white rounded-2xl font-fr font-medium bg-mary-blueacc border border-mary-blueacc text-base p-4 hover:bg-opacity-80;
+  @apply text-white rounded-2xl font-fr font-medium bg-mary-blueacc border border-mary-blueacc text-base p-4 hover:bg-mary-blueacc/80;
 }
 
 .ui-button_white {

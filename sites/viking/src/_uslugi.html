@@ -11,26 +11,64 @@
   <body class="page bg-white">
     <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
     <%=include('./insets/asides/inner-header-animated.html',header_params) %>
-    <main class="relative">
-      <div class="breadcrumbs ml-[var(--aside-width)] mt-32">
-        <a class="breadcrumbs__link" href="/">Главная</a>
-        <a class="breadcrumbs__link breadcrumbs__link_type_here" href="<%= ROUTES.uslugi %>">Услуги</a>
+    <main class="relative content">
+      <div class="mbreadcrumbs mt-32">
+        <a class="mbreadcrumbs__link" href="/">Главная</a>
+        <a class="mbreadcrumbs__link mbreadcrumbs__link_type_here" href="<%= ROUTES.uslugi %>">Услуги</a>
       </div>
-      <h2 class="title-page content font-semibold mb-0 ">Услуги по металлообработке</h2>
+      <h2 class="title-page font-semibold mb-0 ">Услуги по металлообработке</h2>
       <ul class="even:*:bg-blue-50">
+        <li>
+            <h2 class="title-section max-w-6xl">1. Механическая обработка металла</h2>
+            <div class="grid grid-cols-6 laptop:grid-cols-1 laptop:*:col-span-1">
+
+              <ul class="list-disc list-inside">
+                <li>Сверловка</li>
+                <li>Расточка</li>
+                <li>Зубонарезка</li>
+                <li>Фрезеровка</li>
+                <li>Плоское шлифование</li>
+                <li>Токарная обработка</li>
+                <li>Кругло-Шлифовальная</li>
+                <li>Обработка Литья (Отливок)</li>
+                <li>Обработка Поковок</li>
+                <li>Обработка Штамповок</li>
+                <li>Изготовление Валов</li>
+                <li>Электроэрозия</li>
+              </ul>
+
+              <div class="col-span-4">
+                <% const metall = gallery.filter(i => i.collection === "metall-obrabotka") %>
+                <div class="grid grid-cols-4 mt-5 gap-2 olpc:grid-cols-2">
+                  <% metall.map((i) => { %>
+                    <img
+                      class=" popup-image-item rounded-2xl aspect-[16/9] object-cover w-full object-center"
+                      src="https://www.rezervuar22.ru/<%= i.fileName_mini %>"
+                      alt=""
+                      data-src="https://www.rezervuar22.ru/<%= i.fileName %>"
+                    >
+                  <% }) %>
+                </div>
+
+              </div>
+
+            </div>
+          </li>
         <% uslugi.map((u, index)=> { %>
-          <li class="px-[var(--aside-width)] py-[calc(2*var(--aside-width))]">
-            <h2 class="title-section max-w-6xl"><%= index+1 %>. <%= u.name %></h2>
+          <li>
+            <h2 class="title-section max-w-6xl"><%= index+2 %>. <%= u.name %></h2>
             <div class="grid grid-cols-6 laptop:grid-cols-1 laptop:*:col-span-1">
               <p></p>
               <div class="col-span-2">
-                <figure class="figure figure_mate w-[calc(100%-40px)] ">
-                  <img class="object-cover w-full h-full object-center" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%>/api-images/uslugi/<%=u.images[0]%>" alt="<%= `${u.name}-фото-1` %>">
+                <figure class="figure figure_mate w-[calc(100%-40px)] rounded-2xl overflow-hidden">
+                  <% if (u.images.length>0) { %>
+                    <img class="object-cover w-full h-full object-center" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%>/api-images/uslugi/<%=u.images[0]%>" alt="<%= `${u.name}-фото-1` %>">
+                  <% } %>
                 </figure>
                 <% if (u.images.length>2) { %>
                 <div class="grid grid-cols-3 mt-5">
                   <% u.images.map((ui) => { %>
-                  <figure class="figure figure_mate w-[calc(100%-40px)] ">
+                  <figure class="figure figure_mate w-[calc(100%-40px)] rounded-2xl overflow-hidden">
                     <img class="object-cover w-full h-full object-center" src="<%= isDevServer ? 'https://www.rezervuar22.ru' : ''%>/api-images/uslugi/<%=ui%>" alt="<%= `${u.name}-фото-1` %>">
                   </figure>
                   <% }) %>
@@ -46,15 +84,18 @@
           </li>
         <% }) %>
       </ul>
-      Предоставим предложение в максимально короткие сроки, а так же изготовим в короткие и реальные сроки. При необходимости окрасим изделие.
+      <p class="text-2xl max-w-6xl my-10">
+      Предоставим предложение в максимально короткие сроки, а так же изготовим в короткие <span class="whitespace-nowrap">и реальные сроки.</span> При необходимости окрасим изделие.
 
-      Производство находится в г. Барнаул (Алтайский край).
+      Производство находится <span class="whitespace-nowrap">в г. Барнаул (Алтайский край).</span>
 
-      Свяжитесь с нами. Мы предоставим Вам коммерческое предложение с расчетом стоимости, сроками изготовления и условиями доставки.
+      <br>Свяжитесь с нами.<br>
+      Мы предоставим Вам коммерческое предложение с расчетом стоимости, сроками изготовленияv<span class="whitespace-nowrap"> и условиями доставки.</span>
+      </p>
     </main>
 
     <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
-
+    <%= include('./insets/popups/popup-image.html',{ROUTES: ROUTES, page: 'notmain'}) %>
     <%= include('./insets/asides/inner-outbody-popups.html',{ROUTES: ROUTES, page: 'notmain'}) %>
   </body>
 </html>

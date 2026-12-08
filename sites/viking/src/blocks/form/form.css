@@ -15,7 +15,7 @@
 }
 
 .form__input {
-    @apply w-full px-4 py-[14px] text-lg border border-mary-blue rounded border-opacity-15 mvpc:text-base text-mary-primary outline-none mobile:text-sm;
+    @apply w-full px-4 py-[14px] text-lg border border-mary-blue/15 rounded mvpc:text-base text-mary-primary outline-none mobile:text-sm;
 }
 
 .form__input::placeholder {

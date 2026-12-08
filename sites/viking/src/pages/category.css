@@ -1,6 +1,6 @@
-
+@reference "@site-tailwind";
 @import "../blocks/mhero/mhero.css";
-@import "../blocks/mbreadcrumbs/mbreadcrumbs.css";
+
 
 /* перенесенное из tw css */
 @import "../blocks/_oldmy/title-page/title-page.css";

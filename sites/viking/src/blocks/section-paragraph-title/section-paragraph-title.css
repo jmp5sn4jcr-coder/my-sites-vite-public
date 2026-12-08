@@ -1,5 +1,5 @@
 .section-paragraph-title {
-  @apply text-3xl font-medium text-[--text-primary-color]
+  @apply text-3xl font-medium text-(--text-primary-color)
 }
 
 @media screen and (max-width: 1480px) {
