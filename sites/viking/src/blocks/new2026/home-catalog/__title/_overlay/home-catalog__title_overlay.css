@@ -1,0 +1,7 @@
+.home-catalog__title_overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  color: var(--text-primary-color);
+  pointer-events: none;
+}

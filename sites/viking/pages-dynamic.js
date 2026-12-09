@@ -58,7 +58,7 @@ function reviewsGen(baseTemplateParameters, {reviews}, paths) {
             },
             filename: `catalog/reviews/${review.text_id}/index.html`,
             template: "./src/_review.html", // путь к файлу index.html
-            chunks: [ "smoother",  "all", "reviews"],
+            chunks: ["smoother", "all"],
         };
     }
     return reviews.map(review=> generateReviewPage(baseTemplateParameters,review ))
@@ -99,7 +99,7 @@ function productsGen(baseTemplateParameters, all_params, paths) {
             },
             filename: `${product.link_path}`,
             template: "./src/_product.html", // путь к файлу index.html
-            chunks: ["product", "productPopups", "productCart", "all"],
+            chunks: ["product", "all"],
         };
     } 
 
@@ -118,7 +118,7 @@ export function dynamicPagesGen(baseTemplateParameters, all_params) {
 
     return {
         metadata: pagesInfo.map(i => ({chunks: i.chunks, filename: i.filename || null})),
-        pages: pagesInfo.map(i => ({...i, chunks: [...i.chunks, "cookieApprove"]})),
+        pages: pagesInfo,
         paths,
     }
 }

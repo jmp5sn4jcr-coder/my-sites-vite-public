@@ -1,0 +1,7 @@
+.viking-layout__lead {
+  max-inline-size: 62ch;
+  color: var(--secondary-color);
+  font-size: var(--viking-lead-size);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

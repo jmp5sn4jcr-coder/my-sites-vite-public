@@ -1,0 +1,7 @@
+.home-hero__track {
+  display: flex;
+  gap: clamp(.5rem, 1.5vw, 1.5rem);
+  inline-size: max-content;
+  padding-inline: var(--viking-gutter);
+  animation-play-state: paused;
+}

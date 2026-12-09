@@ -1,0 +1,6 @@
+.rgs-models__volume {
+  grid-area: volume;
+  font-size: clamp(.875rem, .8rem + .35vw, 1.25rem);
+  font-weight: 500;
+  white-space: nowrap;
+}

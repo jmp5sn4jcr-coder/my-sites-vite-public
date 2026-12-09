@@ -1,0 +1,13 @@
+.about-page__benefit-list {
+  display: grid;
+  align-content: start;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  color: #fff;
+  font-size: var(--viking-lead-size);
+  line-height: 1.35;
+}
+
+.about-page__benefit-list > li {
+  border-block-start: 1px solid rgb(255 255 255 / .35);
+  padding-block-start: .75rem;
+}

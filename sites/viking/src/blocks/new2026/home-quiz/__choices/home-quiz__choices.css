@@ -1,0 +1,12 @@
+.home-quiz__choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.625rem, 1.5vw, 1rem);
+  margin-block-start: .75rem;
+}
+
+@media (max-width: 768px) {
+  .home-quiz__choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

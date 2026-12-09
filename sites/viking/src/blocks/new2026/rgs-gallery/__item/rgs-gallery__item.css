@@ -1,0 +1,5 @@
+.rgs-gallery__item {
+  border-radius: var(--viking-radius);
+  overflow: hidden;
+  background: var(--blueaccopacity-color);
+}

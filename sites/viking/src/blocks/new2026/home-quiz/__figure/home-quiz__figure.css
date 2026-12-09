@@ -1,0 +1,14 @@
+.home-quiz .home-quiz__figure {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  padding: .75rem;
+}
+
+.home-quiz .home-quiz__figure::after {
+  inset: .5rem auto auto .5rem;
+  inline-size: .875rem;
+  block-size: .875rem;
+}

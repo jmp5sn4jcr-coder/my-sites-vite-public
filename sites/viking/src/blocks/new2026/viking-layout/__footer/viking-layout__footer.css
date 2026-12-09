@@ -1,0 +1,13 @@
+.viking-layout__footer .footer {
+  padding-block-start: clamp(2rem, 5vw, 5rem);
+}
+
+.viking-layout__footer .title-section {
+  font-size: var(--viking-heading-size);
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+
+.viking-layout__footer .footer .content > * {
+  min-inline-size: 0;
+}

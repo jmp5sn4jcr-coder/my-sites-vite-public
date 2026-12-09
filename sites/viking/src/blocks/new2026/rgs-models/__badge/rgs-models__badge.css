@@ -1,0 +1,14 @@
+.rgs-models__badge {
+  grid-area: badge;
+}
+
+.rgs-models__badge:empty {
+  display: none;
+}
+
+.rgs-models__badge > span {
+  display: inline-block;
+  padding: .25rem .4rem;
+  font-size: clamp(.625rem, .58rem + .18vw, .8125rem);
+  line-height: 1.25;
+}

@@ -1,0 +1,11 @@
+.viking-layout__title {
+  max-inline-size: 20ch;
+  margin-block: .375em .35em;
+  color: var(--text-primary-color);
+  font-size: var(--viking-title-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

@@ -1,5 +1,5 @@
 // Статические страницы сайта: дескрипторы страниц (бывшие опции HtmlWebpackPlugin).
-// Возвращает { pages, metadata }: metadata — чанки без cookieApprove.
+// Возвращает { pages, metadata }.
 import { formatDate } from '../../shared/build/mappers.js';
 
 export function generateStaticPages(baseTemplateParameters, all_params) {
@@ -38,7 +38,7 @@ export function generateStaticPages(baseTemplateParameters, all_params) {
               description: ``,
             },
             template: "./src/index.html", // путь к файлу index.html
-            chunks: ["index", "asidePanel", "formBigVik"],
+            chunks: ["index"],
           },
           {
             templateParameters: { 
@@ -105,7 +105,7 @@ export function generateStaticPages(baseTemplateParameters, all_params) {
             },
             filename: `${baseTemplateParameters.ROUTES.about.split('/')[1]}/index.html`,
             template: "./src/_about.html", // путь к файлу index.html
-            chunks: ["threed", "all", "about"],
+            chunks: ["all", "about"],
           },
           {
             templateParameters: { 
@@ -124,6 +124,6 @@ export function generateStaticPages(baseTemplateParameters, all_params) {
 
     return {
         metadata: pagesInfo.map(i=> ({chunks: i.chunks, filename: i.filename || null})),
-        pages: pagesInfo.map(i => ({...i, chunks: [...i.chunks, "cookieApprove"]}))
+        pages: pagesInfo
     }
 }

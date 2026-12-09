@@ -1,0 +1,18 @@
+.rgs-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--viking-grid-gap);
+  margin-block-start: clamp(1.25rem, 4vw, 3rem);
+}
+
+@media (max-width: 1025px) {
+  .rgs-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .rgs-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

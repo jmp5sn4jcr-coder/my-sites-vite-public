@@ -1,0 +1,41 @@
+.viking-layout__header .header {
+  inline-size: min(100%, 114rem);
+  margin-inline: auto;
+}
+
+.viking-layout__header .header > :last-child {
+  min-inline-size: 0;
+}
+
+@media (max-width: 1025px) {
+  .viking-layout__header .header > :last-child {
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0 var(--viking-gutter) .5rem;
+  }
+
+  .viking-layout__header .header__logo {
+    padding: .75rem var(--viking-gutter) 0;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .viking-layout__header .header__logo-link {
+    inline-size: min(100%, 22rem);
+    min-inline-size: 0;
+  }
+
+  .viking-layout__header .header__nav-button {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .viking-layout__header .header > :last-child > :first-of-type {
+    padding-block: .5rem 0;
+  }
+
+  .viking-layout__header .header > :last-child > :last-child {
+    padding: 0;
+  }
+}

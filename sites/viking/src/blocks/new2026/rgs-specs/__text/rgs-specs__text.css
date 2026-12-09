@@ -1,0 +1,5 @@
+.rgs-specs__text {
+  color: var(--secondary-color);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,7 @@
+.home-catalog__title {
+  color: var(--text-primary-color);
+}
+
+.home-catalog__heading:has(.home-catalog__title_overlay_active) > .home-catalog__title:first-child {
+  color: #687281;
+}

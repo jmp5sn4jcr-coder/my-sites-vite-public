@@ -1,0 +1,5 @@
+.home-hero__image {
+  inline-size: clamp(8rem, 16vw, 15.625rem);
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}

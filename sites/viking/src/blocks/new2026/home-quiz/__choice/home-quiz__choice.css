@@ -1,0 +1,19 @@
+.home-quiz .home-quiz__choice {
+  display: grid;
+  position: relative;
+  align-content: end;
+  gap: .25rem;
+  min-block-size: 8rem;
+}
+
+.home-quiz__choice:has(input:focus-visible) {
+  outline: 2px solid var(--blueacc-color);
+  outline-offset: 2px;
+}
+
+.home-quiz__choice .formquiz__inputcheckbox {
+  visibility: visible;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}

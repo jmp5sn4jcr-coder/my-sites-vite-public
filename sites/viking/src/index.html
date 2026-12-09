@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html class="viking-layout" lang="ru">
 <head>
 
   <meta charset="UTF-8">
@@ -9,155 +9,114 @@
   <link href="<%= canonicalURL %>"  rel="canonical" />
 </head>
 <!--<body class="page bg-gradient-to-r from-primary-darker to-primary-blue">-->
-<body class="page relative ">
-  <style>
-    #animated-text {
-      overflow: hidden;
-      display: inline-block;
-    }
-    #animated-text span {
-      display: inline-block;
-      transform-origin: left;
-    }
-    .footer {
-      position: relative;
-      transform: translateY(-100%); /* Изначально скрыт снизу */
-      will-change: transform;
-    }
-
-    .content-above-footer {
-      position: relative;
-      z-index: 2;
-    }
-  </style>
+<body class="page home-page">
   <div id="smooth-wrapper">
     <div id="smooth-content">
-      <%= include(`./inner-metrika${isDevServer ? '-dev-server' : ''}.html`) %>
-      <% if (isDevServer) { %>
-        <p class="text-4xl absolute top-0 left-0 text-red-600">Включен режим разработчика</p>
-      <% } %>
-      <main class="bg-white z-[2] relative content-above-footer">
-        <%=include('./insets/asides/inner-header-animated.html',header_params) %>
-        <section class="mb-16 mt-44 items-start mobile:mt-20">
-          <div class="content grid grid-cols-3 items-center olpc:grid-cols-1">
-            <div class="col-span-2 olpc:col-span-1">
+      <% if (!isDevServer) { %><%= include('./inner-metrika.html') %><% } %>
+      <main class="home-page__main bg-white">
+        <div class="viking-layout__header">
+          <%=include('./insets/asides/inner-header-animated.html',header_params) %>
+        </div>
+        <section class="home-hero">
+          <div class="viking-layout__container home-hero__intro">
+            <div class="home-hero__heading">
               <p class="uptitlem">Производитель ёмкостного оборудования</p>
-              <h1 class="title-page title-page_main max-w-[1200px]">
+              <h1 class="viking-layout__title">
                 Производство резервуаров и ёмкостного оборудования из стали
               </h1>
             </div>
             <div>
-              <p class="text-2xl mb-7">
+              <p class="viking-layout__lead">
                 Наземные и подземные резервуары. Силосы и металлоконструкции по типовым и индивидуальным проектам
               </p>
               <button class="popup-callback-button ui-button ">Отправить заявку</button>
             </div>
           </div>
-          <div class="relative overflow-hidden">
-            <div class="flex animate-marquee animation-play-state:paused hover:[animation-play-state:running]">
+          <div class="home-hero__gallery" tabindex="0" role="region" aria-label="Фотографии резервуаров">
+            <div class="home-hero__track animate-marquee">
                 <% [].concat(gallery.filter(i => i.consumersIds.includes('main-slider'))).concat(gallery.filter(i => i.consumersIds.includes('main-slider'))).map((i, index)=> { %>
-                  <figure class="relative mx-4 flex-shrink-0 group">
-                    <img class="absolute -bottom-4 -left-4 w-full h-full opacity-0 z-20 transition-all duration-500 group-hover:opacity-70" src="https://www.rezervuar22.ru/<%= lettersArr[index % 6] %>" alt="викинг" >
-                    <img class="h-[300px] w-[250px] z-10 object-cover object-center" src="<%= canonicalURL %>/<%= i.fileName %>" alt="<%= i.title %>" />
+                  <figure class="home-hero__frame relative group">
+                    <img class="absolute -bottom-4 -left-4 w-full h-full opacity-0 z-20 transition-all duration-500 group-hover:opacity-70" src="https://www.rezervuar22.ru/<%= lettersArr[index % 6] %>" alt="">
+                    <img class="home-hero__image" src="<%= canonicalURL %>/<%= i.fileName %>" alt="<%= i.title %>" />
                   </figure>
               <% }) %>
             </div>
           </div>
         </section>
-        <section class="pt-24 pb-36 content grid items-start grid-cols-3 olpc:grid-cols-1 olpc:*:col-span-1">
+        <section class="viking-layout__container viking-layout__section home-page__split">
           <h2 class="uptitlem">О компании</h2>
-          <div class="col-span-2">
-            <p class="text-5xl font-fr font-medium mb-16 mvpc:text-4xl laptop:text-2xl">Резервуары под задачи промышленности - <br> с учётом объёма, среды хранения и условий эксплуатации</p>
-            <div class="flex mobile:flex-col mobile:*:w-full mobile:gap-5">
-              <a class="link-mary mr-5 inline-block w-[39%]" href="/about">
+          <div>
+            <p class="viking-layout__heading">Резервуары под задачи промышленности — с учётом объёма, среды хранения и условий эксплуатации</p>
+            <div class="home-page__links">
+              <a class="link-mary" href="/about">
                 <div class="flex link-mary__text">
                   <span class="up-title mb-0">Собственное производство</span>
                   <span class="link-mary__desc block mt-3">Как мы изготавливаем изделия</span>
-                  <span class="flex justify-end mt-20">
-                    <img src="/src/images/svg-elems/arrow-up-right.svg" >
+                  <span class="home-page__link-icon">
+                    <img src="/src/images/svg-elems/arrow-up-right.svg" alt="">
                   </span>
                 </div>
               </a>
-              <a class="link-mary mr-5 inline-block  w-[39%]" href="/catalog">
+              <a class="link-mary" href="/catalog">
                 <div class="flex link-mary__text">
                   <span class="up-title">Каталог продукции</span>
                   <span class="link-mary__desc block mt-3">Смотреть все резервуары</span>
-                  <span class="flex justify-end mt-20">
-                    <img src="/src/images/svg-elems/arrow-up-right.svg" >
+                  <span class="home-page__link-icon">
+                    <img src="/src/images/svg-elems/arrow-up-right.svg" alt="">
                   </span>
                 </div>
               </a>
             </div>
-            <p class="text-xl text-black max-w-[720px] mt-6">Производим горизонтальные и вертикальные стальные резервуары, подземные ёмкости и силосы. Подбираем тип конструкции и комплектацию под конкретную задачу.</p>
+            <p class="viking-layout__lead">Производим горизонтальные и вертикальные стальные резервуары, подземные ёмкости и силосы. Подбираем тип конструкции и комплектацию под конкретную задачу.</p>
           </div>
         </section>
-        <style>
-          .horizontal-scroll-wrapper {
-            overflow: hidden; /* ВАЖНО! Не auto, а hidden */
-            /* или overflow-x: hidden; */
-          }
-
-          .horizontal-scroll-track {
-            display: flex;
-            flex-wrap: nowrap;
-            gap: 24px;
-            width: max-content; /* чтобы трек был шире контейнера */
-          }
-        </style>
         <!-- Новая горизонтальная лента каталога на главной -->
-        <section class="py-36 bg-mary-blueaccopacity horizontal-scroll-section">
-          <div class="content items-start grid grid-cols-3 olpc:grid-cols-1 olpc:*:col-span-1">
+        <section class="viking-layout__section home-catalog bg-mary-blueaccopacity">
+          <div class="viking-layout__container home-page__split">
             <h2 class="uptitlem bg-white">Продукция</h2>
-            <!-- <p class="text-5xl font-fr font-medium mb-16 mvpc:text-4xl laptop:text-2xl ">
-              Каждый наш резервуар - <br> это результат многолетнего опыта в металлообработке
-            </p>-->
-            <div class="container-spt relative  col-span-2">
-              <p class="text-5xl font-fr font-medium mb-10 text-[#9a9a9a] mobile:text-xl">
-                Каждый наш резервуар - <br> это результат многолетнего опыта в металлообработке
+            <div class="home-catalog__heading">
+              <p class="viking-layout__heading home-catalog__title">
+                Каждый наш резервуар — это результат многолетнего опыта в металлообработке
              </p>
              <!-- Анимируемый текст (поверх) -->
-             <p class="text-primary-prblue font-medium text-5xl font-fr mb-10 absolute top-0 left-0 w-full mobile:text-xl"
+             <p class="viking-layout__heading home-catalog__title home-catalog__title_overlay"
                id="animated-text"
                aria-hidden="true">
-               Каждый наш резервуар - <br> это результат многолетнего опыта в металлообработке
+               Каждый наш резервуар — это результат многолетнего опыта в металлообработке
              </p>
            </div>
             <!-- Обертка для горизонтального скролла -->
-            <div class="col-span-3 horizontal-scroll-wrapper overflow-x-auto">
-              <div class="horizontal-scroll-track flex flex-nowrap gap-6">
+            <div class="home-catalog__viewport" tabindex="0" role="region" aria-label="Категории продукции">
+              <div class="home-catalog__track">
                 <% categories.filter(c => c.is_mainpage_lenta).map((c)=> { %>
-                  <%= include('./templates/card-category.html',{obj: c, isDevServer}) %>
+                  <%= include('./templates/card-category.html',{obj: {...c, className: 'product-mcard_adaptive'}, isDevServer}) %>
                 <% }) %>
               </div>
             </div>
           </div>
         </section>
         <!-- Новые ведущие категории -->
-        <section class="pt-36 content sblock  grid grid-cols-3 olpc:grid-cols-1 olpc:*:col-span-1">
-          <div class="relative flex flex-col left-block section-with-dyn-footer">
+        <section class="viking-layout__container viking-layout__section home-page__split">
+          <div class="home-page__catalog-link">
             <h2 class="uptitlem">Подробнее о ключевых решениях</h2>
-             <!-- Контент, который растягивается -->
-
-
-            <!-- Кнопка с mt-auto чтобы быть внизу -->
-            <a class="sticky-section-footer link-mary" href="/catalog">
+            <a class="link-mary" href="/catalog">
                 <span class="up-title mb-0 link-mary__text">Каталог</span>
-                <span class="flex justify-end mt-20">
-                  <img src="/src/images/svg-elems/arrow-up-right.svg" >
+                <span class="home-page__link-icon">
+                  <img src="/src/images/svg-elems/arrow-up-right.svg" alt="">
                 </span>
             </a>
           </div>
-          <div class="col-span-2">
-            <h2 class="text-5xl font-fr font-medium mb-16 mvpc:text-4xl laptop:text-2xl">Ведущие категории оборудования</h2>
-            <p>Назначение, особенности и области применения наиболее востребованного оборудования.</p>
-            <ul class="mt-16">
+          <div>
+            <h2 class="viking-layout__heading">Ведущие категории оборудования</h2>
+            <p class="viking-layout__lead">Назначение, особенности и области применения наиболее востребованного оборудования.</p>
+            <ul class="home-page__categories">
               <% popular.sort((a,b)=> a.idSort - b.idSort).filter(i => i.isPublished === true).map((c, index)=> { %>
                 <li class="popular-card hover:bg-mary-lightred transition-all">
                   <div class="popular-card__text-container">
                     <h3 class="popular-card__title"><%= c.itemRuName %></h3>
                     <p class="popular-card__subtitle"><%= c.itemDesc %></p>
                     <span class="">
-                      <img src="/src/images/svg-elems/arrow-up-right.svg" >
+                      <img src="/src/images/svg-elems/arrow-up-right.svg" alt="">
                       <!-- <svg class="w-6 h-6 stroke-(--blueacc-color)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> -->
                     </span>
                   </div>
@@ -174,15 +133,15 @@
           </div>
         </section>
 
-        <section class="content relative comparisonSectionWrapper pt-20">
-        <h2 class=" top-0 left-0  h-[11.458vw] w-full font-black overflow-hidden text-primary-lightgray">
-          <div class="text-logo-cs1 w-full">
-            <span class="w-full block h-[11.458vw] uppercase text-[11.758vw] text-center">Качественно</span>
-            <span class="w-full block h-[11.458vw] uppercase text-[11.758vw] text-center">И в срок</span>
-          </div>
+        <section class="viking-layout__container viking-layout__section home-comparison">
+        <h2 class="home-comparison__heading">
+          <span class="home-comparison__words block">
+            <span class="home-comparison__line">Качественно</span>
+            <span class="home-comparison__line">И в срок</span>
+          </span>
         </h2>
-        <section class="content comparisonSection relative w-1/2 mobile:w-full block mx-auto overflow-hidden mobile:overflow-visible" data-speed="1.3">
-          <h2 class="text-[200px] olpc:text-[120px] absolute top-0 left-0  text-primary-lightgray invisible">
+        <div class="home-comparison__media">
+          <h2 class="hidden" aria-hidden="true">
             <svg class="text-logo-cs fill-[#003049] w-full" width="800" height="240" viewBox="0 0 800 240" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M76.6321 0.775895C64.3867 2.48898 49.903 6.83757 32.9176 14.0852C14.7471 21.7282 10.0069 24.4955 6.97852 29.1076C4.74013 32.402 4.8718 32.7973 7.76854 38.7272C10.6653 44.5254 10.9286 47.1609 11.8503 74.5702C12.377 90.9103 12.9037 125.963 12.9037 152.45C13.0354 206.873 12.5087 211.353 4.34512 218.996L0 223.213L11.7186 224.135C37.921 226.244 77.1587 221.236 107.838 212.144C137.727 203.183 153.001 187.897 158.663 161.542C164.851 132.42 150.367 97.6309 122.453 75.2291C118.108 71.5393 114.421 67.7178 114.421 66.5319C114.421 63.3693 119.425 59.416 130.222 54.5403C146.154 47.1609 150.762 40.045 146.022 30.4254C142.599 23.8366 138.78 19.3562 130.88 13.2946C117.055 2.75253 96.5143 -1.99139 76.6321 0.775895ZM101.913 22.3871C110.34 25.945 114.421 37.4095 109.681 44.13C108.496 45.8431 98.3577 53.8814 87.2974 62.1833C73.2086 72.7253 66.7568 78.2599 66.2301 80.6318C65.7034 82.4767 65.5718 84.058 65.8351 84.3216C66.0985 84.4533 71.7603 87.4842 78.2121 91.0421C114.421 110.545 131.275 128.335 135.62 151.659C136.805 158.116 136.542 160.488 134.304 168.131C127.325 191.06 103.361 204.369 63.5967 207.136C45.4262 208.454 46.8746 216.097 47.6646 126.358C48.0596 72.1982 48.718 49.9282 49.903 45.9749C54.1165 31.7431 71.2336 20.8058 89.7991 20.674C94.0125 20.5422 99.411 21.3329 101.913 22.3871Z"/>
               <path d="M242.932 53.3537C237.402 56.121 228.975 61.2602 224.103 64.8181C213.833 72.0658 195.399 89.9873 190.132 98.0256C188.157 101.056 186.051 103.165 185.524 102.901C184.865 102.506 184.075 98.5527 183.549 93.9405C182.495 83.662 185.26 69.5621 190.396 59.9424C192.371 55.9892 194.214 52.4312 194.477 51.7724C194.741 51.2453 187.762 50.8499 179.072 50.8499C170.25 50.8499 163.14 51.1135 163.14 51.5088C163.14 51.7724 164.852 54.8032 166.958 58.0976C173.015 67.5854 174.2 77.7321 173.41 112.126C172.225 159.828 174.99 184.338 184.075 207.004C188.421 217.941 197.769 233.095 202.641 237.312L205.669 239.948L204.748 234.15C204.221 230.987 201.324 222.158 198.164 214.383C191.317 197.911 189.474 189.082 189.474 172.742C189.474 138.217 208.829 106.855 239.772 90.9097C244.644 88.4059 250.042 86.4293 251.886 86.4293C258.601 86.4293 258.601 86.1658 258.206 149.55C257.942 183.284 257.284 210.035 256.494 212.538C255.704 214.779 253.071 218.205 250.569 220.181C248.199 222.026 246.092 224.135 246.092 224.925C246.092 226.243 278.088 226.638 279.405 225.321C279.931 224.794 278.746 222.685 277.035 220.577C270.978 213.461 270.714 210.166 270.188 151.263C269.529 88.5377 269.924 83.9256 277.035 76.0191L281.511 71.1434L278.22 65.2135C271.899 54.2761 264.394 48.2144 256.757 48.2144C254.651 48.2144 248.331 50.5864 242.932 53.3537Z"/>
@@ -195,22 +154,15 @@
 
           <!--<p class="text-[64px] pc:text-[90px] mvpc:text-[80px] olpc:text-[50px] font-fr absolute bottom-[160px] pc:bottom-[140px] mvpc:bottom-[120px] mobile:bottom-0 olpc:bottom-16 left-0 text-primary-prblue">качественно и <span class="text-primary-prred">в срок</span>
           </p>-->
-          <div class="bg-mary-blue100 p-4 flex justify-between w-full mt-auto absolute bottom-0 left-0 z-[5] laptop:flex-col">
-            <div>
-              <h3 class="text-2xl font-medium font-fr text-mary-primary mb-2">Ищете резервуар для хранения и сбора жидкостей?</h3>
-              <p class="text-mary-secondary text-base leading-snug text-lg mobile:text-base">Свяжитесь с нами, мы подберём нужное оборудование под ваши цели</p>
-            </div>
-            <button class="ui-button popup-callback-button" data-ctatext="Оcтавить заявку на расчёт резервуара">Написать</button>
-          </div>
           <div class="comparisonImage beforeImage" >
-            <img class="object-contain object-center" src="<%= canonicalURL %>/<%= dModels['32'].fileName %>" alt="before">
+            <img class="object-contain object-center" src="<%= canonicalURL %>/<%= dModels['32'].fileName %>" alt="Внешний вид резервуара">
           </div>
           <div class="comparisonImage afterImage">
-            <img class="object-contain object-center" src="<%= canonicalURL %>/<%= dModels['33'].fileName %>" alt="after">
+            <img class="object-contain object-center" src="<%= canonicalURL %>/<%= dModels['33'].fileName %>" alt="Резервуар в разрезе">
           </div>
             <!-- Кнопки с tooltips -->
-          <div class="absolute top-[30%] left-[20%] group">
-            <button class="button-3 w-12 h-12 laptop:h-6 laptop:w-6 bg-primary-prred rounded-full flex items-center justify-center opacity-0 transition-all hover:scale-110 hover:bg-primary-prblue">
+          <div class="home-comparison__hotspot absolute top-[30%] left-[20%] group">
+            <button type="button" aria-label="Индивидуальные технологические колодцы" class="button-3 w-12 h-12 laptop:h-6 laptop:w-6 bg-primary-prred rounded-full flex items-center justify-center opacity-0 transition-all hover:scale-110 hover:bg-primary-prblue">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white laptop:h-3 laptop:w-3" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
@@ -221,8 +173,8 @@
             </div>
           </div>
 
-          <div class="absolute top-[50%] left-[80%] group">
-            <button class="button-1 w-12 h-12 laptop:h-6 laptop:w-6 bg-primary-prred rounded-full flex items-center justify-center opacity-0 transition-all hover:scale-110 hover:bg-primary-prblue">
+          <div class="home-comparison__hotspot absolute top-[50%] left-[80%] group">
+            <button type="button" aria-label="Качественная покраска после дробеструйной обработки" class="button-1 w-12 h-12 laptop:h-6 laptop:w-6 bg-primary-prred rounded-full flex items-center justify-center opacity-0 transition-all hover:scale-110 hover:bg-primary-prblue">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white laptop:h-3 laptop:w-3" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
@@ -233,8 +185,8 @@
             </div>
           </div>
 
-          <div class="absolute top-[50%] left-[40%] group">
-            <button class="button-2 w-12 h-12 laptop:h-6 laptop:w-6 bg-primary-prred rounded-full flex items-center justify-center opacity-0 transition-all hover:scale-110 hover:bg-primary-prblue">
+          <div class="home-comparison__hotspot absolute top-[50%] left-[40%] group">
+            <button type="button" aria-label="Диафрагма для запаса прочности" class="button-2 w-12 h-12 laptop:h-6 laptop:w-6 bg-primary-prred rounded-full flex items-center justify-center opacity-0 transition-all hover:scale-110 hover:bg-primary-prblue">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white laptop:h-3 laptop:w-3" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
@@ -244,40 +196,47 @@
               <div class="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-0 border-t-4 border-l-transparent border-r-transparent border-t-white"></div>
             </div>
           </div>
+          </div>
+          <div class="home-comparison__cta bg-mary-blue100">
+            <div>
+              <h3 class="home-comparison__cta-title">Ищете резервуар для хранения и сбора жидкостей?</h3>
+              <p class="home-comparison__cta-text">Свяжитесь с нами, мы подберём нужное оборудование под ваши цели</p>
+            </div>
+            <button class="ui-button popup-callback-button" data-ctatext="Оcтавить заявку на расчёт резервуара">Написать</button>
+          </div>
         </section>
-        </section>
-        <section class="bg-motiv py-24 grid grid-cols-3 px-[var(--aside-width)] mvpc:grid-cols-3 mobile:grid-cols-1 mobile:*:col-span-1">
-          <h2 class="uptitlem uptitlem_white uptitlem_bg_no_opacity">О нас</h2>
-          <div class="col-span-2">
-            <p class="col-span-2 max-w-[900px] font-medium text-5xl font-fr text-white mvpc:text-4xl laptop:text-2xl">
+        <section class="home-page__band viking-layout__section bg-motiv">
+          <div class="viking-layout__container home-page__split">
+            <h2 class="uptitlem uptitlem_white uptitlem_bg_no_opacity">О нас</h2>
+            <div>
+            <p class="viking-layout__heading viking-layout__heading_theme_light">
               Мы гарантируем долговечность и безопасность эксплуатации каждого изделия. Наши резервуары — это надёжное решение для ваших производственных задач.
             </p>
             <button class="ui-button ui-button_white mt-8 popup-callback-button" data-ctatext="Отправить заявку на расчёт резервуара">Запросить расчёт</button>
+            </div>
           </div>
         </section>
 
-
-
-        <section class="grid grid-cols-3 my-24 content mvpc:grid-cols-3">
+        <section class="viking-layout__container viking-layout__section home-page__split">
           <h2 class="uptitlem">Услуги</h2>
-          <p class="section-title section-title_mainpage col-span-2 mt-0 laptop:col-span-3">Помогаем бизнесу справится с разноплановыми задачами</p>
-          <ul class="col-span-3 grid grid-cols-4 gap-5 my-16 mobile:grid-cols-1">
+          <p class="viking-layout__heading">Помогаем бизнесу справится с разноплановыми задачами</p>
+          <ul class="home-page__services">
             <% uslugiForMainPage.map((u)=> { %>
-              <li class="bg-mary-blue100 transition-all hover:bg-mary-lightred relative p-8 rounded-md">
-                <img class="w-6 h-6 absolute top-8 left-8" src="<%= canonicalURL %>/api-images/uslugi/icons/<%= u.icon_svg %>" alt="услуга <%= u.name_sm %>">
-                <h3 class="up-title pl-10 pb-10 border-b border-mary-blueacc/15"><%= u.name_sm %></h3>
-                <p class="text-mary-secondary text-base leading-snug mt-36 mobile:mt-12"><%= u.desc_sm %></p>
+              <li class="home-page__service bg-mary-blue100 transition-colors hover:bg-mary-lightred rounded-md">
+                <img class="home-page__service-icon" src="<%= canonicalURL %>/api-images/uslugi/icons/<%= u.icon_svg %>" alt="">
+                <h3 class="home-page__service-title"><%= u.name_sm %></h3>
+                <p class="home-page__service-text"><%= u.desc_sm %></p>
               </li>
             <% }) %>
           </ul>
         </section>
 
-        <section class="grid grid-cols-3 mt-24 pb-24 box-border content mvpc:grid-cols-3 olpc:grid-cols-1 olpc:*:col-span-1 gap-5 content">
+        <section class="viking-layout__container viking-layout__section home-page__split">
           <h2 class="uptitlem">Коммерческое предложение</h2>
-          <form name="quiz" id="quizForm" class="col-span-2 mx-auto" novalidate>
-            <h3 class="section-title section-title_mainpage mt-0 mb-4">Мы готовы подобрать для вас лучшее решение</h3>
-            <p class="text-mary-secondary">Заполните форму и ожидайте звонка в течение 5 минут</p>
-            <div class="grid grid-cols-2 gap-5 mt-10 laptop:grid-cols-1">
+          <form name="quiz" id="quizForm" class="home-quiz" novalidate>
+            <h3 class="viking-layout__heading">Мы готовы подобрать для вас лучшее решение</h3>
+            <p class="viking-layout__lead">Заполните форму и ожидайте звонка в течение 5 минут</p>
+            <div class="home-quiz__fields">
               <label class="form__field basis-full mb-4">
                 <span class="form__label-title block">Как к Вам можно обращаться?</span>
                 <input class="form__input form__input_up raschet-bem__input_type_flex" placeholder="Ваше имя или организация" type="text" name="name" id="name-input" required minlength="1">
@@ -300,20 +259,18 @@
               </label>
             </div>
             <h3 class="form__label-title">Какой резервуар Вам необходим?</h3>
-            <div class="grid grid-cols-12">
-              <div class="col-start-0 col-span-12 grid grid-cols-4 gap-4 laptop:grid-cols-2">
+            <div class="home-quiz__choices">
                 <% ["gorizontalnye-rezervuary-rgs", "gorizontalnye-rezervuary-rgsp", "vertikalnye-rezervuary", "silosy"].map((f, i) => { %>
-                  <label class="formquiz__labelcheckbox relative pb-[100%]">
-                    <input type="radio" value="<%= f %>" data-alias="<%= categoriesByTextId[f].categorySingularName %>" class="form__input formquiz__inputcheckbox absolute invisible" name="rezervuartype">
-                    <figure class="formquiz__figchoice h-full w-full absolute">
-                      <img class="h-[99%] w-[99%] object-center object-contain absolute left-1/3" src="<%= isDevServer ? `${canonicalURL}` : ''%>/<%= categoriesByTextId[f].resized_path_main_mini %>">
+                  <label class="formquiz__labelcheckbox home-quiz__choice">
+                    <input type="radio" value="<%= f %>" data-alias="<%= categoriesByTextId[f].categorySingularName %>" class="form__input formquiz__inputcheckbox absolute" name="rezervuartype" <%= i === 0 ? 'checked' : '' %>>
+                    <figure class="formquiz__figchoice home-quiz__figure">
+                      <img class="home-quiz__image" src="<%= isDevServer ? `${canonicalURL}` : ''%>/<%= categoriesByTextId[f].resized_path_main_mini %>" alt="">
                     </figure>
-                    <span class="text-sm absolute bottom-4 left-4 block font-fr uppercase text-mary-blueacc max-w-[70%]"><%= categoriesByTextId[f].categorySingularName %></span>
+                    <span class="home-quiz__caption"><%= categoriesByTextId[f].categorySingularName %></span>
                   </label>
                 <% }) %>
-              </div>
             </div>
-            <div class="grid grid-cols-2 gap-5 laptop:grid-cols-1">
+            <div class="home-quiz__fields">
               <% ["gorizontalnye-rezervuary-rgs", "gorizontalnye-rezervuary-rgsp", "vertikalnye-rezervuary", "silosy"].map((f) => { %>
                 <fieldset class="mt-6 p-0" id="sizes-<%= f %>">
                   <h3 class="form__label-title">Какой объем Вам необходим?</h3>
@@ -353,7 +310,9 @@
 
         </section>
       </main>
-      <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+      <div class="viking-layout__footer">
+        <%= include('./insets/asides/inner-footer.html',{ROUTES: ROUTES, contactsData: contactsData, page: 'notmain'}) %>
+      </div>
     </div>
   </div>
 

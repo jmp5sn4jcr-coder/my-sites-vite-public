@@ -3,11 +3,12 @@ import ScrollToPlugin from "gsap/ScrollToPlugin";
 gsap.registerPlugin(ScrollToPlugin);
 
 import './category.css';
+import './category_new.css';
 
 const mainCatImg = document.querySelector('.main-category-img');
 
-const initialSrc = mainCatImg.src;
-const hoverSrc = mainCatImg.dataset.hover || false;
+const initialSrc = mainCatImg?.src;
+const hoverSrc = mainCatImg?.dataset.hover;
 
 if (hoverSrc) {
   mainCatImg.addEventListener('mouseenter', ()=> {
@@ -47,8 +48,9 @@ if (productsRgsSection) {
   }
 
   const updateButton = () => {
+    buttonMore.setAttribute('aria-expanded', String(!isHidden));
     if (isHidden) {
-      buttonMore.textContent = 'Показать все (25)'
+      buttonMore.textContent = `Показать все (${items.length})`
     } else {
       buttonMore.textContent = 'Скрыть'
     }

@@ -1,0 +1,14 @@
+.rgs-models__media {
+  grid-area: media;
+  display: grid;
+  place-items: center;
+  background: #e5eefa;
+  border-radius: .75rem;
+  padding: .25rem;
+}
+
+@media (max-width: 768px) {
+  .rgs-models__media {
+    display: none;
+  }
+}

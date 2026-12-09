@@ -1,0 +1,4 @@
+.viking-layout__container {
+  inline-size: min(100% - var(--viking-gutter) * 2, 110rem);
+  margin-inline: auto;
+}

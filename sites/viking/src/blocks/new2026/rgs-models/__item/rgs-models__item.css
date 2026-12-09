@@ -1,0 +1,28 @@
+.rgs-models__item {
+  display: grid;
+  grid-template-columns: var(--model-columns);
+  grid-template-areas: 'index media name volume badge arrow';
+  position: relative;
+  align-items: center;
+  gap: clamp(.5rem, 1.4vw, 1.5rem);
+  border-block-start: 1px solid var(--blue100-color);
+  padding-block: clamp(.625rem, 1.4vw, 1.25rem);
+}
+
+.rgs-models__item:hover :where(.rgs-models__name, .rgs-models__volume, .rgs-models__link),
+.rgs-models__item:focus-within :where(.rgs-models__name, .rgs-models__volume, .rgs-models__link) {
+  color: var(--redacc-color);
+}
+
+@media (max-width: 768px) {
+  .rgs-models__item {
+    grid-template-areas: 'index name volume arrow';
+    align-content: center;
+    column-gap: .5rem;
+    row-gap: .375rem;
+  }
+
+  .rgs-models__item:has(.rgs-models__badge > *) {
+    grid-template-areas: 'index name volume arrow' '. badge badge arrow';
+  }
+}

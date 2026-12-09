@@ -1,0 +1,17 @@
+.home-hero__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--viking-grid-gap);
+  margin-block-end: clamp(1.5rem, 4vw, 4rem);
+}
+
+.home-hero__intro .ui-button {
+  margin-block-start: 1rem;
+}
+
+@media (max-width: 1025px) {
+  .home-hero__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

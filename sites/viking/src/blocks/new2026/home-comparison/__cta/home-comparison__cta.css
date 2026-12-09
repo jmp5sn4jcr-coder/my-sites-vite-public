@@ -1,0 +1,21 @@
+.home-comparison__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  inline-size: var(--comparison-width);
+  margin-inline: auto;
+  border-radius: var(--viking-radius);
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.home-comparison__cta .ui-button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .home-comparison__cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
