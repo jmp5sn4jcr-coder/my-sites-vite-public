@@ -1,0 +1,5 @@
+.home-comparison {
+  --comparison-width: min(100%, 57rem);
+  --comparison-line-size: clamp(2rem, 10vw, 9.5rem);
+  position: relative;
+}

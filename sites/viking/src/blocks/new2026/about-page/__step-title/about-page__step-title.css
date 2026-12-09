@@ -1,0 +1,7 @@
+.about-page__step-title {
+  margin-block-end: .5rem;
+  color: var(--text-primary-color);
+  font-size: var(--viking-card-title-size);
+  font-weight: 500;
+  line-height: 1.25;
+}

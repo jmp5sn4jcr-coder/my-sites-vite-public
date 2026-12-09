@@ -1,0 +1,7 @@
+.home-page__service-text {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--blue100-color);
+  padding-block-start: .875rem;
+  color: var(--secondary-color);
+  line-height: 1.45;
+}

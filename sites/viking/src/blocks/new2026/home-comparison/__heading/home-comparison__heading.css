@@ -1,0 +1,11 @@
+.home-comparison__heading {
+  overflow: hidden;
+  block-size: 1em;
+  margin-block-end: .12em;
+  color: #e8e8e8;
+  font-size: var(--comparison-line-size);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -.045em;
+}

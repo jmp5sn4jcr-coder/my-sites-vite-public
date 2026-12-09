@@ -1,0 +1,6 @@
+.rgs-models__heading {
+  margin-block: clamp(1.5rem, 4vw, 3rem) .75rem;
+  color: var(--text-primary-color);
+  font-size: var(--viking-card-title-size);
+  font-weight: 500;
+}

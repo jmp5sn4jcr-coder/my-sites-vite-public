@@ -1,0 +1,16 @@
+.about-page__process {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'label body' 'cta body';
+  align-items: start;
+  gap: var(--viking-grid-gap);
+}
+
+@media (max-width: 1025px) {
+  .about-page__process {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 'label' 'body' 'cta';
+  }
+}

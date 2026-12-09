@@ -1,0 +1,8 @@
+.home-page__service {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: .875rem;
+  padding: clamp(1rem, 2vw, 2rem);
+}

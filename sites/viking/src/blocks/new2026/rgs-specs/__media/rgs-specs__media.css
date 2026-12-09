@@ -1,0 +1,7 @@
+.rgs-specs__media {
+  display: grid;
+  place-items: center;
+  background: var(--blueaccopacity-color);
+  border-radius: var(--viking-radius);
+  padding: clamp(.75rem, 2vw, 2rem);
+}

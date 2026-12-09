@@ -1,0 +1,15 @@
+.home-comparison__media {
+  position: relative;
+  inline-size: var(--comparison-width);
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  overflow: clip;
+}
+
+.home-comparison__media .afterImage {
+  inset-inline: 0;
+}
+
+.home-comparison__media [class^="button-"]:focus-visible {
+  opacity: 1;
+}

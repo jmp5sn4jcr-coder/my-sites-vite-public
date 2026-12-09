@@ -1,0 +1,17 @@
+.rgs-specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: var(--viking-grid-gap);
+  margin-block-start: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.rgs-specs:not(:has(.rgs-specs__media)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 1025px) {
+  .rgs-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,4 @@
+.about-page__process-body {
+  grid-area: body;
+  min-inline-size: 0;
+}

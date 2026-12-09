@@ -1,0 +1,6 @@
+.rgs-models__index {
+  grid-area: index;
+  color: var(--secondary-color);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,7 @@
+.home-catalog__viewport {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-block: .125rem .625rem;
+}

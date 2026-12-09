@@ -1,0 +1,51 @@
+.product-mcard.product-mcard_adaptive {
+  gap: .625rem;
+  flex: 0 0 min(24rem, 84vw);
+  inline-size: min(24rem, 84vw);
+  max-inline-size: none;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: clamp(20rem, 33vw, 29rem);
+  margin: 0;
+  padding: clamp(1rem, 2.4vw, 2.25rem);
+  border-radius: var(--viking-radius);
+  scroll-snap-align: start;
+}
+
+.product-mcard_adaptive .product-mcard__title {
+  margin: 0;
+  font-size: var(--viking-card-title-size);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.product-mcard_adaptive .product-mcard__subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-mcard_adaptive .product-mcard__img-container {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  max-inline-size: 21rem;
+  min-block-size: 8rem;
+  max-block-size: 17rem;
+  margin: 0;
+}
+
+.product-mcard_adaptive .product-mcard__img {
+  aspect-ratio: 4 / 3;
+}
+
+.product-mcard_adaptive .product-mcard__tags-wrapper {
+  gap: .375rem;
+  margin-block-start: auto;
+}
+
+.product-mcard_adaptive .product-mcard__tag {
+  margin: 0;
+  font-size: .75rem;
+}

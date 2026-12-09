@@ -1,0 +1,4 @@
+.home-hero__frame {
+  flex: none;
+  scroll-snap-align: start;
+}

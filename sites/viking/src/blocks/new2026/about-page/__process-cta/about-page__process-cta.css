@@ -1,0 +1,5 @@
+.about-page__process-cta {
+  grid-area: cta;
+  align-self: end;
+  max-inline-size: min(100%, 23rem);
+}

@@ -1,0 +1,8 @@
+.home-quiz {
+  min-inline-size: 0;
+}
+
+.home-quiz :where(fieldset, label, .form__input) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

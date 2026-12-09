@@ -1,0 +1,6 @@
+.rgs-models__actions {
+  display: flex;
+  justify-content: center;
+  border-block-start: 1px solid var(--blue100-color);
+  padding-block-start: 1rem;
+}

@@ -1,0 +1,6 @@
+.about-page__step-text {
+  max-inline-size: 68ch;
+  color: var(--secondary-color);
+  font-size: var(--viking-lead-size);
+  line-height: 1.45;
+}

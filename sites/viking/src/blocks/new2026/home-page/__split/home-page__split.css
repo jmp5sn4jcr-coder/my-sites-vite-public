@@ -1,0 +1,12 @@
+.home-page__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--viking-grid-gap);
+}
+
+@media (max-width: 1025px) {
+  .home-page__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

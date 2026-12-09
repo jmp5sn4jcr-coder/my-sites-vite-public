@@ -1,0 +1,7 @@
+.rgs-work__image {
+  justify-self: end;
+  inline-size: min(60%, 10rem);
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: right bottom;
+}

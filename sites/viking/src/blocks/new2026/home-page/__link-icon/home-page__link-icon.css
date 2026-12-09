@@ -1,0 +1,5 @@
+.home-page__link-icon {
+  display: flex;
+  justify-content: end;
+  margin-block-start: clamp(1.125rem, 4vw, 4rem);
+}

@@ -1,0 +1,16 @@
+.rgs-models__link {
+  display: grid;
+  place-items: center;
+  color: var(--blueacc-color);
+}
+
+.rgs-models__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.rgs-models__link:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

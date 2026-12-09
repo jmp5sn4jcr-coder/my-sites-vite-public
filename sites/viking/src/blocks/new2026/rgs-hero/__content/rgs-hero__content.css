@@ -1,0 +1,23 @@
+.rgs-hero__content {
+  padding-block-end: clamp(4rem, 12vw, 11rem);
+}
+
+.rgs-hero__content .viking-layout__title {
+  max-inline-size: 15ch;
+  margin-block-start: clamp(1.5rem, 4.5vw, 4.5rem);
+}
+
+.rgs-hero__content .viking-layout__lead {
+  max-inline-size: 38ch;
+  color: var(--text-primary-color);
+}
+
+.rgs-hero__content .ui-button {
+  margin-block-start: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+@media (max-width: 1025px) {
+  .rgs-hero__content {
+    padding-block-end: clamp(9rem, 30vw, 19rem);
+  }
+}

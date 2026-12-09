@@ -1,0 +1,8 @@
+.home-quiz__caption {
+  color: var(--blueacc-color);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}

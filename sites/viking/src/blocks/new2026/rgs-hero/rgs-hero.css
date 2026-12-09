@@ -1,0 +1,14 @@
+.rgs-hero {
+  background: linear-gradient(0deg, #fff, transparent 22%), url('../../../images/rgs-main.jpg') 24% 58% / cover no-repeat;
+  min-block-size: clamp(37rem, 64vw, 65rem);
+}
+
+@media (max-width: 1025px) {
+  .rgs-hero {
+    min-block-size: 0;
+    background:
+      linear-gradient(180deg, #f1f2f5 30%, rgba(241, 242, 245, .8) 50%, transparent 72%, #fff 100%),
+      url('../../../images/rgs-mobile-mhero.jpg') right bottom / min(100%, 36rem) auto no-repeat,
+      #f1f2f5;
+  }
+}

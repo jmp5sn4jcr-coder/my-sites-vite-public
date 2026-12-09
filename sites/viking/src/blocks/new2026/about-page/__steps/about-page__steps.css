@@ -1,0 +1,3 @@
+.about-page__steps {
+  margin-block-start: clamp(1.25rem, 3vw, 3rem);
+}

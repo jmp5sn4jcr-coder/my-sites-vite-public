@@ -1,0 +1,4 @@
+.about-page__step {
+  border-block-start: 1px solid #d9d9d9;
+  padding-block: clamp(.875rem, 1.75vw, 1.5rem);
+}

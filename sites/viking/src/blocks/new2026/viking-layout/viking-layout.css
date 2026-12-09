@@ -1,0 +1,17 @@
+.viking-layout {
+  font-size: clamp(100%, 1.111111vw, 133.333333%);
+  --viking-gutter: clamp(.875rem, 2.1vw, 2.5rem);
+  --viking-section-spacing: clamp(2.75rem, 6vw, 6rem);
+  --viking-grid-gap: clamp(1rem, 2.25vw, 2.5rem);
+  --viking-title-size: clamp(2rem, 1.35rem + 2.45vw, 4.25rem);
+  --viking-heading-size: clamp(1.625rem, 1.2rem + 1.4vw, 3rem);
+  --viking-lead-size: clamp(1rem, .9rem + .35vw, 1.25rem);
+  --viking-card-title-size: clamp(1.125rem, .98rem + .42vw, 1.5rem);
+  --viking-radius: clamp(1rem, 2.3vw, 2.5rem);
+}
+
+.viking-layout .uptitlem {
+  margin-block-end: 0;
+  font-size: clamp(.75rem, .68rem + .2vw, 1rem);
+  max-inline-size: 100%;
+}

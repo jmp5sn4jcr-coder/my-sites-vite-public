@@ -1,0 +1,5 @@
+.rgs-models__arrow {
+  inline-size: clamp(.875rem, 1.8vw, 1.5rem);
+  block-size: auto;
+  fill: currentColor;
+}

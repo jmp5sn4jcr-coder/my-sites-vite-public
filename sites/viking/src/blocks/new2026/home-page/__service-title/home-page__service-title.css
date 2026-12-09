@@ -1,0 +1,7 @@
+.home-page__service-title {
+  color: var(--blueacc-color);
+  font-size: var(--viking-card-title-size);
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,14 @@
+.about-page__benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--viking-grid-gap);
+  margin-block: var(--viking-section-spacing);
+  border-radius: var(--viking-radius);
+  padding: clamp(1.125rem, 4vw, 4.5rem);
+}
+
+@media (max-width: 768px) {
+  .about-page__benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

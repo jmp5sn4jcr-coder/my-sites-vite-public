@@ -1,0 +1,15 @@
+.viking-layout__heading {
+  max-inline-size: 32ch;
+  margin-block: 0 .45em;
+  color: var(--text-primary-color);
+  font-size: var(--viking-heading-size);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.uptitlem + .viking-layout__heading {
+  margin-block-start: .65em;
+}

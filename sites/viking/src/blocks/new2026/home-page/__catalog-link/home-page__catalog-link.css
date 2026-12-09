@@ -1,0 +1,10 @@
+.home-page__catalog-link {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.home-page__catalog-link .link-mary {
+  inline-size: min(100%, 20rem);
+  padding: clamp(1rem, 2.2vw, 2rem);
+}

@@ -1,0 +1,13 @@
+.home-page {
+  position: relative;
+}
+
+.home-page .shared-aside {
+  inset-inline-end: 0;
+}
+
+@media (max-width: 1241px) {
+  .home-page .shared-aside {
+    display: none;
+  }
+}

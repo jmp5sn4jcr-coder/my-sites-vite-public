@@ -1,0 +1,5 @@
+.home-catalog__track {
+  display: flex;
+  gap: clamp(.75rem, 1.6vw, 1.5rem);
+  inline-size: max-content;
+}

@@ -1,0 +1,10 @@
+.home-hero__gallery {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+@media (min-width: 1026px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-hero__gallery:hover .home-hero__track {
+    animation-play-state: running;
+  }
+}
