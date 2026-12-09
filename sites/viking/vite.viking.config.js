@@ -1,5 +1,5 @@
 // Конфиг сайта viking (Викинг) для Vite.
-// Контракт: export default async ({ site, siteData, isDev, command, GLOBAL_ROUTES }) => ({ entries, pages, pagesOptions, vite })
+// Контракт: export default async ({ site, siteData, isDev, command, GLOBAL_ROUTES }) => ({ entries, includeSharedEntries, pages, pagesOptions, vite })
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,8 +36,6 @@ const ifIncidentJsonPostfix = true;
 const postfix = ifIncidentJsonPostfix ? '.json' : '';
 const API_URL = ifIncidentJsonPostfix ? 'www.rezervuar22.ru/api' : 'api.rezervuar22.ru';
 
-// Был в shared/js/utils/mappers.js. Тот файл импортирует "./utils-hexie" без расширения,
-// поэтому из Node (конфиг сборки) его подключить нельзя — маппер продублирован здесь.
 function asideMapper(resultSets) {
   return {
     info: resultSets[0][0],
@@ -161,7 +159,7 @@ export default async function siteConfig({ siteData, isDev, GLOBAL_ROUTES }) {
 
   const staticPages = generateStaticPages(baseTemplateParameters, all_params);
   const dynamic = dynamicPagesGen(baseTemplateParameters, all_params);
-  // юридические страницы + 404 (как sonsentPluginsGen: без cookieApprove)
+  // юридические страницы + 404
   const legal = legalPages({
     siteData,
     templateParameters: { ...baseTemplateParameters },
@@ -183,26 +181,22 @@ export default async function siteConfig({ siteData, isDev, GLOBAL_ROUTES }) {
       },
       filename: 'cart/index.html',
       template: './src/cart.html',
-      chunks: ['all', 'cart'],
+      chunks: ['all'],
     },
   ];
   const sitemapPaths = staticSitemapPaths.concat(dynamic.paths).sort((a, b) => b.priority - a.priority);
   console.log(`[viking] страниц: ${pages.length}, путей в sitemap: ${sitemapPaths.length}`);
 
   return {
+    includeSharedEntries: false,
     entries: {
       all: './src/pages/all.js',
       index: './src/pages/index.js', // all не подключаем к index
 
       // razrez: './src/pages/gsap-razrez.js',
       smoother: './src/pages/smoother.js',
-      cart: './src/pages/cart.js',
       category: './src/pages/category.js',
       product: './src/pages/product.js',
-      productCart: './src/pages/product-cart.js',
-      productPopups: './src/pages/popupProduct.js',
-      formBigVik: './src/pages/big-form-vik.js',
-      reviews: './src/pages/review.js',
       about: './src/pages/about.js',
       // threed: './src/pages/3d.js',
       popupImage: './src/pages/popupImg.js',

@@ -30,18 +30,6 @@ export const getSmoother = () => {
 export { gsap, ScrollTrigger, SplitText };
 
 
-import { createPopupWithForm, createPopupWithMenu } from '../../../../shared/js/pages/popup-factory';
-
-createPopupWithMenu({
-  menuConfig: {
-    containerSelector: '.popup__container',
-    animateClasses: ['translate-x-0'],
-    buttonCloseSelector: '.popup-button-close'
-  }
-});
-
-
-
 const quizForm = document.forms.quiz;
 if (quizForm) {
 const rezFieldsetsIdsArr = ["gorizontalnye-rezervuary-rgs", "gorizontalnye-rezervuary-rgsp", "vertikalnye-rezervuary", "silosy"];
@@ -97,35 +85,6 @@ Array.from(rezervuarTypeCheckboxes).map((c) => {
 })
 
 }
-
-const buttonsToOpenPopupWithForm = Array.from(document.querySelectorAll('.popup-callback-button'));
-
-const modal = createPopupWithForm({
-  popupSelector: '.popup-with-form',
-  buttonOpenSelector: '.popup-callback-button1', // пока что откл, потому что у меня нет handleOpen в компоненте
-  formConfig: {
-    formId: 'small-form',
-    formSelector: '.form-in-popup',
-    loadingText: 'Отправляем заявку в Викинг 2...',
-  },
-  popupConfig: {
-    buttonCloseSelector: '.popup-button-close',
-    handleClose: () => {
-      console.log('Попап "Перезвоните мне" закрыт');
-      smoother?.paused(false);
-    }
-  }
-})
-
-buttonsToOpenPopupWithForm.map((i)=> {
-  i.addEventListener('click', ()=>{
-    modal.open(i.dataset.ctatext);
-    if (smoother) {
-      smoother.paused(true);
-    }
-  })
-});
-
 
 /* GSAP RAZREZ */
 
