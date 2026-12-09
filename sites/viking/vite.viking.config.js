@@ -32,7 +32,7 @@ const { markdown } = markdownPkg;
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const dateNowUtc = (new Date()).toISOString().slice(0, 19) + '+07:00';
 
-const ifIncidentJsonPostfix = true;
+const ifIncidentJsonPostfix = false;
 const postfix = ifIncidentJsonPostfix ? '.json' : '';
 const API_URL = ifIncidentJsonPostfix ? 'www.rezervuar22.ru/api' : 'api.rezervuar22.ru';
 
