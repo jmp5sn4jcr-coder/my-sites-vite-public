@@ -59,15 +59,15 @@ function generateUpsertQuery(items) {
       ( ${columns.map(c => `\`${c}\``).join(', ')} )
   VALUES 
       ${values};`;
-  }
+}
   
-  // Вспомогательная функция для экранирования строк
-  function escapeString(str) {
-    return str.replace(/"/g, '""').replace(/'/g, "''").trim();
-  }
-  
-  export {
-    escapeString,
-    generateUpsertQuery
-  }
+// Вспомогательная функция для экранирования строк
+function escapeString(str) {
+  return str.replace(/"/g, '""').replace(/'/g, "''").trim();
+}
+
+export {
+  escapeString,
+  generateUpsertQuery
+}
   

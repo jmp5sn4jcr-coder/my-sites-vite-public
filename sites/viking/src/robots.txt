@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: *?*
-
-Sitemap: https://www.rezervuar22.ru/sitemap.xml

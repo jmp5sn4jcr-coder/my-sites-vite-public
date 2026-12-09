@@ -157,7 +157,7 @@ export default defineConfig(async ({ command, isPreview }) => {
   const siteConfig = await siteConfigFn({ site, siteData, isDev, command, GLOBAL_ROUTES, siteDir, rootDir: ROOT });
 
   // pagesOptions — доп. опции pagesPlugin от сайта (transformHtml, minify, ...)
-  const { entries = {}, includeSharedEntries = true, pages = [], pagesOptions = {}, vite: siteVite = {} } = siteConfig || {};
+  const { entries = {}, pages = [], pagesOptions = {}, vite: siteVite = {} } = siteConfig || {};
 
   const merged = mergeConfig(
     {
@@ -166,7 +166,7 @@ export default defineConfig(async ({ command, isPreview }) => {
         tailwindcss(),
         pagesPlugin({
           siteDir,
-          entries: includeSharedEntries ? { ...SHARED_ENTRIES, ...entries } : entries,
+          entries: { ...SHARED_ENTRIES, ...entries },
           pages,
           minify: !isDev,
           ...pagesOptions,
