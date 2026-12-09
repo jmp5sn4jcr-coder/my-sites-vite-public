@@ -1,2 +1,4 @@
 dist
 node_modules
+shared/js/
+shared/templates/
